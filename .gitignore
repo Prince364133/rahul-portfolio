@@ -5,3 +5,6 @@ dist
 Himanshu Aswal - Wall of Portfolios.html
 Himanshu Aswal - Wall of Portfolios_files
 pnpm-workspace.yaml
+
+.wrangler/
+.dev.vars
