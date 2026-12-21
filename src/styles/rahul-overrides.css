@@ -63,6 +63,13 @@ html {
   }
 }
 
+/* Ensure divider row labels never clip horizontally on narrow mobile screens */
+.row-label-text {
+  white-space: normal !important;
+  text-align: center;
+  line-height: 1.35;
+}
+
 /* Marquee dual track animation */
 .rm-marquee-wrap {
   display: flex;
@@ -77,6 +84,10 @@ html {
   gap: 1rem;
   min-width: max-content;
   animation: rmMarquee 38s linear infinite;
+}
+
+.rm-marquee-track.is-fast {
+  animation-duration: 28s;
 }
 
 .rm-marquee-track.is-reverse {

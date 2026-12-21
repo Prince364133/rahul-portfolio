@@ -1,8 +1,10 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { CheckCircle2, Briefcase, GraduationCap, ShieldCheck } from 'lucide-react';
 import { rahulProfile } from '../data/rahulData';
 
 export const AboutSection: React.FC = () => {
   const secRef = useRef<HTMLElement>(null);
+  const [activeExpIdx, setActiveExpIdx] = useState(0);
 
   useEffect(() => {
     const el = secRef.current;
@@ -21,9 +23,13 @@ export const AboutSection: React.FC = () => {
     return () => io.disconnect();
   }, []);
 
+  const row1Industries = rahulProfile.provenIndustries.slice(0, 6);
+  const row2Industries = rahulProfile.provenIndustries.slice(6, 12);
+  const currentExp = rahulProfile.experiences[activeExpIdx];
+
   return (
     <section
-      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-5 py-24 sm:px-8 md:px-10 md:py-32"
+      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-5 py-20 sm:px-8 md:px-10 md:py-28"
       id="about"
       ref={secRef}
     >
@@ -38,7 +44,7 @@ export const AboutSection: React.FC = () => {
       />
 
       <div className="relative z-10 flex w-full max-w-[1080px] flex-col items-center gap-12 sm:gap-14 md:gap-16">
-        <div className="flex flex-col items-center gap-8 sm:gap-10 md:gap-12">
+        <div className="flex flex-col items-center gap-7 sm:gap-9">
           <div className="rm-reveal text-center">
             <p
               className="handwriting text-[#BAE6FF]"
@@ -55,8 +61,8 @@ export const AboutSection: React.FC = () => {
           </div>
 
           <div
-            className="rm-reveal flex flex-col gap-6 text-center"
-            style={{ fontSize: 'clamp(0.95rem, 1.8vw, 1.2rem)', maxWidth: '940px' }}
+            className="rm-reveal flex flex-col gap-5 text-center"
+            style={{ fontSize: 'clamp(0.95rem, 1.7vw, 1.16rem)', maxWidth: '880px' }}
           >
             {rahulProfile.aboutParagraphs.map((para, i) => (
               <p className="leading-relaxed font-normal text-[color:var(--text-body)]" key={i}>
@@ -65,16 +71,24 @@ export const AboutSection: React.FC = () => {
             ))}
           </div>
 
-          {/* Core Toolkit Pills */}
-          <div className="rm-reveal flex flex-wrap items-center justify-center gap-3">
+          {/* Compact 2x2 / 4-col Bento Pillars */}
+          <div className="rm-reveal grid w-full max-w-[920px] grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
             {rahulProfile.toolBadges.map((tb) => (
               <div
-                className="glass-chip flex items-center gap-2.5 px-4 py-2 text-xs text-white"
+                className="flex items-center gap-3 rounded-2xl px-4 py-3 text-left"
                 key={tb.name}
+                style={{
+                  background: 'rgba(186, 230, 255, 0.05)',
+                  border: '1px solid rgba(186, 230, 255, 0.14)',
+                }}
               >
-                <span className="h-2 w-2 rounded-full bg-[#38BDF8]" />
-                <span className="font-semibold">{tb.name}</span>
-                <span className="text-[#94A3B8]">· {tb.sub}</span>
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#38BDF8]/15 text-[#38BDF8]">
+                  <ShieldCheck className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-bold text-white">{tb.name}</p>
+                  <p className="truncate text-[11px] text-[#94A3B8]">{tb.sub}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -123,83 +137,162 @@ export const AboutSection: React.FC = () => {
           ))}
         </div>
 
-        {/* Proven Industries & Rejected-Ad Approval Matrix */}
+        {/* Creative Dual-Row Auto-Scrolling Proven Industries Stream */}
         <div className="rm-reveal w-full">
-          <div className="mb-6 text-center">
-            <p className="label-ui text-xs uppercase tracking-[0.18em] text-[#38BDF8]">
-              Ads Approved &amp; Scaled Safely Across
+          <div className="mb-5 text-center">
+            <p className="handwriting text-xl text-[#BAE6FF] sm:text-2xl">
+              Rejected Ads Approved &amp; Scaled Safely
             </p>
-            <h3 className="mt-2 text-2xl font-black uppercase tracking-tight text-white sm:text-3xl">
-              High-Compliance &amp; Commercial Industries
+            <h3 className="mt-1 text-2xl font-black uppercase tracking-tight text-white sm:text-3xl">
+              Proven Across 12+ Niches
             </h3>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-            {rahulProfile.provenIndustries.map((ind) => (
-              <div
-                className="rounded-2xl p-4 transition-colors duration-200 hover:border-[#38BDF8]/50"
-                key={ind.name}
-                style={{
-                  background: 'rgba(9, 14, 26, 0.72)',
-                  border: '1px solid rgba(186, 230, 255, 0.14)',
-                }}
-              >
-                <p className="text-sm font-bold text-white">{ind.name}</p>
-                <p className="mt-1 label-ui text-[10px] uppercase tracking-[0.1em] text-[#38BDF8]">
-                  {ind.tag}
-                </p>
-              </div>
-            ))}
+
+          <div className="-mx-5 space-y-3 overflow-hidden px-5 sm:-mx-8 sm:px-8">
+            {/* Row 1 */}
+            <div className="rm-marquee-wrap">
+              {[0, 1].map((dup) => (
+                <div
+                  aria-hidden={dup === 1 ? 'true' : undefined}
+                  className="rm-marquee-track is-fast"
+                  key={`ind1-${dup}`}
+                >
+                  {row1Industries.map((ind) => (
+                    <div
+                      className="flex items-center gap-3 rounded-full px-5 py-3"
+                      key={`${dup}-${ind.name}`}
+                      style={{
+                        background:
+                          'linear-gradient(135deg, rgba(56,189,248,0.12) 0%, rgba(9,14,26,0.92) 100%)',
+                        border: '1px solid rgba(56, 189, 248, 0.28)',
+                      }}
+                    >
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+                      <span className="whitespace-nowrap text-sm font-bold text-white">
+                        {ind.name}
+                      </span>
+                      <span className="whitespace-nowrap rounded-full bg-white/10 px-2.5 py-0.5 label-ui text-[10px] uppercase tracking-[0.08em] text-[#BAE6FF]">
+                        {ind.tag}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+
+            {/* Row 2 Reverse */}
+            <div className="rm-marquee-wrap">
+              {[0, 1].map((dup) => (
+                <div
+                  aria-hidden={dup === 1 ? 'true' : undefined}
+                  className="rm-marquee-track is-reverse"
+                  key={`ind2-${dup}`}
+                >
+                  {row2Industries.map((ind) => (
+                    <div
+                      className="flex items-center gap-3 rounded-full px-5 py-3"
+                      key={`${dup}-${ind.name}`}
+                      style={{
+                        background:
+                          'linear-gradient(135deg, rgba(124,92,255,0.14) 0%, rgba(9,14,26,0.92) 100%)',
+                        border: '1px solid rgba(186, 230, 255, 0.22)',
+                      }}
+                    >
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#38BDF8]" />
+                      <span className="whitespace-nowrap text-sm font-bold text-white">
+                        {ind.name}
+                      </span>
+                      <span className="whitespace-nowrap rounded-full bg-white/10 px-2.5 py-0.5 label-ui text-[10px] uppercase tracking-[0.08em] text-[#BAE6FF]">
+                        {ind.tag}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Full Work Experience & Education (Always Visible) */}
+        {/* Interactive Career & Experience Spotlight (Clean Tabs, Zero Text Dump) */}
         <div className="rm-reveal w-full">
-          <div className="mb-6 text-center">
-            <p className="label-ui text-xs uppercase tracking-[0.18em] text-[#38BDF8]">
-              Career Track Record
-            </p>
-            <h3 className="mt-2 text-2xl font-black uppercase tracking-tight text-white sm:text-3xl">
-              Work Experience &amp; Education
+          <div className="mb-5 text-center">
+            <p className="handwriting text-xl text-[#BAE6FF] sm:text-2xl">Career Track</p>
+            <h3 className="mt-1 text-2xl font-black uppercase tracking-tight text-white sm:text-3xl">
+              Experience &amp; Background
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {rahulProfile.experiences.map((exp) => (
-              <div
-                className="rounded-card p-6"
-                key={exp.company}
-                style={{
-                  background: 'rgba(9, 14, 26, 0.65)',
-                  border: '1px solid rgba(186, 230, 255, 0.14)',
-                }}
-              >
-                <p className="label-ui text-[11px] uppercase tracking-[0.14em] text-[#38BDF8]">
-                  {exp.company}
-                </p>
-                <h4 className="mt-1 text-lg font-bold text-white">{exp.role}</h4>
-                <ul className="mt-3 space-y-2 text-sm text-[color:var(--text-body)]">
-                  {exp.bullets.map((b, i) => (
-                    <li className="flex gap-2" key={i}>
-                      <span className="text-[#38BDF8]">•</span>
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
+          <div
+            className="relative overflow-hidden rounded-card p-5 sm:p-8"
+            style={{
+              background:
+                'linear-gradient(160deg, rgba(255, 255, 255, 0.05) 0%, rgba(9, 14, 26, 0.88) 100%)',
+              border: '1px solid rgba(186, 230, 255, 0.16)',
+              boxShadow: '0 24px 60px rgba(3, 5, 11, 0.65)',
+            }}
+          >
+            {/* Interactive Role Selector Pills */}
+            <div className="no-scrollbar flex gap-2 overflow-x-auto pb-3">
+              {rahulProfile.experiences.map((exp, idx) => {
+                const active = activeExpIdx === idx;
+                return (
+                  <button
+                    className={`shrink-0 cursor-pointer rounded-full px-4 py-2 label-ui text-[11px] uppercase tracking-[0.08em] transition-all duration-200 ${
+                      active
+                        ? 'bg-[#38BDF8] text-[#050810] shadow-[0_0_20px_rgba(56,189,248,0.4)]'
+                        : 'bg-white/5 text-[#CBD5E1] hover:bg-white/10 hover:text-white'
+                    }`}
+                    key={exp.company}
+                    type="button"
+                    onClick={() => setActiveExpIdx(idx)}
+                  >
+                    {exp.company.split('(')[0].trim()}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Active Experience Spotlight */}
+            <div className="mt-4 border-t border-white/10 pt-5">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#38BDF8]/15 text-[#38BDF8]">
+                  <Briefcase className="h-4 w-4" />
+                </span>
+                <div>
+                  <p className="label-ui text-[11px] uppercase tracking-[0.14em] text-[#38BDF8]">
+                    {currentExp.company}
+                  </p>
+                  <h4 className="text-lg font-extrabold text-white sm:text-xl">
+                    {currentExp.role}
+                  </h4>
+                </div>
               </div>
-            ))}
-            <div
-              className="rounded-card p-6 md:col-span-2"
-              style={{
-                background: 'rgba(56, 189, 248, 0.06)',
-                border: '1px solid rgba(56, 189, 248, 0.22)',
-              }}
-            >
-              <p className="label-ui text-[11px] uppercase tracking-[0.14em] text-[#38BDF8]">
-                Education
-              </p>
-              <p className="mt-1.5 text-base font-semibold text-white">
-                {rahulProfile.education}
-              </p>
+
+              <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-3">
+                {currentExp.bullets.map((b, i) => (
+                  <div
+                    className="rounded-2xl p-4 text-sm leading-relaxed text-[color:var(--text-body)]"
+                    key={i}
+                    style={{
+                      background: 'rgba(255, 255, 255, 0.03)',
+                      border: '1px solid rgba(186, 230, 255, 0.1)',
+                    }}
+                  >
+                    <span className="mb-1.5 block label-ui text-[10px] uppercase tracking-[0.12em] text-[#38BDF8]">
+                      0{i + 1} · Impact
+                    </span>
+                    {b}
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center gap-3 rounded-2xl bg-[#38BDF8]/10 px-4 py-3 border border-[#38BDF8]/25">
+                <GraduationCap className="h-4 w-4 shrink-0 text-[#38BDF8]" />
+                <span className="label-ui text-[11px] uppercase tracking-[0.12em] text-[#BAE6FF]">
+                  Education:
+                </span>
+                <span className="text-sm font-medium text-white">{rahulProfile.education}</span>
+              </div>
             </div>
           </div>
         </div>

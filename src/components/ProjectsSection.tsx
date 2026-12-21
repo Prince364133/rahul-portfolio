@@ -36,7 +36,7 @@ export const ProjectsSection: React.FC = () => {
         <span aria-hidden="true" className="row-label-rule row-label-rule--left" />
         <svg
           aria-hidden="true"
-          className="row-label-star"
+          className="row-label-star shrink-0"
           style={{ filter: 'drop-shadow(rgba(56, 189, 248, 0.55) 0px 0px 6px)' }}
           viewBox="0 0 24 24"
         >
@@ -48,7 +48,7 @@ export const ProjectsSection: React.FC = () => {
         <p className="row-label-text">{label}</p>
         <svg
           aria-hidden="true"
-          className="row-label-star"
+          className="row-label-star shrink-0"
           style={{ filter: 'drop-shadow(rgba(56, 189, 248, 0.55) 0px 0px 6px)' }}
           viewBox="0 0 24 24"
         >
@@ -97,39 +97,29 @@ export const ProjectsSection: React.FC = () => {
                         loading="lazy"
                         src={cs.coverImage}
                       />
-                      <div
-                        className="pointer-events-none absolute inset-0"
-                        style={{
-                          background:
-                            'linear-gradient(to bottom, rgba(5,8,16,0.28) 0%, transparent 40%, rgba(5,8,16,0.6) 100%)',
-                        }}
-                      />
-                      <div className="absolute left-3 right-3 top-3 flex flex-wrap gap-1.5">
-                        {cs.tags.slice(0, 2).map((t) => (
-                          <span
-                            className="label-ui rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] tracking-[0.01em] shadow-sm"
-                            key={t}
-                            style={{ color: '#0B1220' }}
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                      <div className="absolute bottom-2.5 left-3 rounded-full bg-[#050810]/85 px-2.5 py-1 text-[10px] font-semibold text-[#BAE6FF] backdrop-blur-sm border border-[#38BDF8]/30">
-                        {cs.headlineMetric}
+                      <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+                        <span
+                          className="label-ui rounded-full bg-white/95 px-2.5 py-1 text-[10px] tracking-[0.02em] shadow-sm"
+                          style={{ color: cs.accent }}
+                        >
+                          {cs.tags[0]}
+                        </span>
                       </div>
                     </div>
 
                     <div className="flex flex-1 flex-col px-4 pb-4 pt-4">
-                      <div className="mb-1.5 flex items-center gap-2">
+                      <div className="mb-1.5 flex items-center justify-between gap-2">
                         <span
-                          className="label-ui text-[10px] uppercase tracking-[0.18em]"
+                          className="label-ui text-[10px] uppercase tracking-[0.16em]"
                           style={{ color: cs.accent }}
                         >
-                          {cs.number}
+                          {cs.number} / {cs.year}
                         </span>
-                        <span className="label-ui text-[10px] uppercase tracking-[0.18em] text-[#A6AEBB]">
-                          / {cs.year}
+                        <span
+                          className="rounded-full px-2.5 py-0.5 label-ui text-[10px]"
+                          style={{ background: 'rgba(56,189,248,0.12)', color: '#0369A1' }}
+                        >
+                          {cs.tags[1]}
                         </span>
                       </div>
                       <h3 className="text-base font-bold leading-snug tracking-tight text-[#0B1220] transition-colors duration-300 group-hover:text-[color:var(--edge-accent)] sm:text-lg">
@@ -139,7 +129,7 @@ export const ProjectsSection: React.FC = () => {
                         {cs.description}
                       </p>
                       <span className="mt-4 flex items-center gap-2 text-xs font-semibold text-[#7C8798] transition-colors duration-300 group-hover:text-[#0B1220]">
-                        <span>view case study</span>
+                        <span>view proof &amp; breakdown</span>
                         <span className="transition-transform duration-300 group-hover:translate-x-1">
                           →
                         </span>
@@ -270,8 +260,8 @@ export const ProjectsSection: React.FC = () => {
       </div>
 
       {/* Two Auto-Scrolling Category Rows */}
-      {renderShelfRow(acquisitionCards, 'Acquisition & Revenue Scale · USD & E-Commerce', false)}
-      {renderShelfRow(leadCards, 'European, Global & Safe-Scaled Lead Generation', true)}
+      {renderShelfRow(acquisitionCards, 'USD & E-Commerce Scale', false)}
+      {renderShelfRow(leadCards, 'EU & Global Lead Generation', true)}
 
       {/* Case Study Detail Modal */}
       {selectedStudy && (

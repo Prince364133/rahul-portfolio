@@ -1,8 +1,12 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ShieldCheck, TrendingUp, Building2, BarChart3, Bot } from 'lucide-react';
 import { rahulProfile } from '../data/rahulData';
+
+const serviceIcons = [ShieldCheck, TrendingUp, Building2, BarChart3, Bot, ShieldCheck];
 
 export const ExpertiseSection: React.FC = () => {
   const secRef = useRef<HTMLElement>(null);
+  const [selectedServiceIdx, setSelectedServiceIdx] = useState(0);
 
   useEffect(() => {
     const el = secRef.current;
@@ -18,6 +22,8 @@ export const ExpertiseSection: React.FC = () => {
     el.querySelectorAll('.rm-reveal').forEach((n) => io.observe(n));
     return () => io.disconnect();
   }, []);
+
+  const activeService = rahulProfile.servicesProvided[selectedServiceIdx];
 
   return (
     <section
@@ -40,8 +46,9 @@ export const ExpertiseSection: React.FC = () => {
           Expertise
         </h2>
 
+        {/* Top 5 Visual Bento Expertise Cards (Exact Himanshu Aswal Card Style) */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
-          {/* Card 01: Rejected Ad Approvals & Safe Scaling (col-span-2) */}
+          {/* Card 01: Rejected Ad Approvals & Safe Scaling */}
           <div className="rm-reveal md:col-span-2">
             <article
               className="xp-card"
@@ -76,9 +83,6 @@ export const ExpertiseSection: React.FC = () => {
                 <span className="xp-card__metric label-ui">
                   {rahulProfile.expertiseItems[0].stat}
                 </span>
-                <p className="mt-2 text-xs leading-relaxed text-[#475569]">
-                  {rahulProfile.expertiseItems[0].desc}
-                </p>
               </div>
             </article>
           </div>
@@ -115,9 +119,6 @@ export const ExpertiseSection: React.FC = () => {
                 <span className="xp-card__metric label-ui">
                   {rahulProfile.expertiseItems[1].stat}
                 </span>
-                <p className="mt-2 text-xs leading-relaxed text-[#475569]">
-                  {rahulProfile.expertiseItems[1].desc}
-                </p>
               </div>
             </article>
           </div>
@@ -152,14 +153,11 @@ export const ExpertiseSection: React.FC = () => {
                 <span className="xp-card__metric label-ui">
                   {rahulProfile.expertiseItems[2].stat}
                 </span>
-                <p className="mt-2 text-xs leading-relaxed text-[#475569]">
-                  {rahulProfile.expertiseItems[2].desc}
-                </p>
               </div>
             </article>
           </div>
 
-          {/* Card 04: Analytics & Attribution (col-span-2) */}
+          {/* Card 04: Analytics & Attribution */}
           <div className="rm-reveal md:col-span-2">
             <article
               className="xp-card"
@@ -195,14 +193,11 @@ export const ExpertiseSection: React.FC = () => {
                 <span className="xp-card__metric label-ui">
                   {rahulProfile.expertiseItems[3].stat}
                 </span>
-                <p className="mt-2 text-xs leading-relaxed text-[#475569]">
-                  {rahulProfile.expertiseItems[3].desc}
-                </p>
               </div>
             </article>
           </div>
 
-          {/* Card 05: Web Design, AI & WhatsApp (col-span-2) */}
+          {/* Card 05: Web Design, AI & WhatsApp */}
           <div className="rm-reveal md:col-span-2">
             <article
               className="xp-card"
@@ -236,32 +231,84 @@ export const ExpertiseSection: React.FC = () => {
                 <span className="xp-card__metric label-ui">
                   {rahulProfile.expertiseItems[4].stat}
                 </span>
-                <p className="mt-2 text-xs leading-relaxed text-[#475569]">
-                  {rahulProfile.expertiseItems[4].desc}
-                </p>
               </div>
             </article>
           </div>
         </div>
 
-        {/* Full Services Provided Grid */}
-        <div className="rm-reveal mt-12">
-          <h3 className="text-center text-xl font-black uppercase tracking-tight text-[#050810] sm:text-2xl">
-            Services Provided by {rahulProfile.brandHandle}
-          </h3>
-          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {rahulProfile.servicesProvided.map((srv, idx) => (
-              <div
-                className="rounded-card border border-[#050810]/10 bg-white p-5 shadow-sm"
-                key={srv.title}
-              >
-                <span className="label-ui text-[11px] uppercase tracking-[0.14em] text-[#0369A1]">
-                  0{idx + 1} · Service
-                </span>
-                <h4 className="mt-1.5 text-base font-extrabold text-[#050810]">{srv.title}</h4>
-                <p className="mt-2 text-xs leading-relaxed text-[#475569]">{srv.desc}</p>
+        {/* Interactive Dark Glass Services Selector (Replaces Text Dump) */}
+        <div
+          className="rm-reveal mt-10 overflow-hidden rounded-card p-5 sm:p-8"
+          style={{
+            background: 'linear-gradient(155deg, #070D19 0%, #050810 100%)',
+            border: '1px solid rgba(56, 189, 248, 0.25)',
+            boxShadow: '0 24px 60px rgba(5, 8, 16, 0.22)',
+          }}
+        >
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="handwriting text-xl text-[#BAE6FF]">What I Deliver</p>
+              <h3 className="mt-1 text-2xl font-black uppercase tracking-tight text-white sm:text-3xl">
+                Services by {rahulProfile.brandHandle}
+              </h3>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {rahulProfile.servicesProvided.map((srv, idx) => {
+                const active = selectedServiceIdx === idx;
+                return (
+                  <button
+                    className={`cursor-pointer rounded-full px-3.5 py-2 label-ui text-[10px] uppercase tracking-[0.08em] transition-all sm:text-[11px] ${
+                      active
+                        ? 'bg-[#38BDF8] text-[#050810] shadow-[0_0_18px_rgba(56,189,248,0.4)]'
+                        : 'bg-white/10 text-[#CBD5E1] hover:bg-white/15 hover:text-white'
+                    }`}
+                    key={srv.title}
+                    type="button"
+                    onClick={() => setSelectedServiceIdx(idx)}
+                  >
+                    0{idx + 1} · {srv.title.split(' ')[0]} {srv.title.split(' ')[1]}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div
+            className="mt-6 flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+            style={{
+              background: 'rgba(56, 189, 248, 0.08)',
+              border: '1px solid rgba(56, 189, 248, 0.22)',
+            }}
+          >
+            <div className="flex items-start gap-4">
+              {(() => {
+                const Icon = serviceIcons[selectedServiceIdx] || ShieldCheck;
+                return (
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#38BDF8]/20 text-[#38BDF8]">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                );
+              })()}
+              <div>
+                <p className="label-ui text-[11px] uppercase tracking-[0.14em] text-[#38BDF8]">
+                  Service 0{selectedServiceIdx + 1}
+                </p>
+                <h4 className="mt-1 text-lg font-extrabold text-white sm:text-xl">
+                  {activeService.title}
+                </h4>
+                <p className="mt-1.5 max-w-[680px] text-sm leading-relaxed text-[#CBD5E1]">
+                  {activeService.desc}
+                </p>
               </div>
-            ))}
+            </div>
+            <a
+              className="glass-chip shrink-0 self-start rounded-full px-5 py-2.5 label-ui text-xs uppercase tracking-[0.1em] text-[#BAE6FF] hover:text-white sm:self-center"
+              href={rahulProfile.whatsappUrl}
+              rel="noreferrer noopener"
+              target="_blank"
+            >
+              Book Service ↗
+            </a>
           </div>
         </div>
       </div>
