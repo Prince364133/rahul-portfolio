@@ -56,11 +56,12 @@ html {
 @media (min-width: 768px) {
   .rm-hero-portrait-wrap {
     align-items: flex-end;
-    padding-top: 8.5vh;
+    padding-top: 10vh;
+    z-index: 16;
   }
 
   .rm-hero-portrait {
-    height: min(74vh, 650px);
+    height: min(76vh, 680px);
   }
 }
 

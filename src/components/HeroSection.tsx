@@ -185,7 +185,7 @@ export const HeroSection: React.FC = () => {
       {/* 3D Inward Concave Curved Perspective Proof Strip (Desktop & Mobile) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[7.5vh] h-[36vh] select-none overflow-hidden sm:top-[8.5vh] sm:h-[40vh] md:top-[9.5vh] md:h-[50vh]"
+        className="pointer-events-none absolute inset-x-0 top-[7.5vh] h-[36vh] select-none overflow-hidden sm:top-[8.5vh] sm:h-[40vh] md:top-[6.5vh] md:h-[50vh]"
         style={{
           perspective: '680px',
           perspectiveOrigin: '50% 45%',
@@ -196,7 +196,7 @@ export const HeroSection: React.FC = () => {
         }}
       >
         <div
-          className="absolute top-[36%] flex md:top-[30%]"
+          className="absolute top-[36%] flex md:top-[22%]"
           ref={trackRef}
           style={{
             left: '-20vw',
@@ -251,8 +251,8 @@ export const HeroSection: React.FC = () => {
 
       {/* Hero Foreground Content */}
       <div className="relative z-20 mt-[37vh] px-5 md:absolute md:inset-x-0 md:bottom-[6vh] md:mt-0 md:px-10">
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10 md:pl-[4%]">
-          <div className="max-w-[680px]">
+        <div className="mx-auto flex max-w-[1320px] flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10">
+          <div className="max-w-[680px] md:max-w-[500px]">
             <div className="flex flex-wrap items-center gap-3">
               <p
                 className="handwriting text-[#BAE6FF]"
@@ -278,9 +278,10 @@ export const HeroSection: React.FC = () => {
 
             <h1
               className="hero-heading mt-2 font-black uppercase leading-[0.95] tracking-tight md:mt-3"
-              style={{ fontSize: 'clamp(1.85rem, 4.1vw, 3.75rem)' }}
+              style={{ fontSize: 'clamp(1.85rem, 3.6vw, 3.45rem)' }}
             >
-              {rahulProfile.titleLine1}
+              <span className="md:hidden">{rahulProfile.titleLine1}</span>
+              <span className="hidden md:inline">{rahulProfile.fullName}</span>
               <br />
               <span style={{ color: '#38BDF8', WebkitTextFillColor: '#38BDF8' }}>
                 {rahulProfile.brandHandle}
