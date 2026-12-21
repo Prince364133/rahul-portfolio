@@ -1,12 +1,20 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ShieldCheck, TrendingUp, Building2, BarChart3, Bot } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { ShieldCheck, TrendingUp, Building2, BarChart3, Bot, ChevronLeft, ChevronRight } from 'lucide-react';
 import { rahulProfile } from '../data/rahulData';
 
 const serviceIcons = [ShieldCheck, TrendingUp, Building2, BarChart3, Bot, ShieldCheck];
+const serviceBadgeStyles = [
+  'bg-blue-50 text-blue-700 border-blue-200/80',
+  'bg-emerald-50 text-emerald-700 border-emerald-200/80',
+  'bg-amber-50 text-amber-800 border-amber-200/80',
+  'bg-indigo-50 text-indigo-700 border-indigo-200/80',
+  'bg-purple-50 text-purple-700 border-purple-200/80',
+  'bg-cyan-50 text-cyan-800 border-cyan-200/80',
+];
 
 export const ExpertiseSection: React.FC = () => {
   const secRef = useRef<HTMLElement>(null);
-  const [selectedServiceIdx, setSelectedServiceIdx] = useState(0);
+  const servicesRowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = secRef.current;
@@ -23,7 +31,11 @@ export const ExpertiseSection: React.FC = () => {
     return () => io.disconnect();
   }, []);
 
-  const activeService = rahulProfile.servicesProvided[selectedServiceIdx];
+  const scrollServices = (dir: -1 | 1) => {
+    const el = servicesRowRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * 340, behavior: 'smooth' });
+  };
 
   return (
     <section
@@ -236,79 +248,91 @@ export const ExpertiseSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Interactive Dark Glass Services Selector (Replaces Text Dump) */}
-        <div
-          className="rm-reveal mt-10 overflow-hidden rounded-card p-5 sm:p-8"
-          style={{
-            background: 'linear-gradient(155deg, #070D19 0%, #050810 100%)',
-            border: '1px solid rgba(56, 189, 248, 0.25)',
-            boxShadow: '0 24px 60px rgba(5, 8, 16, 0.22)',
-          }}
-        >
-          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        {/* White-Theme Scrollable Row: Services by RahulAdsFixer (Instead of Tabs) */}
+        <div className="rm-reveal mt-12 sm:mt-14">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="handwriting text-xl text-[#BAE6FF]">What I Deliver</p>
-              <h3 className="mt-1 text-2xl font-black uppercase tracking-tight text-white sm:text-3xl">
+              <p
+                className="handwriting text-[rgba(5,8,16,0.6)]"
+                style={{ fontSize: 'clamp(1.2rem, 2.4vw, 1.65rem)' }}
+              >
+                What I Deliver
+              </p>
+              <h3 className="hero-heading--on-surface mt-0.5 text-2xl font-black uppercase tracking-tight sm:text-3xl md:text-4xl">
                 Services by {rahulProfile.brandHandle}
               </h3>
             </div>
-            <div className="flex flex-wrap gap-2">
-              {rahulProfile.servicesProvided.map((srv, idx) => {
-                const active = selectedServiceIdx === idx;
-                return (
-                  <button
-                    className={`cursor-pointer rounded-full px-3.5 py-2 label-ui text-[10px] uppercase tracking-[0.08em] transition-all sm:text-[11px] ${
-                      active
-                        ? 'bg-[#38BDF8] text-[#050810] shadow-[0_0_18px_rgba(56,189,248,0.4)]'
-                        : 'bg-white/10 text-[#CBD5E1] hover:bg-white/15 hover:text-white'
-                    }`}
-                    key={srv.title}
-                    type="button"
-                    onClick={() => setSelectedServiceIdx(idx)}
-                  >
-                    0{idx + 1} · {srv.title.split(' ')[0]} {srv.title.split(' ')[1]}
-                  </button>
-                );
-              })}
+            <div className="flex items-center gap-2">
+              <button
+                aria-label="Scroll services left"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-300/80 bg-white text-[#0F172A] shadow-sm transition-all hover:bg-[#0B1220] hover:text-white"
+                type="button"
+                onClick={() => scrollServices(-1)}
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                aria-label="Scroll services right"
+                className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-300/80 bg-white text-[#0F172A] shadow-sm transition-all hover:bg-[#0B1220] hover:text-white"
+                type="button"
+                onClick={() => scrollServices(1)}
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
             </div>
           </div>
 
           <div
-            className="mt-6 flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
-            style={{
-              background: 'rgba(56, 189, 248, 0.08)',
-              border: '1px solid rgba(56, 189, 248, 0.22)',
-            }}
+            className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 md:mx-0 md:px-0"
+            ref={servicesRowRef}
           >
-            <div className="flex items-start gap-4">
-              {(() => {
-                const Icon = serviceIcons[selectedServiceIdx] || ShieldCheck;
-                return (
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#38BDF8]/20 text-[#38BDF8]">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                );
-              })()}
-              <div>
-                <p className="label-ui text-[11px] uppercase tracking-[0.14em] text-[#38BDF8]">
-                  Service 0{selectedServiceIdx + 1}
-                </p>
-                <h4 className="mt-1 text-lg font-extrabold text-white sm:text-xl">
-                  {activeService.title}
-                </h4>
-                <p className="mt-1.5 max-w-[680px] text-sm leading-relaxed text-[#CBD5E1]">
-                  {activeService.desc}
-                </p>
-              </div>
-            </div>
-            <a
-              className="glass-chip shrink-0 self-start rounded-full px-5 py-2.5 label-ui text-xs uppercase tracking-[0.1em] text-[#BAE6FF] hover:text-white sm:self-center"
-              href={rahulProfile.whatsappUrl}
-              rel="noreferrer noopener"
-              target="_blank"
-            >
-              Book Service ↗
-            </a>
+            {rahulProfile.servicesProvided.map((srv, idx) => {
+              const Icon = serviceIcons[idx] || ShieldCheck;
+              const badgeCls = serviceBadgeStyles[idx % serviceBadgeStyles.length];
+              return (
+                <article
+                  className="flex w-[285px] shrink-0 snap-start flex-col justify-between gap-5 rounded-[22px] border border-slate-200/90 bg-white p-5 text-[#0F172A] transition-transform duration-300 hover:-translate-y-1 sm:w-[335px] sm:p-6"
+                  key={srv.title}
+                  style={{
+                    boxShadow:
+                      '0 18px 42px rgba(15, 23, 42, 0.08), 0 1px 0 rgba(255, 255, 255, 0.9) inset',
+                  }}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span
+                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border ${badgeCls}`}
+                      >
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <span
+                        className={`rounded-full border px-3 py-1 label-ui text-[10px] font-bold uppercase tracking-[0.12em] ${badgeCls}`}
+                      >
+                        Service 0{idx + 1}
+                      </span>
+                    </div>
+
+                    <h4 className="mt-4 text-lg font-extrabold leading-snug text-[#0F172A] sm:text-xl">
+                      {srv.title}
+                    </h4>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                      {srv.desc}
+                    </p>
+                  </div>
+
+                  <div className="border-t border-slate-100 pt-4">
+                    <a
+                      className="inline-flex items-center gap-2 rounded-full bg-[#0B1220] px-4 py-2 label-ui text-[11px] uppercase tracking-[0.1em] text-white transition-colors hover:bg-blue-700"
+                      href={rahulProfile.whatsappUrl}
+                      rel="noreferrer noopener"
+                      target="_blank"
+                    >
+                      Book Service ↗
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </div>
