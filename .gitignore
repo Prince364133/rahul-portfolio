@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+*.log
+Himanshu Aswal - Wall of Portfolios.html
+Himanshu Aswal - Wall of Portfolios_files
+pnpm-workspace.yaml

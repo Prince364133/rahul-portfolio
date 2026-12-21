@@ -1,0 +1,141 @@
+@tailwind utilities;
+
+/* Rahul Mishra theme refinements built on top of theme.css */
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+/* Smooth fade-in reveal helper */
+.rm-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rm-reveal.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero portrait centered cleanly: sits in upper-mid stage on mobile so text never crosses face */
+.rm-hero-portrait-wrap {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 13vh;
+  z-index: 6;
+}
+
+.rm-hero-portrait {
+  height: min(44vh, 380px);
+  width: auto;
+  object-fit: contain;
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.95) 56%,
+    rgba(0, 0, 0, 0.4) 82%,
+    rgba(0, 0, 0, 0) 99%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.95) 56%,
+    rgba(0, 0, 0, 0.4) 82%,
+    rgba(0, 0, 0, 0) 99%
+  );
+  filter: drop-shadow(0 20px 50px rgba(56, 189, 248, 0.18));
+}
+
+@media (min-width: 768px) {
+  .rm-hero-portrait-wrap {
+    align-items: flex-end;
+    padding-top: 0;
+  }
+
+  .rm-hero-portrait {
+    height: min(68vh, 620px);
+  }
+}
+
+/* Marquee dual track animation */
+.rm-marquee-wrap {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  gap: 1rem;
+}
+
+.rm-marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  gap: 1rem;
+  min-width: max-content;
+  animation: rmMarquee 38s linear infinite;
+}
+
+.rm-marquee-track.is-reverse {
+  animation-direction: reverse;
+  animation-duration: 42s;
+}
+
+.rm-marquee-wrap:hover .rm-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes rmMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - 1rem));
+  }
+}
+
+/* Proof gallery horizontal belt */
+.rm-proof-belt {
+  display: flex;
+  overflow: hidden;
+  gap: 1.25rem;
+  padding: 12px 0 24px;
+}
+
+.rm-proof-track {
+  display: flex;
+  flex-shrink: 0;
+  gap: 1.25rem;
+  animation: rmMarquee 46s linear infinite;
+}
+
+.rm-proof-belt:hover .rm-proof-track {
+  animation-play-state: paused;
+}
+
+/* Modal backdrop */
+.rm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(3, 5, 11, 0.84);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.rm-modal-card {
+  width: 100%;
+  max-width: 920px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 24px;
+  background: #090e1a;
+  border: 1px solid rgba(186, 230, 255, 0.22);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75), 0 0 60px rgba(56, 189, 248, 0.14);
+}
