@@ -27,123 +27,130 @@ export const AboutSection: React.FC = () => {
   const row2Industries = rahulProfile.provenIndustries.slice(6, 12);
   const currentExp = rahulProfile.experiences[activeExpIdx];
 
+  const aboutCardMeta = [
+    {
+      label: '01 · Unit Economics & Scale',
+      badgeCls: 'bg-blue-50 text-blue-700 border-blue-200/80',
+    },
+    {
+      label: '02 · Approvals & Recovery',
+      badgeCls: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
+    },
+    {
+      label: '03 · B2B Branding & Systems',
+      badgeCls: 'bg-indigo-50 text-indigo-700 border-indigo-200/80',
+    },
+  ];
+
   return (
     <section
-      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-5 pb-12 pt-20 sm:px-8 md:px-10 md:pb-16 md:pt-28"
+      className="relative z-10 overflow-hidden rounded-t-[40px] px-5 pb-16 pt-16 sm:rounded-t-[50px] sm:px-8 sm:pb-20 sm:pt-20 md:rounded-t-[60px] md:px-10 md:pb-24 md:pt-24"
       id="about"
       ref={secRef}
+      style={{ background: 'var(--surface)' }}
     >
-      {/* Ambient Radial Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[55%]"
-        style={{
-          background:
-            'radial-gradient(60% 60% at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 100%)',
-        }}
-      />
-
-      <div className="relative z-10 flex w-full max-w-[1080px] flex-col items-center gap-12 sm:gap-14 md:gap-16">
-        <div className="flex flex-col items-center gap-7 sm:gap-9">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-col items-center gap-12 sm:gap-14 md:gap-16">
+        {/* ABOUT ME — White-Mode Bento Story Cards (Same Light Aesthetic as Expertise) */}
+        <div className="flex w-full flex-col items-center gap-7 sm:gap-9">
           <div className="rm-reveal text-center">
             <p
-              className="handwriting text-[#BAE6FF]"
+              className="handwriting text-[rgba(5,8,16,0.62)]"
               style={{ fontSize: 'clamp(1.3rem, 3vw, 2rem)' }}
             >
               @{rahulProfile.brandHandle}
             </p>
             <h2
-              className="hero-heading mt-1 text-center font-black uppercase leading-none tracking-tight"
-              style={{ fontSize: 'clamp(2.5rem, 7.8vw, 100px)' }}
+              className="hero-heading--on-surface mt-1 text-center font-black uppercase leading-none tracking-tight"
+              style={{ fontSize: 'clamp(2.5rem, 7.6vw, 96px)' }}
             >
-              About me
+              About Me
             </h2>
           </div>
 
-          <div
-            className="rm-reveal flex flex-col gap-5 text-center"
-            style={{ fontSize: 'clamp(0.95rem, 1.7vw, 1.16rem)', maxWidth: '880px' }}
-          >
-            {rahulProfile.aboutParagraphs.map((para, i) => (
-              <p className="leading-relaxed font-normal text-[color:var(--text-body)]" key={i}>
-                {para}
-              </p>
-            ))}
+          {/* 3 White Story Cards (Replaces Long Dark Text Dump) */}
+          <div className="rm-reveal grid w-full grid-cols-1 gap-4 md:grid-cols-3">
+            {rahulProfile.aboutParagraphs.map((para, i) => {
+              const meta = aboutCardMeta[i % aboutCardMeta.length];
+              return (
+                <article
+                  className="flex flex-col justify-between rounded-[22px] border border-slate-200/90 bg-white p-5 text-left text-[#0F172A] transition-transform duration-300 hover:-translate-y-1 sm:p-6"
+                  key={meta.label}
+                  style={{
+                    boxShadow:
+                      '0 18px 42px rgba(15, 23, 42, 0.08), 0 1px 0 rgba(255, 255, 255, 0.9) inset',
+                  }}
+                >
+                  <div>
+                    <span
+                      className={`inline-flex items-center rounded-full border px-3 py-1 label-ui text-[10px] font-bold uppercase tracking-[0.1em] ${meta.badgeCls}`}
+                    >
+                      {meta.label}
+                    </span>
+                    <p className="mt-3.5 text-sm leading-relaxed text-slate-700 font-medium sm:text-[14.5px]">
+                      {para}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
 
-          {/* Compact 2x2 / 4-col Bento Pillars */}
-          <div className="rm-reveal grid w-full max-w-[920px] grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {/* 4 White Specialty Pillars */}
+          <div className="rm-reveal grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {rahulProfile.toolBadges.map((tb) => (
               <div
-                className="flex items-center gap-3 rounded-2xl px-4 py-3 text-left"
+                className="flex items-center gap-3 rounded-2xl border border-slate-200/90 bg-white px-4 py-3.5 text-left shadow-[0_10px_26px_rgba(15,23,42,0.06)]"
                 key={tb.name}
-                style={{
-                  background: 'rgba(186, 230, 255, 0.05)',
-                  border: '1px solid rgba(186, 230, 255, 0.14)',
-                }}
               >
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#38BDF8]/15 text-[#38BDF8]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-blue-200/70 bg-blue-50 text-blue-700">
                   <ShieldCheck className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-bold text-white">{tb.name}</p>
-                  <p className="truncate text-[11px] text-[#94A3B8]">{tb.sub}</p>
+                  <p className="truncate text-xs font-extrabold text-[#0F172A]">{tb.name}</p>
+                  <p className="truncate text-[11px] font-medium text-slate-500">{tb.sub}</p>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* 3 Key Metric Cards */}
+        {/* 3 White Key Metric Cards */}
         <div className="rm-reveal grid w-full grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
-          {rahulProfile.aboutStats.map((stat, idx) => (
-            <div
-              className="group relative overflow-hidden rounded-card px-6 py-7 text-center sm:px-5 sm:py-8"
-              key={stat.label}
-              style={{
-                background:
-                  'linear-gradient(160deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(255, 255, 255, 0.01) 100%)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-                boxShadow:
-                  'rgba(255, 255, 255, 0.12) 0px 1px 0px inset, rgba(3, 7, 18, 0.45) 0px 18px 40px',
-                backdropFilter: 'blur(12px)',
-              }}
-            >
-              <span
-                aria-hidden="true"
-                className="edge-light pointer-events-none"
-                style={{ animationDelay: `${idx * -2.3}s` }}
-              />
+          {rahulProfile.aboutStats.map((stat, idx) => {
+            const valColor = ['text-blue-700', 'text-emerald-700', 'text-indigo-700'][idx % 3];
+            return (
               <div
-                className="pointer-events-none absolute inset-x-0 -top-16 h-32 opacity-60 transition-opacity duration-500 group-hover:opacity-100"
+                className="rounded-[24px] border border-slate-200/90 bg-white px-6 py-7 text-center transition-transform duration-300 hover:-translate-y-1 sm:px-5 sm:py-8"
+                key={stat.label}
                 style={{
-                  background:
-                    'radial-gradient(50% 100% at 50% 100%, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0) 100%)',
+                  boxShadow:
+                    '0 18px 42px rgba(15, 23, 42, 0.08), 0 1px 0 rgba(255, 255, 255, 0.9) inset',
                 }}
-              />
-              <p className="label-ui text-[10px] uppercase tracking-[0.18em] text-[#7C8798] sm:text-[11px]">
-                {stat.label}
-              </p>
-              <p
-                className="mt-3 font-black leading-none text-[#E8EDF3]"
-                style={{ fontSize: 'clamp(2.25rem, 4vw, 3.25rem)' }}
               >
-                <span className="tabular-nums">{stat.value}</span>
-              </p>
-              <p className="mt-2 text-sm text-[color:var(--text-body)] sm:text-[15px]">
-                {stat.sub}
-              </p>
-            </div>
-          ))}
+                <p className="label-ui text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400 sm:text-[11px]">
+                  {stat.label}
+                </p>
+                <p
+                  className={`mt-2.5 font-black leading-none ${valColor}`}
+                  style={{ fontSize: 'clamp(2.25rem, 4vw, 3.25rem)' }}
+                >
+                  <span className="tabular-nums">{stat.value}</span>
+                </p>
+                <p className="mt-2.5 text-sm font-medium text-slate-600 sm:text-[15px]">
+                  {stat.sub}
+                </p>
+              </div>
+            );
+          })}
         </div>
 
-        {/* Creative Dual-Row Auto-Scrolling Proven Industries Stream */}
+        {/* White-Mode Dual-Row Auto-Scrolling Proven Industries Stream */}
         <div className="rm-reveal w-full">
           <div className="mb-5 text-center">
-            <p className="handwriting text-xl text-[#BAE6FF] sm:text-2xl">
+            <p className="handwriting text-xl text-[rgba(5,8,16,0.62)] sm:text-2xl">
               Rejected Ads Approved &amp; Scaled Safely
             </p>
-            <h3 className="mt-1 text-2xl font-black uppercase tracking-tight text-white sm:text-3xl">
+            <h3 className="hero-heading--on-surface mt-1 text-2xl font-black uppercase tracking-tight sm:text-3xl">
               Proven Across 12+ Niches
             </h3>
           </div>
@@ -159,19 +166,14 @@ export const AboutSection: React.FC = () => {
                 >
                   {row1Industries.map((ind) => (
                     <div
-                      className="flex items-center gap-3 rounded-full px-5 py-3"
+                      className="flex items-center gap-3 rounded-full border border-slate-200/90 bg-white px-5 py-3 shadow-sm"
                       key={`${dup}-${ind.name}`}
-                      style={{
-                        background:
-                          'linear-gradient(135deg, rgba(56,189,248,0.12) 0%, rgba(9,14,26,0.92) 100%)',
-                        border: '1px solid rgba(56, 189, 248, 0.28)',
-                      }}
                     >
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
-                      <span className="whitespace-nowrap text-sm font-bold text-white">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                      <span className="whitespace-nowrap text-sm font-extrabold text-[#0F172A]">
                         {ind.name}
                       </span>
-                      <span className="whitespace-nowrap rounded-full bg-white/10 px-2.5 py-0.5 label-ui text-[10px] uppercase tracking-[0.08em] text-[#BAE6FF]">
+                      <span className="whitespace-nowrap rounded-full border border-blue-200/80 bg-blue-50 px-2.5 py-0.5 label-ui text-[10px] font-bold uppercase tracking-[0.08em] text-blue-700">
                         {ind.tag}
                       </span>
                     </div>
@@ -190,19 +192,14 @@ export const AboutSection: React.FC = () => {
                 >
                   {row2Industries.map((ind) => (
                     <div
-                      className="flex items-center gap-3 rounded-full px-5 py-3"
+                      className="flex items-center gap-3 rounded-full border border-slate-200/90 bg-white px-5 py-3 shadow-sm"
                       key={`${dup}-${ind.name}`}
-                      style={{
-                        background:
-                          'linear-gradient(135deg, rgba(124,92,255,0.14) 0%, rgba(9,14,26,0.92) 100%)',
-                        border: '1px solid rgba(186, 230, 255, 0.22)',
-                      }}
                     >
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#38BDF8]" />
-                      <span className="whitespace-nowrap text-sm font-bold text-white">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-600" />
+                      <span className="whitespace-nowrap text-sm font-extrabold text-[#0F172A]">
                         {ind.name}
                       </span>
-                      <span className="whitespace-nowrap rounded-full bg-white/10 px-2.5 py-0.5 label-ui text-[10px] uppercase tracking-[0.08em] text-[#BAE6FF]">
+                      <span className="whitespace-nowrap rounded-full border border-indigo-200/80 bg-indigo-50 px-2.5 py-0.5 label-ui text-[10px] font-bold uppercase tracking-[0.08em] text-indigo-700">
                         {ind.tag}
                       </span>
                     </div>
@@ -213,18 +210,12 @@ export const AboutSection: React.FC = () => {
           </div>
         </div>
 
-        {/* White-Mode Light Surface: Interactive Career & Experience Section (Matches Expertise Look & Feel) */}
-        <div
-          className="rm-reveal -mx-5 w-[calc(100%+2.5rem)] rounded-[36px] px-4 py-12 sm:-mx-8 sm:w-[calc(100%+4rem)] sm:rounded-[48px] sm:px-8 sm:py-16 md:mx-0 md:w-full md:rounded-[56px] md:px-10 md:py-20"
-          style={{
-            background: 'var(--surface)',
-            boxShadow: '0 26px 70px rgba(3, 5, 11, 0.45)',
-          }}
-        >
-          <div className="mx-auto max-w-[1000px]">
+        {/* White-Mode Light Surface: Interactive Career & Experience Spotlight */}
+        <div className="rm-reveal w-full">
+          <div className="w-full">
             <div className="text-center">
               <p
-                className="handwriting text-[rgba(5,8,16,0.6)]"
+                className="handwriting text-[rgba(5,8,16,0.62)]"
                 style={{ fontSize: 'clamp(1.25rem, 2.8vw, 1.9rem)' }}
               >
                 Career Track · Work &amp; Credentials

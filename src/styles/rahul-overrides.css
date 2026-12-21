@@ -19,7 +19,7 @@ html {
   transform: translateY(0);
 }
 
-/* Hero portrait centered cleanly: sits below very-top title on desktop & mobile */
+/* Hero portrait centered cleanly: sits snug below very-top title with fully opaque torso/shoulders */
 .rm-hero-portrait-wrap {
   pointer-events: none;
   position: absolute;
@@ -27,39 +27,40 @@ html {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding-top: 16vh;
-  z-index: 6;
+  padding-top: 9vh;
+  z-index: 12;
 }
 
 .rm-hero-portrait {
-  height: min(42vh, 360px);
+  height: min(46vh, 390px);
   width: auto;
   object-fit: contain;
+  opacity: 1;
   mask-image: linear-gradient(
     to bottom,
     rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.95) 56%,
-    rgba(0, 0, 0, 0.4) 82%,
-    rgba(0, 0, 0, 0) 99%
+    rgba(0, 0, 0, 1) 84%,
+    rgba(0, 0, 0, 0.45) 94%,
+    rgba(0, 0, 0, 0) 100%
   );
   -webkit-mask-image: linear-gradient(
     to bottom,
     rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.95) 56%,
-    rgba(0, 0, 0, 0.4) 82%,
-    rgba(0, 0, 0, 0) 99%
+    rgba(0, 0, 0, 1) 84%,
+    rgba(0, 0, 0, 0.45) 94%,
+    rgba(0, 0, 0, 0) 100%
   );
-  filter: drop-shadow(0 20px 50px rgba(56, 189, 248, 0.18));
+  filter: drop-shadow(0 18px 40px rgba(5, 8, 16, 0.85));
 }
 
 @media (min-width: 768px) {
   .rm-hero-portrait-wrap {
     align-items: flex-end;
-    padding-top: 14vh;
+    padding-top: 8.5vh;
   }
 
   .rm-hero-portrait {
-    height: min(63vh, 570px);
+    height: min(74vh, 650px);
   }
 }
 
