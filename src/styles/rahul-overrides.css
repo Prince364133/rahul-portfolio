@@ -19,7 +19,7 @@ html {
   transform: translateY(0);
 }
 
-/* Hero portrait centered cleanly: sits in upper-mid stage on mobile so text never crosses face */
+/* Hero portrait centered cleanly: sits below very-top title on desktop & mobile */
 .rm-hero-portrait-wrap {
   pointer-events: none;
   position: absolute;
@@ -27,12 +27,12 @@ html {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding-top: 13vh;
+  padding-top: 16vh;
   z-index: 6;
 }
 
 .rm-hero-portrait {
-  height: min(44vh, 380px);
+  height: min(42vh, 360px);
   width: auto;
   object-fit: contain;
   mask-image: linear-gradient(
@@ -55,11 +55,11 @@ html {
 @media (min-width: 768px) {
   .rm-hero-portrait-wrap {
     align-items: flex-end;
-    padding-top: 0;
+    padding-top: 14vh;
   }
 
   .rm-hero-portrait {
-    height: min(68vh, 620px);
+    height: min(63vh, 570px);
   }
 }
 

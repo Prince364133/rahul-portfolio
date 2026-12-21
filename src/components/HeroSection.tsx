@@ -152,14 +152,30 @@ export const HeroSection: React.FC = () => {
 
   return (
     <section
-      className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden pb-10 pt-8 md:block md:h-screen md:min-h-[700px] md:p-0"
+      className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden pb-10 pt-16 md:block md:h-screen md:min-h-[700px] md:p-0"
       id="top"
       style={{ overflowX: 'clip' }}
     >
+      {/* Very-top centered headline banner */}
+      <div className="pointer-events-none absolute inset-x-0 top-4 z-20 flex flex-col items-center justify-center px-4 text-center md:top-5">
+        <span className="label-ui text-[10px] uppercase tracking-[0.26em] text-[#38BDF8] sm:text-xs">
+          Rahul Mishra · @{rahulProfile.brandHandle}
+        </span>
+        <div
+          className="hero-heading mt-1 font-black uppercase leading-none tracking-[0.04em] text-white"
+          style={{
+            fontSize: 'clamp(1.35rem, 3.3vw, 2.75rem)',
+            textShadow: '0 6px 28px rgba(56, 189, 248, 0.22)',
+          }}
+        >
+          Meta Ads <span style={{ color: '#38BDF8', WebkitTextFillColor: '#38BDF8' }}>Specialist</span>
+        </div>
+      </div>
+
       {/* Subtle sky-blue ambient glow behind centered portrait */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[4vh] h-[56vh] md:top-[8vh] md:h-[64vh]"
+        className="pointer-events-none absolute inset-x-0 top-[6vh] h-[56vh] md:top-[10vh] md:h-[64vh]"
         style={{
           background:
             'radial-gradient(52% 55% at 50% 42%, rgba(56, 189, 248, 0.22) 0%, rgba(186, 230, 255, 0.06) 45%, transparent 78%)',
@@ -169,7 +185,7 @@ export const HeroSection: React.FC = () => {
       {/* 3D Inward Concave Curved Perspective Proof Strip (Desktop & Mobile) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[5vh] h-[36vh] select-none overflow-hidden sm:top-[7vh] sm:h-[42vh] md:top-[10vh] md:h-[50vh]"
+        className="pointer-events-none absolute inset-x-0 top-[11vh] h-[36vh] select-none overflow-hidden sm:top-[12vh] sm:h-[40vh] md:top-[14vh] md:h-[48vh]"
         style={{
           perspective: '680px',
           perspectiveOrigin: '50% 45%',
@@ -234,7 +250,7 @@ export const HeroSection: React.FC = () => {
       />
 
       {/* Hero Foreground Content */}
-      <div className="relative z-20 mt-[38vh] px-5 md:absolute md:inset-x-0 md:bottom-[7vh] md:mt-0 md:px-10">
+      <div className="relative z-20 mt-[40vh] px-5 md:absolute md:inset-x-0 md:bottom-[7vh] md:mt-0 md:px-10">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10 md:pl-[4%]">
           <div className="max-w-[680px]">
             <div className="flex flex-wrap items-center gap-3">
