@@ -26,6 +26,49 @@ export const SeoDirectoryBand: React.FC<SeoDirectoryBandProps> = ({ onNavigate }
       id="playbooks"
     >
       <div className="mx-auto max-w-[1120px]">
+        <div className="mb-12 rounded-[22px] border border-white/10 bg-[#090E1A] p-6 sm:p-8">
+          <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
+            <div>
+              <p className="handwriting text-xl text-[#BAE6FF]">Direct Answers Before You Message</p>
+              <h2 className="hero-heading mt-0.5 font-black uppercase tracking-tight text-xl sm:text-3xl">
+                Compliance, Scope &amp; Engagement FAQ
+              </h2>
+            </div>
+            <a
+              className="text-xs font-semibold uppercase tracking-[0.1em] text-[#38BDF8] hover:underline"
+              href="/pricing.md"
+            >
+              Engagement Models (.md) ↗
+            </a>
+          </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="rounded-2xl border border-white/10 bg-[#050810] p-4 sm:p-5">
+              <h3 className="text-sm font-extrabold text-white">Do you use cloaking to approve Meta ads?</h3>
+              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#CBD5E1]">
+                No. Every approval uses cloaking-free compliant ad copy, visual hook edits, clean landing bridges, and Business Manager hygiene so campaigns stay live at scale.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-[#050810] p-4 sm:p-5">
+              <h3 className="text-sm font-extrabold text-white">How quickly do you audit rejected ads?</h3>
+              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#CBD5E1]">
+                Initial copy, creative, and destination URL forensics start the same day after reviewing your Ads Manager rejections and Account Quality tab.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-[#050810] p-4 sm:p-5">
+              <h3 className="text-sm font-extrabold text-white">Which strict &amp; commercial niches are supported?</h3>
+              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#CBD5E1]">
+                Nutra, Ayurvedic, Medical, Gambling/iGaming, Stock/Trading, CBD/Hemp, Adult Wellness, Bitcoin/Crypto, Blackhat World niches, Real Estate, E-Commerce &amp; B2B.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-[#050810] p-4 sm:p-5">
+              <h3 className="text-sm font-extrabold text-white">Which markets &amp; billing currencies do you manage?</h3>
+              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#CBD5E1]">
+                US, European, and Indian ad accounts across USD, EUR, and INR — proven up to $90,739 single-account spend and 15.51x ROAS ($345,156 tracked revenue).
+              </p>
+            </div>
+          </div>
+        </div>
+
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="handwriting text-xl text-[#BAE6FF]">Explore by Service, Niche &amp; Proof</p>
@@ -127,6 +170,7 @@ export const SeoDirectoryBand: React.FC<SeoDirectoryBandProps> = ({ onNavigate }
               <li className="pt-2 border-t border-white/10 text-xs text-[#94A3B8]">
                 <a className="hover:text-[#38BDF8]" href="/llms.txt">llms.txt</a> ·{' '}
                 <a className="hover:text-[#38BDF8]" href="/services.md">services.md</a> ·{' '}
+                <a className="hover:text-[#38BDF8]" href="/pricing.md">pricing.md</a> ·{' '}
                 <a className="hover:text-[#38BDF8]" href="/sitemap.xml">sitemap.xml</a>
               </li>
             </ul>

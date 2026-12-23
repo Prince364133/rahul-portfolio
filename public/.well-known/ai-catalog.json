@@ -1,0 +1,14 @@
+{
+  "version": "1.0",
+  "site": "https://rahuladsfixer.online",
+  "name": "Rahul Mishra (@RahulAdsFixer)",
+  "resources": [
+    { "type": "llms", "url": "https://rahuladsfixer.online/llms.txt" },
+    { "type": "llms-full", "url": "https://rahuladsfixer.online/llms-full.txt" },
+    { "type": "markdown-doc", "url": "https://rahuladsfixer.online/services.md" },
+    { "type": "pricing", "url": "https://rahuladsfixer.online/pricing.md" },
+    { "type": "sitemap", "url": "https://rahuladsfixer.online/sitemap.xml" },
+    { "type": "tool", "name": "Meta Ad Copy Policy Risk Checker", "url": "https://rahuladsfixer.online/tools/meta-ad-policy-checker" },
+    { "type": "tool", "name": "ROAS & Safe Budget Scaling Calculator", "url": "https://rahuladsfixer.online/tools/roas-scaling-calculator" }
+  ]
+}

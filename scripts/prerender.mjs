@@ -15,6 +15,9 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+const fallbackWrapStyle =
+  'max-width:960px;margin:0 auto;padding:48px 20px;color:#e2e8f0;font-family:Inter,system-ui,sans-serif;line-height:1.6';
+
 async function run() {
   const viteServer = await createServer({
     root: rootDir,
@@ -39,8 +42,9 @@ async function run() {
   const routeDefs = [
     {
       path: '/',
+      markdown: `# Rahul Mishra (@RahulAdsFixer)\n\n${rahulProfile.heroSummary}\n\n## Services\n${servicePlaybooks.map((s) => `- [${s.h1}](${SITE_URL}/services/${s.slug})`).join('\n')}\n`,
       bodyHtml: `
-        <section class="sr-only" aria-label="SEO Summary">
+        <main style="${fallbackWrapStyle}">
           <h1>Rahul Mishra (RahulAdsFixer) — Meta Ads Specialist &amp; Ad Compliance Fixer</h1>
           <p>${escapeHtml(rahulProfile.heroSummary)}</p>
           <ul>
@@ -48,27 +52,28 @@ async function run() {
           </ul>
           <h2>Services</h2>
           <ul>
-            ${servicePlaybooks.map((s) => `<li><a href="/services/${s.slug}">${escapeHtml(s.h1)}</a></li>`).join('\n')}
+            ${servicePlaybooks.map((s) => `<li><a href="/services/${s.slug}" style="color:#38bdf8">${escapeHtml(s.h1)}</a></li>`).join('\n')}
           </ul>
           <h2>Industries Served</h2>
           <ul>
-            ${industryPlaybooks.map((i) => `<li><a href="/industries/${i.slug}">${escapeHtml(i.h1)}</a></li>`).join('\n')}
+            ${industryPlaybooks.map((i) => `<li><a href="/industries/${i.slug}" style="color:#38bdf8">${escapeHtml(i.h1)}</a></li>`).join('\n')}
           </ul>
           <h2>Case Studies &amp; Free Tools</h2>
           <ul>
-            ${rahulProfile.caseStudies.map((c) => `<li><a href="/case-studies/${c.id}">${escapeHtml(c.name)}</a> — ${escapeHtml(c.headlineMetric)}</li>`).join('\n')}
-            <li><a href="/tools/meta-ad-policy-checker">Meta Ad Copy Policy Risk Checker</a></li>
-            <li><a href="/tools/roas-scaling-calculator">ROAS &amp; Safe Meta Budget Scaling Calculator</a></li>
-            <li><a href="/guides/${comparisonGuide.slug}">${escapeHtml(comparisonGuide.h1)}</a></li>
-            <li><a href="/compare/${comparisonVsPage.slug}">${escapeHtml(comparisonVsPage.h1)}</a></li>
+            ${rahulProfile.caseStudies.map((c) => `<li><a href="/case-studies/${c.id}" style="color:#38bdf8">${escapeHtml(c.name)}</a> — ${escapeHtml(c.headlineMetric)}</li>`).join('\n')}
+            <li><a href="/tools/meta-ad-policy-checker" style="color:#38bdf8">Meta Ad Copy Policy Risk Checker</a></li>
+            <li><a href="/tools/roas-scaling-calculator" style="color:#38bdf8">ROAS &amp; Safe Meta Budget Scaling Calculator</a></li>
+            <li><a href="/guides/${comparisonGuide.slug}" style="color:#38bdf8">${escapeHtml(comparisonGuide.h1)}</a></li>
+            <li><a href="/compare/${comparisonVsPage.slug}" style="color:#38bdf8">${escapeHtml(comparisonVsPage.h1)}</a></li>
           </ul>
-        </section>`,
+        </main>`,
     },
     ...servicePlaybooks.map((s) => ({
       path: `/services/${s.slug}`,
+      markdown: `# ${s.h1}\n\n${s.heroSub}\n\n## ${s.problemTitle}\n${s.problemPoints.map((p) => `- ${p}`).join('\n')}\n\n## Execution Steps\n${s.solutionSteps.map((st) => `${st.step}. **${st.title}**: ${st.detail}`).join('\n')}\n\n## Deliverables\n${s.deliverables.map((d) => `- ${d}`).join('\n')}\n`,
       bodyHtml: `
-        <main class="sr-only">
-          <nav aria-label="Breadcrumb"><a href="/">Home</a> / <span>${escapeHtml(s.eyebrow)}</span></nav>
+        <main style="${fallbackWrapStyle}">
+          <nav aria-label="Breadcrumb"><a href="/" style="color:#38bdf8">Home</a> / <span>${escapeHtml(s.eyebrow)}</span></nav>
           <h1>${escapeHtml(s.h1)}</h1>
           <p>${escapeHtml(s.heroSub)}</p>
           <h2>${escapeHtml(s.problemTitle)}</h2>
@@ -81,9 +86,10 @@ async function run() {
     })),
     ...industryPlaybooks.map((ind) => ({
       path: `/industries/${ind.slug}`,
+      markdown: `# ${ind.h1}\n\n${ind.heroSummary}\n\n## Policy Triggers & Fixes\n${ind.policyTriggers.map((t) => `- Trigger: ${t.trigger}\n  Fix: ${t.safeFix}`).join('\n')}\n\n## Safe Scaling Funnel\n${ind.funnelBlueprint.map((b, idx) => `${idx + 1}. ${b}`).join('\n')}\n`,
       bodyHtml: `
-        <main class="sr-only">
-          <nav aria-label="Breadcrumb"><a href="/">Home</a> / <span>${escapeHtml(ind.name)}</span></nav>
+        <main style="${fallbackWrapStyle}">
+          <nav aria-label="Breadcrumb"><a href="/" style="color:#38bdf8">Home</a> / <span>${escapeHtml(ind.name)}</span></nav>
           <h1>${escapeHtml(ind.h1)}</h1>
           <p>${escapeHtml(ind.heroSummary)}</p>
           <h2>Policy Triggers &amp; Safe Fixes</h2>
@@ -96,9 +102,10 @@ async function run() {
     })),
     ...rahulProfile.caseStudies.map((cs) => ({
       path: `/case-studies/${cs.id}`,
+      markdown: `# ${cs.name}\n\n${cs.description}\n\n**${cs.headlineMetric}**\n\n## Challenge\n${cs.challenge}\n\n## Strategy\n${cs.strategy.map((s) => `- ${s}`).join('\n')}\n\n## Verified Results\n${cs.results.map((r) => `- ${r}`).join('\n')}\n`,
       bodyHtml: `
-        <article class="sr-only">
-          <nav aria-label="Breadcrumb"><a href="/">Home</a> / <span>${escapeHtml(cs.name)}</span></nav>
+        <article style="${fallbackWrapStyle}">
+          <nav aria-label="Breadcrumb"><a href="/" style="color:#38bdf8">Home</a> / <span>${escapeHtml(cs.name)}</span></nav>
           <h1>${escapeHtml(cs.name)}</h1>
           <p>${escapeHtml(cs.description)}</p>
           <p><strong>${escapeHtml(cs.headlineMetric)}</strong></p>
@@ -111,8 +118,9 @@ async function run() {
     })),
     {
       path: `/guides/${comparisonGuide.slug}`,
+      markdown: `# ${comparisonGuide.h1}\n\nUpdated: ${comparisonGuide.updatedDate}\n\n${comparisonGuide.summary}\n\n${comparisonGuide.triggerTable.map((r) => `- **${r.category}**: Flagged: ${r.flaggedPattern} | Fix: ${r.compliantFix}`).join('\n')}\n`,
       bodyHtml: `
-        <article class="sr-only">
+        <article style="${fallbackWrapStyle}">
           <h1>${escapeHtml(comparisonGuide.h1)}</h1>
           <p>${escapeHtml(comparisonGuide.summary)}</p>
           <table>${comparisonGuide.triggerTable.map((r) => `<tr><th>${escapeHtml(r.category)}</th><td>${escapeHtml(r.flaggedPattern)}</td><td>${escapeHtml(r.compliantFix)}</td></tr>`).join('')}</table>
@@ -120,8 +128,9 @@ async function run() {
     },
     {
       path: `/compare/${comparisonVsPage.slug}`,
+      markdown: `# ${comparisonVsPage.h1}\n\n${comparisonVsPage.tldr}\n\n${comparisonVsPage.rows.map((r) => `- **${r.dimension}**: Generic: ${r.generic} vs RahulAdsFixer: ${r.fixer}`).join('\n')}\n`,
       bodyHtml: `
-        <article class="sr-only">
+        <article style="${fallbackWrapStyle}">
           <h1>${escapeHtml(comparisonVsPage.h1)}</h1>
           <p>${escapeHtml(comparisonVsPage.tldr)}</p>
           <table>${comparisonVsPage.rows.map((r) => `<tr><th>${escapeHtml(r.dimension)}</th><td>${escapeHtml(r.generic)}</td><td>${escapeHtml(r.fixer)}</td></tr>`).join('')}</table>
@@ -129,16 +138,18 @@ async function run() {
     },
     {
       path: '/tools/meta-ad-policy-checker',
+      markdown: `# Meta Ad Copy Policy Risk Checker\n\nPre-flight compliance scanner at ${SITE_URL}/tools/meta-ad-policy-checker.\n`,
       bodyHtml: `
-        <main class="sr-only">
+        <main style="${fallbackWrapStyle}">
           <h1>Meta Ad Copy Policy Risk Checker</h1>
           <p>Scan your Facebook and Instagram ad headlines and primary text for Meta rejection triggers across Nutra, Ayurvedic, iGaming, CBD, Crypto, Stock Market, Medical, Real Estate &amp; E-Commerce before launching.</p>
         </main>`,
     },
     {
       path: '/tools/roas-scaling-calculator',
+      markdown: `# ROAS & Safe Meta Budget Scaling Calculator\n\nUnit-economic calculator at ${SITE_URL}/tools/roas-scaling-calculator.\n`,
       bodyHtml: `
-        <main class="sr-only">
+        <main style="${fallbackWrapStyle}">
           <h1>ROAS &amp; Safe Meta Budget Scaling Calculator</h1>
           <p>Calculate break-even ROAS, maximum allowable CPA, and ban-safe +20% daily Meta Ads budget increases.</p>
         </main>`,
@@ -147,7 +158,10 @@ async function run() {
 
   for (const r of routeDefs) {
     const meta = resolveRouteMeta(r.path);
+    const mdHref = r.path === '/' ? '/services.md' : `${r.path}.md`;
     const jsonLdTag = `<script id="rm-jsonld" type="application/ld+json">${JSON.stringify(meta.jsonLd)}</script>`;
+    const mdLinkTag = `<link rel="alternate" type="text/markdown" href="${mdHref}" />`;
+
     let html = baseHtml
       .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(meta.title)}</title>`)
       .replace(
@@ -170,19 +184,45 @@ async function run() {
         /<meta\s+property="og:url"[\s\S]*?\/>/i,
         `<meta property="og:url" content="${escapeHtml(meta.canonical)}" />`
       )
-      .replace('</head>', `${jsonLdTag}\n  </head>`)
+      .replace('</head>', `  ${mdLinkTag}\n  ${jsonLdTag}\n  </head>`)
       .replace('<div id="root"></div>', `<div id="root">${r.bodyHtml}</div>`);
 
     if (r.path === '/') {
       fs.writeFileSync(path.join(distDir, 'index.html'), html, 'utf8');
     } else {
-      const targetDir = path.join(distDir, r.path.replace(/^\/+/, ''));
+      const cleanRel = r.path.replace(/^\/+/, '');
+      const targetDir = path.join(distDir, cleanRel);
       fs.mkdirSync(targetDir, { recursive: true });
       fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf8');
+
+      // Also emit clean Markdown mirror at dist/<route>.md
+      if (r.markdown) {
+        fs.mkdirSync(path.dirname(path.join(distDir, `${cleanRel}.md`)), { recursive: true });
+        fs.writeFileSync(path.join(distDir, `${cleanRel}.md`), r.markdown, 'utf8');
+      }
     }
   }
 
-  // Generate sitemap.xml
+  // Real 404.html for not_found_handling: "404-page" (AR-READ-02)
+  const html404 = `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>404 Page Not Found | RahulAdsFixer</title>
+  </head>
+  <body style="background:#050810;color:#e2e8f0;font-family:Inter,system-ui,sans-serif;padding:64px 20px;text-align:center;">
+    <main style="max-width:560px;margin:0 auto;">
+      <h1 style="font-size:48px;margin:0;color:#38bdf8;">404</h1>
+      <p style="margin:12px 0 24px;color:#cbd5e1;">That page does not exist on RahulAdsFixer.</p>
+      <p><a href="/" style="color:#38bdf8;font-weight:700;">← Back to Home</a> · <a href="/tools/meta-ad-policy-checker" style="color:#38bdf8;">Free Ad Policy Checker</a></p>
+    </main>
+  </body>
+</html>
+`;
+  fs.writeFileSync(path.join(distDir, '404.html'), html404, 'utf8');
+
   const today = '2026-12-23';
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -200,7 +240,7 @@ ${routeDefs
 </urlset>
 `;
   fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
-  console.log(`Prerendered ${routeDefs.length} routes and generated sitemap.xml in dist/`);
+  console.log(`Prerendered ${routeDefs.length} routes + 404.html + markdown mirrors + sitemap.xml in dist/`);
 }
 
 run().catch((err) => {

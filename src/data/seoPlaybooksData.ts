@@ -94,7 +94,7 @@ export const servicePlaybooks: ServicePlaybookPage[] = [
   },
   {
     slug: 'disabled-ad-account-recovery',
-    titleTag: 'Disabled Meta Ad Account Recovery Expert | RahulAdsFixer',
+    titleTag: 'Disabled Meta Ad Account Recovery | RahulAdsFixer',
     metaDescription:
       'Recover restricted Meta Business Managers and disabled Facebook ad accounts with structured audits, asset cleanup, and compliant appeal workflows.',
     h1: 'Disabled Meta Ad Account & Business Manager Recovery',
@@ -144,7 +144,7 @@ export const servicePlaybooks: ServicePlaybookPage[] = [
   },
   {
     slug: 'safe-meta-ads-scaling',
-    titleTag: 'Safe Meta Ads Scaling Specialist | 15.51x ROAS | RahulAdsFixer',
+    titleTag: 'Safe Meta Ads Scaling | 15.51x ROAS | RahulAdsFixer',
     metaDescription:
       'Scale Meta Ads daily budgets without triggering bans or CPA spikes. Proven 15.51x ROAS ($345,156 rev) & 12,537 FTD conversions @ $7.24 CPA.',
     h1: 'Safe Meta Ads Scaling Without Bans or CPA Collapse',
@@ -248,7 +248,7 @@ export const industryPlaybooks: IndustryPlaybookPage[] = [
   {
     slug: 'nutra-meta-ads',
     name: 'Nutra & Supplements',
-    titleTag: 'Nutra Meta Ads Specialist | Supplement Ad Approval | RahulAdsFixer',
+    titleTag: 'Nutra Meta Ads Approval & Scaling | RahulAdsFixer',
     metaDescription:
       'Approve rejected Nutra & dietary supplement ads on Meta and scale profitably. Policy-safe hooks, compliant pre-sell bridges & clean scaling.',
     h1: 'Nutra & Supplement Meta Ads Approval & Safe Scaling',
@@ -294,7 +294,7 @@ export const industryPlaybooks: IndustryPlaybookPage[] = [
   {
     slug: 'ayurvedic-meta-ads',
     name: 'Ayurvedic & Herbal',
-    titleTag: 'Ayurvedic Meta Ads Specialist | Herbal Ad Compliance | RahulAdsFixer',
+    titleTag: 'Ayurvedic Meta Ads Compliance & Growth | RahulAdsFixer',
     metaDescription:
       'Proven Ayurvedic & herbal Meta Ads specialist (ex-Aadhi Ayurveda). Fix rejected herbal ads and scale D2C wellness brands safely.',
     h1: 'Ayurvedic & Herbal Product Meta Ads Approval & Growth',
@@ -332,7 +332,7 @@ export const industryPlaybooks: IndustryPlaybookPage[] = [
   {
     slug: 'gambling-igaming-meta-ads',
     name: 'Gambling & iGaming',
-    titleTag: 'Gambling & iGaming Meta Ads Expert | 12,537 FTDs | RahulAdsFixer',
+    titleTag: 'Gambling & iGaming Meta Ads Expert | RahulAdsFixer',
     metaDescription:
       'Scale iGaming & online gaming Meta Ads profitably. Proven 12,537 firstDepositArrival conversions on $90,739.28 spend at $7.24 CPA.',
     h1: 'iGaming & High-Compliance Acquisition Meta Ads Scaling',
@@ -370,7 +370,7 @@ export const industryPlaybooks: IndustryPlaybookPage[] = [
   {
     slug: 'cbd-hemp-meta-ads',
     name: 'CBD & Hemp Wellness',
-    titleTag: 'CBD & Hemp Wellness Meta Ads Approval | RahulAdsFixer',
+    titleTag: 'CBD & Hemp Meta Ads Approval | RahulAdsFixer',
     metaDescription:
       'Navigate Meta restricted-substances policies for hemp & topical CBD wellness products with compliant funnels, safe copy & brand-led scaling.',
     h1: 'CBD & Hemp Wellness Meta Ads Compliance & Scaling',
@@ -408,7 +408,7 @@ export const industryPlaybooks: IndustryPlaybookPage[] = [
   {
     slug: 'crypto-stock-market-meta-ads',
     name: 'Crypto, Bitcoin & Stock Market',
-    titleTag: 'Crypto, Bitcoin & Stock Market Meta Ads Expert | RahulAdsFixer',
+    titleTag: 'Crypto & Stock Market Meta Ads Expert | RahulAdsFixer',
     metaDescription:
       'Approve & scale Stock Market education, Trading & Crypto/Web3 Meta Ads without "Get Rich Quick" policy rejections.',
     h1: 'Bitcoin, Crypto & Stock Market Meta Ads Specialist',
@@ -446,7 +446,7 @@ export const industryPlaybooks: IndustryPlaybookPage[] = [
   {
     slug: 'medical-healthcare-meta-ads',
     name: 'Medical & Healthcare',
-    titleTag: 'Medical & Healthcare Meta Ads Specialist | Clinic Leads | RahulAdsFixer',
+    titleTag: 'Medical & Clinic Meta Ads Specialist | RahulAdsFixer',
     metaDescription:
       'Compliant Meta Ads for clinics, doctors, diagnostics & health brands. Avoid personal-attribute bans and generate steady patient leads.',
     h1: 'Medical, Clinic & Healthcare Meta Ads Compliance & Lead Gen',
@@ -484,7 +484,7 @@ export const industryPlaybooks: IndustryPlaybookPage[] = [
   {
     slug: 'real-estate-meta-ads',
     name: 'Real Estate',
-    titleTag: 'Real Estate Meta Ads Lead Generation Expert | RahulAdsFixer',
+    titleTag: 'Real Estate Meta Ads Lead Generation | RahulAdsFixer',
     metaDescription:
       'Generate qualified property buyer & investor leads on Meta under Special Ad Category Housing rules with WhatsApp & funnel qualification.',
     h1: 'Real Estate Meta Ads Lead Generation & Buyer Qualification',
@@ -522,7 +522,7 @@ export const industryPlaybooks: IndustryPlaybookPage[] = [
   {
     slug: 'ecommerce-roas-scaling',
     name: 'E-Commerce Products',
-    titleTag: 'E-Commerce Meta Ads ROAS Scaling | 15.51x ROAS | RahulAdsFixer',
+    titleTag: 'E-Commerce Meta Ads Scaling | 15.51x ROAS',
     metaDescription:
       'Scale D2C e-commerce brands with Meta Ads: $345,156 tracked revenue at 15.51x ROAS, $0.31 CPC, and +975% YoY purchase growth.',
     h1: 'E-Commerce & D2C Meta Ads Revenue Scaling (15.51x ROAS)',
@@ -560,7 +560,7 @@ export const industryPlaybooks: IndustryPlaybookPage[] = [
   {
     slug: 'adult-wellness-meta-ads',
     name: 'Adult & Wellness Toys',
-    titleTag: 'Adult Wellness & Restricted Niche Meta Ads | RahulAdsFixer',
+    titleTag: 'Adult Wellness Niche Meta Ads | RahulAdsFixer',
     metaDescription:
       'Compliant Meta Ads strategies for adult wellness, intimacy products & competitive Blackhat World niches without cloaking.',
     h1: 'Adult Wellness & High-Scrutiny Niche Meta Ads Strategy',
@@ -599,7 +599,7 @@ export const industryPlaybooks: IndustryPlaybookPage[] = [
 
 export const comparisonGuide = {
   slug: 'meta-ad-policy-compliance-checklist',
-  titleTag: 'Meta Ad Rejection Fix Checklist & Policy Guide | RahulAdsFixer',
+  titleTag: 'Meta Ad Policy Fix Checklist & Guide | RahulAdsFixer',
   metaDescription:
     'Complete checklist for fixing Meta rejected ads, recovering disabled ad accounts, and scaling high-compliance niches without bans.',
   h1: 'Meta Ad Policy Compliance Checklist: Fix Rejections & Scale Safely',

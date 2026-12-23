@@ -5,6 +5,8 @@
 ## Core Pages
 - [Home](https://rahuladsfixer.online/): Portfolio overview, verified ad manager screenshots, and industry coverage
 - [Services Spec (Markdown)](https://rahuladsfixer.online/services.md): Structured breakdown of services, verticals, and engagement scope
+- [Engagement Models & Pricing](https://rahuladsfixer.online/pricing.md): Audit sprint, scaling retainer, and funnel build scope
+- [AI Catalog JSON](https://rahuladsfixer.online/.well-known/ai-catalog.json): Machine-readable index of site surfaces
 - [Full Site Context](https://rahuladsfixer.online/llms-full.txt): Complete single-file profile, case studies, compliance guidelines, and contact info
 
 ## Core Services

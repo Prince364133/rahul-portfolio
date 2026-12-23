@@ -1,7 +1,19 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, AlertTriangle, CheckCircle2, Calculator, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, AlertTriangle, CheckCircle2, Calculator, ShieldCheck, Download } from 'lucide-react';
 import { rahulProfile } from '../data/rahulData';
 import { buildWhatsAppHref, trackEvent } from '../utils/analytics';
+
+function triggerDownloadMarkdown(filename: string, content: string): void {
+  const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
 
 interface ToolsViewProps {
   toolSlug: 'meta-ad-policy-checker' | 'roas-scaling-calculator';
@@ -262,18 +274,31 @@ export const ToolsView: React.FC<ToolsViewProps> = ({ toolSlug, onNavigate }) =>
                     <p className="mt-1 text-xs text-slate-300 leading-relaxed">
                       Send this copy + niche directly to RahulAdsFixer on WhatsApp for compliant rewrite & safe scaling review.
                     </p>
-                    <a
-                      className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#38BDF8] px-4 py-2 label-ui text-[11px] uppercase tracking-[0.08em] text-[#050810]"
-                      href={buildWhatsAppHref(
-                        rahulProfile.whatsappUrl,
-                        `Hi RahulAdsFixer, I checked my ${niche} ad copy (Score: ${scanReport.score}/100) and need help approving/scaling my Meta ads.`
-                      )}
-                      rel="noreferrer noopener"
-                      target="_blank"
-                      onClick={() => trackEvent('whatsapp_cta_clicked', { location: 'policy_checker_tool', niche })}
-                    >
-                      Fix My Ad With RahulAdsFixer ↗
-                    </a>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <a
+                        className="inline-flex items-center gap-2 rounded-full bg-[#38BDF8] px-4 py-2 label-ui text-[11px] uppercase tracking-[0.08em] text-[#050810]"
+                        href={buildWhatsAppHref(
+                          rahulProfile.whatsappUrl,
+                          `Hi RahulAdsFixer, I checked my ${niche} ad copy (Score: ${scanReport.score}/100) and need help approving/scaling my Meta ads.`
+                        )}
+                        rel="noreferrer noopener"
+                        target="_blank"
+                        onClick={() => trackEvent('whatsapp_cta_clicked', { location: 'policy_checker_tool', niche })}
+                      >
+                        Fix My Ad With RahulAdsFixer ↗
+                      </a>
+                      <button
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 py-2 label-ui text-[11px] uppercase tracking-[0.08em] text-white hover:border-[#38BDF8]"
+                        type="button"
+                        onClick={() => {
+                          trackEvent('lead_magnet_downloaded', { asset: 'policy_audit_checklist', niche });
+                          const md = `# Meta Ad Pre-Flight Compliance Report\n\n- **Niche:** ${niche}\n- **Score:** ${scanReport.score}/100 (${scanReport.status})\n- **Headline:** ${headline}\n- **Primary Text:** ${primaryText}\n\n## Findings\n${scanReport.hits.length ? scanReport.hits.map((h) => `- **${h.label} (${h.severity})**: ${h.fix}`).join('\n') : '- Zero copy trigger flags detected.'}\n\n## Contact RahulAdsFixer\nWhatsApp: +91 9540 136 589 | https://rahuladsfixer.online\n`;
+                          triggerDownloadMarkdown('RahulAdsFixer-Policy-Audit.md', md);
+                        }}
+                      >
+                        <Download className="h-3.5 w-3.5" /> Save Report (.md)
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -372,7 +397,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({ toolSlug, onNavigate }) =>
                   <p className="mt-4 text-sm text-slate-600 leading-relaxed">
                     Keeping each CBO budget increase within 15–20% every 48–72 hours protects delivery stability and helps prevent unnecessary automated Meta review spikes.
                   </p>
-                  <div className="mt-5">
+                  <div className="mt-5 flex flex-wrap gap-2">
                     <a
                       className="inline-flex items-center gap-2 rounded-full bg-[#0B1220] px-5 py-2.5 label-ui text-xs uppercase tracking-[0.08em] text-white hover:bg-blue-700"
                       href={buildWhatsAppHref(
@@ -385,6 +410,17 @@ export const ToolsView: React.FC<ToolsViewProps> = ({ toolSlug, onNavigate }) =>
                     >
                       Scale This Funnel With RahulAdsFixer ↗
                     </a>
+                    <button
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-300 bg-slate-50 px-4 py-2.5 label-ui text-xs uppercase tracking-[0.08em] text-[#0F172A] hover:border-blue-600"
+                      type="button"
+                      onClick={() => {
+                        trackEvent('lead_magnet_downloaded', { asset: 'roas_scaling_plan' });
+                        const md = `# Safe Meta Ads Scaling Plan\n\n- **AOV / Deposit:** $${aov}\n- **Gross Margin:** ${marginPct}%\n- **Break-Even ROAS:** ${calc.breakEvenRoas}x\n- **Target Profit ROAS:** ${calc.targetRoas}x\n- **Max Allowable CPA:** $${calc.maxCpa}\n- **Next Safe Daily Cap (+20% rule):** $${calc.safeNextDailyBudget}/day\n\nGenerated via https://rahuladsfixer.online/tools/roas-scaling-calculator\n`;
+                        triggerDownloadMarkdown('RahulAdsFixer-Scaling-Plan.md', md);
+                      }}
+                    >
+                      <Download className="h-3.5 w-3.5" /> Save Plan (.md)
+                    </button>
                   </div>
                 </div>
               </div>
