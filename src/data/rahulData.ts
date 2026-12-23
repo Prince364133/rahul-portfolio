@@ -39,7 +39,7 @@ export const rahulProfile = {
   phone: '+91 9540 136 589',
   whatsappUrl: 'https://wa.me/919540136589',
   email: 'rahulmishra9540136589@gmail.com',
-  resumeUrl: './Rahul-Mishra-Resume.pdf',
+  resumeUrl: '/Rahul-Mishra-Resume.pdf',
   heroSummary:
     'Known as RahulAdsFixer — 4+ years approving Meta-rejected ads, recovering disabled ad accounts, and safely scaling high-compliance & D2C campaigns across USD, EUR, and INR markets.',
   heroHighlightPrefix: 'I turn restricted & competitive ads into ',
@@ -131,7 +131,7 @@ export const rahulProfile = {
       name: 'US Acquisition — 12,537 First Deposits',
       description:
         'Scaled a US high-compliance acquisition account to 12,537 firstDepositArrival conversions across 9.96M+ impressions at $7.24 average CPA without account shutdowns.',
-      coverImage: './media/proof/us-first-deposit.webp',
+      coverImage: '/media/proof/us-first-deposit.webp',
       headlineMetric: '$7.24 Avg CPA · $90,739.28 Spend',
       subMetrics: [
         { label: 'Conversions', value: '12,537' },
@@ -162,7 +162,7 @@ export const rahulProfile = {
       name: 'E-Commerce & Brand Sales — 15.51x ROAS',
       description:
         'Delivered $345,156 in tracked Meta Ads revenue (+23.72%) with 15.51x ROAS, $0.31 CPC, $7 CPM, and $6.69 CPA.',
-      coverImage: './media/proof/roas-345k-dashboard.webp',
+      coverImage: '/media/proof/roas-345k-dashboard.webp',
       headlineMetric: '15.51x ROAS · $345,156 Revenue',
       subMetrics: [
         { label: 'Tracked Revenue', value: '$345,156' },
@@ -193,7 +193,7 @@ export const rahulProfile = {
       name: 'E-Commerce YoY Scaling — +975% Purchases',
       description:
         'Scaled website purchases from 16 to 172 (+975.00% YoY growth) and from 0 to 121 purchases across retargeting & catalog ad sets.',
-      coverImage: './media/proof/yoy-purchases-975.webp',
+      coverImage: '/media/proof/yoy-purchases-975.webp',
       headlineMetric: '+975.00% Purchase Growth · 210,806 Reach',
       subMetrics: [
         { label: 'YoY Growth', value: '+975.00%' },
@@ -222,7 +222,7 @@ export const rahulProfile = {
       name: '7-Ad Creative Split Test — $0.54 CPL',
       description:
         'Tested 7 ad creatives simultaneously to deliver 823 website leads at $0.54 average CPL (winners as low as $0.37 per lead).',
-      coverImage: './media/proof/leads-823-054cpl.webp',
+      coverImage: '/media/proof/leads-823-054cpl.webp',
       headlineMetric: '823 Leads @ $0.54 · Best Ad $0.37 CPL',
       subMetrics: [
         { label: 'Website Leads', value: '823' },
@@ -251,7 +251,7 @@ export const rahulProfile = {
       name: 'European Lead Generation — €2.00 CPL',
       description:
         'Generated 256 website leads at €2.00 per lead on €512.81 spend, plus sister EU campaigns delivering 180–325 leads at €2.33–€3.16 CPL.',
-      coverImage: './media/proof/eu-leads-256.webp',
+      coverImage: '/media/proof/eu-leads-256.webp',
       headlineMetric: '€2.00 CPL · 256 EU Website Leads',
       subMetrics: [
         { label: 'Best EU CPL', value: '€2.00' },
@@ -281,7 +281,7 @@ export const rahulProfile = {
       name: '12-Campaign Scaling — 2,083 Leads @ $1.15',
       description:
         'Delivered 2,083 website leads across 12 parallel Meta campaigns at $1.15 average CPL on $2,394.15 spend.',
-      coverImage: './media/proof/twelve-campaigns-2083.webp',
+      coverImage: '/media/proof/twelve-campaigns-2083.webp',
       headlineMetric: '2,083 Leads @ $1.15 · 12 Campaigns',
       subMetrics: [
         { label: 'Total Leads', value: '2,083' },
@@ -310,7 +310,7 @@ export const rahulProfile = {
       name: 'EU Multi-Adset Scale — 325 Leads @ €2.33',
       description:
         'Scaled 4 European ad sets to 325 website leads at €2.33 CPL across 379,414 impressions (€756.24 spend).',
-      coverImage: './media/proof/eu-leads-325.webp',
+      coverImage: '/media/proof/eu-leads-325.webp',
       headlineMetric: '325 Leads @ €2.33 · 275,732 Reach',
       subMetrics: [
         { label: 'Website Leads', value: '325' },
@@ -338,7 +338,7 @@ export const rahulProfile = {
       name: 'International Funnel — 480 Leads @ $1.78',
       description:
         'Delivered 480 website leads at $1.78 per lead on $853.29 spend, plus $0.05–$0.13 instant form lead campaigns.',
-      coverImage: './media/proof/intl-leads-480.webp',
+      coverImage: '/media/proof/intl-leads-480.webp',
       headlineMetric: '480 Leads @ $1.78 · $853.29 Spend',
       subMetrics: [
         { label: 'Website Leads', value: '480' },
@@ -498,63 +498,63 @@ export const rahulProfile = {
       title: '12,537 First-Deposit Conversions',
       market: 'US Market · $90,739.28 Spend · $7.24 CPA',
       metric: '9.96M+ Impressions',
-      image: './media/proof/us-first-deposit.webp',
+      image: '/media/proof/us-first-deposit.webp',
     },
     {
       id: 'p2',
       title: '$345,156 Tracked Ad Revenue',
       market: '15.51x ROAS · $0.31 CPC · $7 CPM · $6.69 CPA',
       metric: '+23.72% Revenue',
-      image: './media/proof/roas-345k-dashboard.webp',
+      image: '/media/proof/roas-345k-dashboard.webp',
     },
     {
       id: 'p3',
       title: '256 EU Website Leads @ €2.00',
       market: 'European Market · €512.81 Spend',
       metric: '340,213 Impressions',
-      image: './media/proof/eu-leads-256.webp',
+      image: '/media/proof/eu-leads-256.webp',
     },
     {
       id: 'p4',
       title: '325 EU Website Leads @ €2.33',
       market: 'European Market · €756.24 Spend',
       metric: '379,414 Impressions',
-      image: './media/proof/eu-leads-325.webp',
+      image: '/media/proof/eu-leads-325.webp',
     },
     {
       id: 'p5',
       title: '2,083 Leads Across 12 Campaigns',
       market: 'Avg $1.15 CPL · $2,394.15 Spend',
       metric: '175,893 Reach',
-      image: './media/proof/twelve-campaigns-2083.webp',
+      image: '/media/proof/twelve-campaigns-2083.webp',
     },
     {
       id: 'p6',
       title: '480 Intl Website Leads @ $1.78',
       market: 'International Market · $853.29 Spend',
       metric: '115,119 Reach',
-      image: './media/proof/intl-leads-480.webp',
+      image: '/media/proof/intl-leads-480.webp',
     },
     {
       id: 'p7',
       title: '823 Website Leads @ $0.54 CPL',
       market: '7-Ad Creative Split Test · $443.16 Spend',
       metric: '125,440 Impressions',
-      image: './media/proof/leads-823-054cpl.webp',
+      image: '/media/proof/leads-823-054cpl.webp',
     },
     {
       id: 'p8',
       title: '+975% YoY Website Purchases',
       market: 'Year-over-Year Scaling · 172 vs 16',
       metric: '210,806 Reach',
-      image: './media/proof/yoy-purchases-975.webp',
+      image: '/media/proof/yoy-purchases-975.webp',
     },
     {
       id: 'p9',
       title: 'Mobile Lead Forms ($0.05–$0.13 CPL)',
       market: 'ZenZ Media Mobile Ads Manager',
       metric: '407+ Form Leads',
-      image: './media/proof/mobile-zenz-leads.webp',
+      image: '/media/proof/mobile-zenz-leads.webp',
     },
   ] as ProofItem[],
   availabilityRoles: ['RahulAdsFixer · Ad Approvals', 'Meta Ads Safe Scaling', 'B2B Brand Building'],

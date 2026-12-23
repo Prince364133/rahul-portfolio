@@ -63,7 +63,7 @@ export const ConnectFooter: React.FC = () => {
                 alt={rahulProfile.fullName}
                 className="absolute inset-0 h-full w-full object-contain"
                 draggable={false}
-                src="./media/rahul-portrait.webp"
+                src="/media/rahul-portrait.webp"
               />
             </div>
           </div>

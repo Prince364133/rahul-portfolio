@@ -2,14 +2,14 @@ import React, { useEffect, useRef } from 'react';
 import { rahulProfile } from '../data/rahulData';
 
 const carouselCards = [
-  { img: './media/proof/us-first-deposit.webp', tag: '$90.7K Spend', stat: '12,537 FTDs' },
-  { img: './media/proof/roas-345k-dashboard.webp', tag: '15.51x ROAS', stat: '$345,156 Rev' },
-  { img: './media/proof/eu-leads-256.webp', tag: 'Europe EUR', stat: '€2.00 / Lead' },
-  { img: './media/proof/twelve-campaigns-2083.webp', tag: '12 Campaigns', stat: '2,083 Leads' },
-  { img: './media/proof/intl-leads-480.webp', tag: 'International', stat: '480 Leads @ $1.78' },
-  { img: './media/proof/leads-823-054cpl.webp', tag: 'Split Test', stat: '823 Leads @ $0.54' },
-  { img: './media/proof/yoy-purchases-975.webp', tag: 'YoY Scale', stat: '+975% Purchases' },
-  { img: './media/proof/eu-leads-325.webp', tag: 'EU Funnel', stat: '325 Leads @ €2.33' },
+  { img: '/media/proof/us-first-deposit.webp', tag: '$90.7K Spend', stat: '12,537 FTDs' },
+  { img: '/media/proof/roas-345k-dashboard.webp', tag: '15.51x ROAS', stat: '$345,156 Rev' },
+  { img: '/media/proof/eu-leads-256.webp', tag: 'Europe EUR', stat: '€2.00 / Lead' },
+  { img: '/media/proof/twelve-campaigns-2083.webp', tag: '12 Campaigns', stat: '2,083 Leads' },
+  { img: '/media/proof/intl-leads-480.webp', tag: 'International', stat: '480 Leads @ $1.78' },
+  { img: '/media/proof/leads-823-054cpl.webp', tag: 'Split Test', stat: '823 Leads @ $0.54' },
+  { img: '/media/proof/yoy-purchases-975.webp', tag: 'YoY Scale', stat: '+975% Purchases' },
+  { img: '/media/proof/eu-leads-325.webp', tag: 'EU Funnel', stat: '325 Leads @ €2.33' },
 ];
 
 // Exact inward concave 3D cylinder curve parameters from theme
@@ -235,7 +235,7 @@ export const HeroSection: React.FC = () => {
           alt={`${rahulProfile.fullName} — ${rahulProfile.brandHandle}`}
           className="rm-hero-portrait"
           draggable={false}
-          src="./media/rahul-portrait.webp"
+          src="/media/rahul-portrait.webp"
         />
       </div>
 
