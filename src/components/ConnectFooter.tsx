@@ -175,30 +175,6 @@ export const ConnectFooter: React.FC = () => {
                 </span>
                 Email
               </a>
-
-              <a
-                className="group flex items-center gap-2.5 label-ui text-[0.7rem] uppercase tracking-[0.08em] text-[#E2E8F0] transition-colors duration-200 hover:text-[#38BDF8]"
-                href={rahulProfile.resumeUrl}
-                rel="noreferrer noopener"
-                target="_blank"
-              >
-                <span
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/25 text-[#DBF2FF] transition-all duration-300 group-hover:border-[#38BDF8]/55 group-hover:text-[#38BDF8]"
-                  style={{
-                    background:
-                      'linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%)',
-                  }}
-                >
-                  <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24">
-                    <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
-                    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
-                    <path d="M10 9H8" />
-                    <path d="M16 13H8" />
-                    <path d="M16 17H8" />
-                  </svg>
-                </span>
-                Resume
-              </a>
             </div>
           </div>
         </div>

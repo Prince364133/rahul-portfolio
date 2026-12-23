@@ -288,7 +288,7 @@ export const HeroSection: React.FC = () => {
               </span>
             </h1>
 
-            {/* View Results + Resume Button Side-by-Side (PC & Mobile) */}
+            {/* Primary Action Button (PC & Mobile) */}
             <div className="mt-5 flex flex-wrap items-center gap-3 md:mt-7">
               <a
                 className="relative inline-flex items-center overflow-hidden rounded-full label-ui uppercase tracking-[0.05em] text-[#050810] px-6 py-3 text-xs sm:px-8 sm:text-sm md:px-10 md:py-3.5 md:text-base transition-transform duration-300 hover:scale-[1.03]"
@@ -321,33 +321,6 @@ export const HeroSection: React.FC = () => {
                   </span>
                   View Results
                 </span>
-              </a>
-
-              <a
-                className="glass-chip inline-flex items-center gap-2 rounded-full px-6 py-3 label-ui text-xs uppercase tracking-[0.08em] text-[#FFFFFF] transition-all duration-300 hover:border-[#38BDF8] hover:text-[#38BDF8] sm:px-7 sm:text-sm md:py-3.5 md:text-base"
-                href={rahulProfile.resumeUrl}
-                rel="noopener noreferrer"
-                target="_blank"
-                style={{
-                  background: 'rgba(9, 14, 26, 0.72)',
-                  backdropFilter: 'blur(14px)',
-                }}
-              >
-                <svg
-                  aria-hidden="true"
-                  className="h-4 w-4 shrink-0"
-                  fill="none"
-                  stroke="#38BDF8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="1.8"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M14 3H7a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5V7.5z" />
-                  <path d="M14 3v4.5h4.5" />
-                  <path d="M9 12.5h6M9 16h4" />
-                </svg>
-                Resume
               </a>
             </div>
           </div>

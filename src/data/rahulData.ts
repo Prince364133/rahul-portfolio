@@ -39,7 +39,6 @@ export const rahulProfile = {
   phone: '+91 9540 136 589',
   whatsappUrl: 'https://wa.me/919540136589',
   email: 'rahulmishra9540136589@gmail.com',
-  resumeUrl: '/Rahul-Mishra-Resume.pdf',
   heroSummary:
     'Known as RahulAdsFixer — 4+ years approving Meta-rejected ads, recovering disabled ad accounts, and safely scaling high-compliance & D2C campaigns across USD, EUR, and INR markets.',
   heroHighlightPrefix: 'I turn restricted & competitive ads into ',
