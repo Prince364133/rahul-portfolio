@@ -90,10 +90,10 @@ export const ProjectsSection: React.FC = () => {
                     style={{ animationDelay: `${idx * -1.4}s` }}
                   />
                   <div className="flex h-full w-full flex-col overflow-hidden rounded-[12px]">
-                    <div className="relative h-[165px] w-full overflow-hidden bg-[#0B1220] sm:h-[185px]">
+                    <div className="relative h-[165px] w-full overflow-hidden bg-white sm:h-[185px]">
                       <img
                         alt={`${cs.name} — dashboard preview`}
-                        className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                        className="h-full w-full object-contain"
                         loading="lazy"
                         src={cs.coverImage}
                       />

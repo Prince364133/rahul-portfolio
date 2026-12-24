@@ -547,7 +547,7 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
         {/* Left Arrow Button */}
         <button
           aria-label="Previous industry"
-          className="absolute left-3 top-[52%] z-50 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-[#0F172A] shadow-lg transition hover:scale-105 hover:bg-slate-50 sm:left-5"
+          className="absolute left-3 top-[52%] z-50 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-[#0F172A] shadow-lg transition hover:bg-slate-100 sm:left-5"
           type="button"
           onClick={() => stepCarousel(-1)}
         >
@@ -557,7 +557,7 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
         {/* Right Arrow Button (Signature Blue) */}
         <button
           aria-label="Next industry"
-          className="absolute right-3 top-[52%] z-50 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#2563eb] text-white shadow-lg transition hover:scale-105 hover:bg-[#1d4ed8] sm:right-5"
+          className="absolute right-3 top-[52%] z-50 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#2563eb] text-white shadow-lg transition hover:bg-[#1d4ed8] sm:right-5"
           type="button"
           onClick={() => stepCarousel(1)}
         >

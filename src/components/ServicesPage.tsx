@@ -363,13 +363,13 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
                           </button>
                         </div>
                         <button
-                          className="block w-full cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-[#050810]"
+                          className="block w-full cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-white"
                           type="button"
                           onClick={() => setZoomedDesk(desk)}
                         >
                           <img
                             alt={desk.title}
-                            className="h-[168px] w-full object-cover transition duration-500 hover:scale-105"
+                            className="h-[185px] w-full object-contain"
                             loading="lazy"
                             src={desk.image}
                           />
@@ -618,10 +618,10 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
                             ↗ Inspect
                           </span>
                         </div>
-                        <div className="mx-3 overflow-hidden rounded-xl border border-slate-100 bg-[#060B16]">
+                        <div className="mx-3 overflow-hidden rounded-xl border border-slate-100 bg-white">
                           <img
                             alt={item.title}
-                            className="h-[152px] w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                            className="h-[168px] w-full object-contain"
                             loading="lazy"
                             src={item.image}
                           />
@@ -1002,7 +1002,7 @@ export const ServicePackageDetailView: React.FC<ServicePackageDetailViewProps> =
                 className="overflow-hidden rounded-[20px] border border-slate-200 bg-white shadow-sm"
                 key={d.id}
               >
-                <img alt={d.title} className="h-[140px] w-full object-cover" src={d.image} />
+                <img alt={d.title} className="h-[160px] w-full bg-white object-contain" src={d.image} />
                 <div className="p-4">
                   <span className="label-ui text-[10px] font-bold uppercase tracking-[0.1em] text-blue-700">
                     {d.tag}

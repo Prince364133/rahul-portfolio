@@ -279,7 +279,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
                   >
                     <img
                       alt={desk.title}
-                      className="h-[148px] w-full object-cover"
+                      className="h-[160px] w-full bg-white object-contain"
                       loading="lazy"
                       src={desk.image}
                     />

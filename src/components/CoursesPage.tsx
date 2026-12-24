@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -8,10 +8,6 @@ import {
   GraduationCap,
   Languages,
   Maximize2,
-  Pause,
-  Play,
-  Volume2,
-  VolumeX,
   X,
 } from 'lucide-react';
 import {
@@ -37,30 +33,8 @@ const COURSE_PAY_SELECTION: PaymentSelection = {
 
 export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
   const [openModules, setOpenModules] = useState<string[]>(['01', '04', '05']);
-  const [muted, setMuted] = useState(true);
-  const [playing, setPlaying] = useState(true);
   const [zoomedTrack, setZoomedTrack] = useState<CourseTrackCard | null>(null);
   const [paySelection, setPaySelection] = useState<PaymentSelection | null>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  const toggleMute = () => {
-    const v = videoRef.current;
-    if (!v) return;
-    v.muted = !muted;
-    setMuted(!muted);
-  };
-
-  const togglePlay = () => {
-    const v = videoRef.current;
-    if (!v) return;
-    if (v.paused) {
-      v.play().catch(() => {});
-      setPlaying(true);
-    } else {
-      v.pause();
-      setPlaying(false);
-    }
-  };
 
   const toggleModule = (num: string) => {
     setOpenModules((prev) =>
@@ -86,7 +60,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
 
   return (
     <div className="min-h-screen bg-[#050810] pb-24 text-white">
-      {/* Dark Hero with Rahul's Real Promo Video */}
+      {/* Dark Hero with Crisp ₹999 Lifetime Masterclass Pass Card */}
       <header className="px-5 pb-16 pt-24 sm:px-8 sm:pt-28 md:pb-20 md:pt-32">
         <div className="mx-auto max-w-[1160px]">
           <a
@@ -98,7 +72,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
           </a>
 
           <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-7">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/40 bg-[#38BDF8]/[0.12] px-3 py-1 label-ui text-[10px] uppercase tracking-[0.12em] text-[#38BDF8]">
                   <Clock className="h-3 w-3" /> 6 Hours · 10 Modules · 65 Lessons
@@ -118,27 +92,10 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
                 {masterclassCourse.fullDescription}
               </p>
 
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                <button
-                  className="cursor-pointer rounded-full bg-[#38BDF8] px-6 py-3 label-ui text-xs uppercase tracking-[0.08em] text-[#050810] transition hover:bg-[#7DD3FC]"
-                  type="button"
-                  onClick={() => setPaySelection(COURSE_PAY_SELECTION)}
-                >
-                  Enroll Now (₹999 · 180pay) ↗
-                </button>
-                <a
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-5 py-3 label-ui text-xs uppercase tracking-[0.08em] text-white hover:border-[#38BDF8]"
-                  href="/courses/meta-ads-mastery-bootcamp"
-                  onClick={(e) => handleNav(e, '/courses/meta-ads-mastery-bootcamp')}
-                >
-                  Full Syllabus <ArrowRight className="h-3.5 w-3.5" />
-                </a>
-              </div>
-
-              <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                 {masterclassCourse.topicPills.map((tp) => (
                   <div
-                    className="rounded-xl border border-white/[0.12] bg-[#090E1A] px-3 py-2"
+                    className="rounded-xl border border-white/[0.12] bg-[#090E1A] px-3 py-2.5"
                     key={tp.label}
                   >
                     <p className="text-[11px] font-extrabold text-white">{tp.label}</p>
@@ -148,50 +105,70 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
               </div>
             </div>
 
-            {/* Rahul's Real Promo Video + ₹999 Pass Card */}
-            <div className="space-y-4 lg:col-span-6">
+            {/* Clean ₹999 Lifetime Masterclass Pass Card (No Video) */}
+            <div className="lg:col-span-5">
               <div
-                className="relative overflow-hidden rounded-[26px] border border-[#38BDF8]/40 bg-[#090E1A] shadow-[0_24px_70px_rgba(0,0,0,0.55),0_0_40px_rgba(56,189,248,0.14)]"
+                className="relative overflow-hidden rounded-[26px] border border-[#38BDF8]/40 p-6 sm:p-7"
+                style={{
+                  background:
+                    'linear-gradient(155deg, rgba(14, 34, 58, 0.94) 0%, rgba(9, 14, 26, 0.96) 100%)',
+                  boxShadow:
+                    '0 24px 70px rgba(0, 0, 0, 0.55), 0 0 40px rgba(56, 189, 248, 0.14)',
+                }}
               >
-                <video
-                  autoPlay
-                  className="max-h-[420px] w-full bg-black object-cover"
-                  loop
-                  muted={muted}
-                  playsInline
-                  ref={videoRef}
-                  src={masterclassCourse.promoVideoUrl}
-                />
-                <div className="absolute left-3 top-3 flex items-center gap-2">
-                  <span className="rounded-full bg-[#050810]/85 px-3 py-1 label-ui text-[10px] uppercase tracking-[0.1em] text-[#38BDF8] backdrop-blur">
-                    ₹999 Lifetime · 6 Hours
-                  </span>
-                </div>
-                <div className="absolute bottom-3 right-3 flex items-center gap-2">
-                  <button
-                    aria-label={playing ? 'Pause video' : 'Play video'}
-                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-[#050810]/80 text-white backdrop-blur transition hover:border-[#38BDF8]"
-                    type="button"
-                    onClick={togglePlay}
-                  >
-                    {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-                  </button>
-                  <button
-                    aria-label={muted ? 'Unmute video' : 'Mute video'}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/25 bg-[#050810]/80 px-3 py-2 label-ui text-[10px] uppercase tracking-[0.08em] text-white backdrop-blur transition hover:border-[#38BDF8]"
-                    type="button"
-                    onClick={toggleMute}
-                  >
-                    {muted ? (
-                      <>
-                        <VolumeX className="h-3.5 w-3.5" /> Unmute
-                      </>
-                    ) : (
-                      <>
-                        <Volume2 className="h-3.5 w-3.5" /> Mute
-                      </>
-                    )}
-                  </button>
+                <span aria-hidden="true" className="edge-light pointer-events-none" />
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="label-ui text-[10px] uppercase tracking-[0.14em] text-[#38BDF8]">
+                      All-In-One Course Pass
+                    </span>
+                    <span className="rounded-full bg-[#38BDF8]/15 px-2.5 py-0.5 label-ui text-[10px] text-[#7DD3FC]">
+                      Lifetime Access
+                    </span>
+                  </div>
+                  <h2 className="mt-2 text-2xl font-black text-white">
+                    {masterclassCourse.passTitle}
+                  </h2>
+                  <p className="mt-1 text-xs text-[#BAE6FF]">
+                    {masterclassCourse.moduleSummary}
+                  </p>
+                  <div className="mt-4 flex items-baseline gap-2">
+                    <span className="text-4xl font-black text-[#38BDF8]">
+                      {masterclassCourse.priceInr}
+                    </span>
+                    <span className="text-base font-semibold text-[#CBD5E1]">
+                      ( {masterclassCourse.priceUsd} ) One-Time
+                    </span>
+                  </div>
+
+                  <ul className="mt-5 space-y-2.5">
+                    {masterclassCourse.passHighlights.map((h) => (
+                      <li
+                        className="flex items-center gap-2.5 text-sm font-medium text-[#E2E8F0]"
+                        key={h}
+                      >
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#38BDF8]" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-6 flex flex-col gap-2.5">
+                    <button
+                      className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#38BDF8] px-6 py-3 label-ui text-xs uppercase tracking-[0.08em] text-[#050810] transition hover:bg-[#7DD3FC]"
+                      type="button"
+                      onClick={() => setPaySelection(COURSE_PAY_SELECTION)}
+                    >
+                      Enroll Now (₹999 · 180pay) ↗
+                    </button>
+                    <a
+                      className="flex items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-5 py-2.5 label-ui text-[11px] uppercase tracking-[0.08em] text-white transition hover:border-[#38BDF8]"
+                      href="/courses/meta-ads-mastery-bootcamp"
+                      onClick={(e) => handleNav(e, '/courses/meta-ads-mastery-bootcamp')}
+                    >
+                      Full Syllabus &amp; Terms <ArrowRight className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -246,13 +223,13 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
                             </button>
                           </div>
                           <button
-                            className="block w-full cursor-pointer overflow-hidden rounded-xl border border-slate-100 bg-slate-100"
+                            className="block w-full cursor-pointer overflow-hidden rounded-xl border border-slate-100 bg-white"
                             type="button"
                             onClick={() => setZoomedTrack(tr)}
                           >
                             <img
                               alt={tr.title}
-                              className="h-[175px] w-full object-cover transition duration-500 hover:scale-105"
+                              className="h-[190px] w-full object-contain"
                               loading="lazy"
                               src={tr.image}
                             />

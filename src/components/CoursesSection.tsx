@@ -202,7 +202,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onNavigate }) =>
                   >
                     <img
                       alt={tr.title}
-                      className="h-[155px] w-full object-cover"
+                      className="h-[170px] w-full bg-white object-contain"
                       loading="lazy"
                       src={tr.image}
                     />

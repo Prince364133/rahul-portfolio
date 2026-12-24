@@ -76,10 +76,10 @@ export const ProofGallerySection: React.FC = () => {
                 key={`${dup}-${item.id}`}
                 onClick={() => setZoomed(item)}
               >
-                <div className="h-[168px] sm:h-[200px] w-full overflow-hidden bg-[#060B16]">
+                <div className="h-[168px] sm:h-[200px] w-full overflow-hidden bg-white">
                   <img
                     alt={item.title}
-                    className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-105"
+                    className="h-full w-full object-contain"
                     draggable={false}
                     loading="lazy"
                     src={item.image}
