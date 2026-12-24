@@ -18,7 +18,7 @@ export const SubPageView: React.FC<SubPageViewProps> = ({ pathname, onNavigate }
   const clean = pathname.replace(/\/+$/, '');
 
   const topBar = (crumb: string) => (
-    <div className="border-b border-white/10 bg-[#070B16]/90 backdrop-blur-md">
+    <div className="border-b border-white/10 bg-[#070B16]/90 pt-16 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8">
         <div className="flex items-center gap-2 text-xs text-[#94A3B8]">
           <a

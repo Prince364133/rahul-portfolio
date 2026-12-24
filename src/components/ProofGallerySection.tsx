@@ -7,9 +7,12 @@ export const ProofGallerySection: React.FC = () => {
 
   return (
     <section
-      className="relative z-0 overflow-hidden pb-12 pt-24 sm:pb-14 sm:pt-28 md:pb-16 md:pt-32"
+      className="relative z-10 -mt-10 overflow-hidden rounded-t-[40px] pb-12 pt-24 sm:-mt-12 sm:rounded-t-[50px] sm:pb-14 sm:pt-28 md:-mt-14 md:rounded-t-[60px] md:pb-16 md:pt-32"
       id="ai-experiments"
-      style={{ background: 'none' }}
+      style={{
+        background: 'linear-gradient(180deg, #070B15 0%, #050810 100%)',
+        boxShadow: 'inset 0 1px 0 rgba(186, 230, 255, 0.16)',
+      }}
     >
       <div className="mx-auto flex max-w-[1100px] flex-col items-center px-5 text-center sm:px-8 md:px-10">
         <p

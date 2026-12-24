@@ -157,14 +157,14 @@ export const HeroSection: React.FC = () => {
       style={{ overflowX: 'clip' }}
     >
       {/* Very-top centered headline banner */}
-      <div className="pointer-events-none absolute inset-x-0 top-3 z-20 flex flex-col items-center justify-center px-4 text-center md:top-4">
+      <div className="pointer-events-none absolute inset-x-0 top-[62px] z-20 flex flex-col items-center justify-center px-4 text-center md:top-[72px]">
         <span className="label-ui text-[10px] uppercase tracking-[0.26em] text-[#38BDF8] sm:text-xs">
           Rahul Mishra · @{rahulProfile.brandHandle}
         </span>
         <div
           className="hero-heading mt-0.5 font-black uppercase leading-none tracking-[0.04em] text-white"
           style={{
-            fontSize: 'clamp(1.4rem, 3.4vw, 2.85rem)',
+            fontSize: 'clamp(1.35rem, 3.2vw, 2.7rem)',
             textShadow: '0 6px 28px rgba(56, 189, 248, 0.22)',
           }}
         >
@@ -185,7 +185,7 @@ export const HeroSection: React.FC = () => {
       {/* 3D Inward Concave Curved Perspective Proof Strip (Desktop & Mobile) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[7.5vh] h-[36vh] select-none overflow-hidden sm:top-[8.5vh] sm:h-[40vh] md:top-[6.5vh] md:h-[50vh]"
+        className="pointer-events-none absolute inset-x-0 top-[11vh] h-[36vh] select-none overflow-hidden sm:top-[12vh] sm:h-[40vh] md:top-[11vh] md:h-[50vh]"
         style={{
           perspective: '680px',
           perspectiveOrigin: '50% 45%',

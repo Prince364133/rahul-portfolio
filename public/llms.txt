@@ -9,7 +9,12 @@
 - [AI Catalog JSON](https://rahuladsfixer.online/.well-known/ai-catalog.json): Machine-readable index of site surfaces
 - [Full Site Context](https://rahuladsfixer.online/llms-full.txt): Complete single-file profile, case studies, compliance guidelines, and contact info
 
-## Core Services
+## Core Services & Masterclass Courses
+- [Growth Services Hub — Lead & Sales Generation](https://rahuladsfixer.online/services)
+- [Lead Generation Service (₹16,000 / $189)](https://rahuladsfixer.online/services/sales-leads)
+- [Sales Generation Service (₹21,000 / $249)](https://rahuladsfixer.online/services/sales-generation-services)
+- [Advertising Masterclass Courses (₹999 / $12)](https://rahuladsfixer.online/courses)
+- [Full 10-Module Masterclass Syllabus](https://rahuladsfixer.online/courses/meta-ads-mastery-bootcamp)
 - [Meta Rejected Ad Approval](https://rahuladsfixer.online/services/meta-rejected-ad-approval)
 - [Disabled Ad Account Recovery](https://rahuladsfixer.online/services/disabled-ad-account-recovery)
 - [Safe Meta Ads Scaling](https://rahuladsfixer.online/services/safe-meta-ads-scaling)

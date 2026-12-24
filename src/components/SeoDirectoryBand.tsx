@@ -79,10 +79,24 @@ export const SeoDirectoryBand: React.FC<SeoDirectoryBandProps> = ({ onNavigate }
           <div className="flex flex-wrap gap-2">
             <a
               className="rounded-full bg-[#38BDF8] px-4 py-2 label-ui text-[11px] uppercase tracking-[0.08em] text-[#050810]"
+              href="/services"
+              onClick={(e) => handleNav(e, '/services')}
+            >
+              Services (₹16K / ₹21K) ↗
+            </a>
+            <a
+              className="rounded-full border border-[#38BDF8]/50 bg-[#38BDF8]/10 px-4 py-2 label-ui text-[11px] uppercase tracking-[0.08em] text-[#BAE6FF] hover:bg-[#38BDF8] hover:text-[#050810]"
+              href="/courses"
+              onClick={(e) => handleNav(e, '/courses')}
+            >
+              Courses (₹999) ↗
+            </a>
+            <a
+              className="rounded-full border border-white/20 bg-white/5 px-4 py-2 label-ui text-[11px] uppercase tracking-[0.08em] text-white hover:border-[#38BDF8]"
               href="/tools/meta-ad-policy-checker"
               onClick={(e) => handleNav(e, '/tools/meta-ad-policy-checker')}
             >
-              Free Ad Policy Checker ↗
+              Ad Policy Checker ↗
             </a>
             <a
               className="rounded-full border border-white/20 bg-white/5 px-4 py-2 label-ui text-[11px] uppercase tracking-[0.08em] text-white hover:border-[#38BDF8]"
@@ -100,6 +114,51 @@ export const SeoDirectoryBand: React.FC<SeoDirectoryBandProps> = ({ onNavigate }
               Core Services &amp; Guides
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#CBD5E1]">
+              <li>
+                <a
+                  className="font-semibold text-[#BAE6FF] hover:text-[#38BDF8] transition-colors"
+                  href="/services"
+                  onClick={(e) => handleNav(e, '/services')}
+                >
+                  All Growth Services (Hub) →
+                </a>
+              </li>
+              <li>
+                <a
+                  className="hover:text-[#38BDF8] transition-colors"
+                  href="/services/sales-leads"
+                  onClick={(e) => handleNav(e, '/services/sales-leads')}
+                >
+                  Lead Generation (₹16,000 / $189) →
+                </a>
+              </li>
+              <li>
+                <a
+                  className="hover:text-[#38BDF8] transition-colors"
+                  href="/services/sales-generation-services"
+                  onClick={(e) => handleNav(e, '/services/sales-generation-services')}
+                >
+                  Sales Generation (₹21,000 / $249) →
+                </a>
+              </li>
+              <li>
+                <a
+                  className="font-semibold text-[#BAE6FF] hover:text-[#38BDF8] transition-colors"
+                  href="/courses"
+                  onClick={(e) => handleNav(e, '/courses')}
+                >
+                  Masterclass Courses (₹999 / $12) →
+                </a>
+              </li>
+              <li>
+                <a
+                  className="hover:text-[#38BDF8] transition-colors"
+                  href="/courses/meta-ads-mastery-bootcamp"
+                  onClick={(e) => handleNav(e, '/courses/meta-ads-mastery-bootcamp')}
+                >
+                  Full 10-Module Syllabus →
+                </a>
+              </li>
               {servicePlaybooks.map((s) => (
                 <li key={s.slug}>
                   <a

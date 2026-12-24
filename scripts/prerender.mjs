@@ -34,6 +34,11 @@ async function run() {
     comparisonGuide,
     comparisonVsPage,
   } = await viteServer.ssrLoadModule('/src/data/seoPlaybooksData.ts');
+  const {
+    masterclassCourse,
+    servicePackages,
+    specializedIndustries,
+  } = await viteServer.ssrLoadModule('/src/data/growthServicesAndCoursesData.ts');
   const { resolveRouteMeta } = await viteServer.ssrLoadModule('/src/utils/seoHead.ts');
   await viteServer.close();
 
@@ -66,6 +71,57 @@ async function run() {
             <li><a href="/guides/${comparisonGuide.slug}" style="color:#38bdf8">${escapeHtml(comparisonGuide.h1)}</a></li>
             <li><a href="/compare/${comparisonVsPage.slug}" style="color:#38bdf8">${escapeHtml(comparisonVsPage.h1)}</a></li>
           </ul>
+        </main>`,
+    },
+    {
+      path: '/services',
+      markdown: `# Growth Services — Lead Generation & Sales Generation\n\n${servicePackages.map((p) => `## ${p.name} (${p.priceInr} / ${p.priceUsd})\n${p.splitNote}\n\n${p.summary}\n\n${p.cardBullets.map((b) => `- ${b}`).join('\n')}`).join('\n\n')}\n\n## Specialized Industries\n${specializedIndustries.map((i) => `- **${i.name}**: ${i.description}`).join('\n')}\n`,
+      bodyHtml: `
+        <main style="${fallbackWrapStyle}">
+          <nav aria-label="Breadcrumb"><a href="/" style="color:#38bdf8">Home</a> / <span>Services</span></nav>
+          <h1>Lead Generation &amp; Sales Generation Services — RahulAdsFixer</h1>
+          ${servicePackages.map((p) => `<h2>${escapeHtml(p.name)} — ${escapeHtml(p.priceInr)} (${escapeHtml(p.priceUsd)})</h2><p>${escapeHtml(p.splitNote)}</p><p>${escapeHtml(p.summary)}</p><ul>${p.cardBullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul><p><a href="/services/${p.slug}" style="color:#38bdf8">View ${escapeHtml(p.name)} details</a></p>`).join('')}
+          <h2>All 10 Specialized Industries</h2>
+          <ul>${specializedIndustries.map((i) => `<li><strong>${escapeHtml(i.name)}:</strong> ${escapeHtml(i.description)}</li>`).join('')}</ul>
+        </main>`,
+    },
+    ...servicePackages.map((p) => ({
+      path: `/services/${p.slug}`,
+      markdown: `# ${p.name} (${p.priceInr} / ${p.priceUsd})\n\n${p.heroTitle}\n\n${p.summary}\n\n## Deliverables\n${p.deliverables.map((d) => `- ${d}`).join('\n')}\n\n## Workflow\n${p.workflowSteps.map((s) => `${s.step}. **${s.title}**: ${s.detail}`).join('\n')}\n`,
+      bodyHtml: `
+        <main style="${fallbackWrapStyle}">
+          <nav aria-label="Breadcrumb"><a href="/" style="color:#38bdf8">Home</a> / <a href="/services" style="color:#38bdf8">Services</a> / <span>${escapeHtml(p.name)}</span></nav>
+          <h1>${escapeHtml(p.name)} — ${escapeHtml(p.priceInr)} (${escapeHtml(p.priceUsd)})</h1>
+          <p>${escapeHtml(p.summary)}</p>
+          <h2>Exact Deliverables</h2>
+          <ul>${p.deliverables.map((d) => `<li>${escapeHtml(d)}</li>`).join('')}</ul>
+          <h2>Execution Blueprint</h2>
+          <ol>${p.workflowSteps.map((s) => `<li><strong>${escapeHtml(s.title)}:</strong> ${escapeHtml(s.detail)}</li>`).join('')}</ol>
+          <h2>FAQ</h2>
+          ${p.faqs.map((f) => `<h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')}
+        </main>`,
+    })),
+    {
+      path: '/courses',
+      markdown: `# ${masterclassCourse.title} (${masterclassCourse.priceInr} / ${masterclassCourse.priceUsd})\n\n${masterclassCourse.fullDescription}\n\n## Modules\n${masterclassCourse.modules.map((m) => `### Module ${m.number} (${m.duration}): ${m.title}\n${m.lessons.map((l) => `- ${l}`).join('\n')}`).join('\n\n')}\n`,
+      bodyHtml: `
+        <main style="${fallbackWrapStyle}">
+          <nav aria-label="Breadcrumb"><a href="/" style="color:#38bdf8">Home</a> / <span>Courses</span></nav>
+          <h1>${escapeHtml(masterclassCourse.title)} (${escapeHtml(masterclassCourse.priceInr)} / ${escapeHtml(masterclassCourse.priceUsd)})</h1>
+          <p>${escapeHtml(masterclassCourse.fullDescription)}</p>
+          <h2>10-Module Curriculum</h2>
+          ${masterclassCourse.modules.map((m) => `<h3>Module ${escapeHtml(m.number)} (${escapeHtml(m.duration)}): ${escapeHtml(m.title)}</h3><ul>${m.lessons.map((l) => `<li>${escapeHtml(l)}</li>`).join('')}</ul>`).join('')}
+        </main>`,
+    },
+    {
+      path: '/courses/meta-ads-mastery-bootcamp',
+      markdown: `# ${masterclassCourse.fullTitle}\n\nFee: ${masterclassCourse.priceInr} / ${masterclassCourse.priceUsd}\n\n${masterclassCourse.fullDescription}\n\n## Modules\n${masterclassCourse.modules.map((m) => `### Module ${m.number} (${m.duration}): ${m.title}\n${m.lessons.map((l) => `- ${l}`).join('\n')}`).join('\n\n')}\n`,
+      bodyHtml: `
+        <main style="${fallbackWrapStyle}">
+          <nav aria-label="Breadcrumb"><a href="/" style="color:#38bdf8">Home</a> / <a href="/courses" style="color:#38bdf8">Courses</a> / <span>Full Syllabus</span></nav>
+          <h1>${escapeHtml(masterclassCourse.fullTitle)}</h1>
+          <p>${escapeHtml(masterclassCourse.fullDescription)}</p>
+          ${masterclassCourse.modules.map((m) => `<h3>Module ${escapeHtml(m.number)} (${escapeHtml(m.duration)}): ${escapeHtml(m.title)}</h3><ul>${m.lessons.map((l) => `<li>${escapeHtml(l)}</li>`).join('')}</ul>`).join('')}
         </main>`,
     },
     ...servicePlaybooks.map((s) => ({
@@ -223,7 +279,7 @@ async function run() {
 `;
   fs.writeFileSync(path.join(distDir, '404.html'), html404, 'utf8');
 
-  const today = '2026-12-23';
+  const today = '2026-12-24';
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${routeDefs

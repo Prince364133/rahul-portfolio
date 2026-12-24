@@ -1,14 +1,20 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { SiteHeader } from './components/SiteHeader';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { ExpertiseSection } from './components/ExpertiseSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
+import { ServicesSection } from './components/ServicesSection';
+import { CoursesSection } from './components/CoursesSection';
 import { ProofGallerySection } from './components/ProofGallerySection';
 import { SeoDirectoryBand } from './components/SeoDirectoryBand';
 import { ConnectFooter } from './components/ConnectFooter';
 import { SubPageView } from './components/SubPageView';
 import { ToolsView } from './components/ToolsView';
+import { ServicesPage, ServicePackageDetailView } from './components/ServicesPage';
+import { CoursesPage, CourseDetailView } from './components/CoursesPage';
+import { servicePackages } from './data/growthServicesAndCoursesData';
 import { applyDocumentSeo } from './utils/seoHead';
 import { captureUtmParams, trackEvent } from './utils/analytics';
 
@@ -48,12 +54,24 @@ export const App: React.FC = () => {
 
   const isPolicyTool = pathname === '/tools/meta-ad-policy-checker';
   const isRoasTool = pathname === '/tools/roas-scaling-calculator';
-  const subPage = !isPolicyTool && !isRoasTool && pathname !== '/' ? (
+  const isServicesHub = pathname === '/services';
+  const isCoursesHub = pathname === '/courses';
+  const isCourseDetail = pathname === '/courses/meta-ads-mastery-bootcamp';
+  const matchedServicePkg = servicePackages.find((p) => pathname === `/services/${p.slug}`) ?? null;
+  const isCustomPage =
+    isPolicyTool ||
+    isRoasTool ||
+    isServicesHub ||
+    isCoursesHub ||
+    isCourseDetail ||
+    Boolean(matchedServicePkg);
+  const subPage = !isCustomPage && pathname !== '/' ? (
     <SubPageView pathname={pathname} onNavigate={navigate} />
   ) : null;
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)]">
+      <SiteHeader pathname={pathname} onNavigate={navigate} />
       <main>
         {isPolicyTool && (
           <ToolsView toolSlug="meta-ad-policy-checker" onNavigate={navigate} />
@@ -61,14 +79,22 @@ export const App: React.FC = () => {
         {isRoasTool && (
           <ToolsView toolSlug="roas-scaling-calculator" onNavigate={navigate} />
         )}
-        {!isPolicyTool && !isRoasTool && subPage}
-        {!isPolicyTool && !isRoasTool && !subPage && (
+        {isServicesHub && <ServicesPage onNavigate={navigate} />}
+        {matchedServicePkg && (
+          <ServicePackageDetailView pkg={matchedServicePkg} onNavigate={navigate} />
+        )}
+        {isCoursesHub && <CoursesPage onNavigate={navigate} />}
+        {isCourseDetail && <CourseDetailView onNavigate={navigate} />}
+        {!isCustomPage && subPage}
+        {!isCustomPage && !subPage && (
           <>
             <HeroSection />
             <AboutSection />
             <ProjectsSection />
             <ExpertiseSection />
             <TestimonialsSection />
+            <ServicesSection onNavigate={navigate} />
+            <CoursesSection onNavigate={navigate} />
             <ProofGallerySection />
           </>
         )}

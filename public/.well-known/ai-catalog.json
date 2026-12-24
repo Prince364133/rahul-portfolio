@@ -8,6 +8,10 @@
     { "type": "markdown-doc", "url": "https://rahuladsfixer.online/services.md" },
     { "type": "pricing", "url": "https://rahuladsfixer.online/pricing.md" },
     { "type": "sitemap", "url": "https://rahuladsfixer.online/sitemap.xml" },
+    { "type": "service", "name": "Growth Services Hub", "url": "https://rahuladsfixer.online/services" },
+    { "type": "service", "name": "Lead Generation Service", "url": "https://rahuladsfixer.online/services/sales-leads" },
+    { "type": "service", "name": "Sales Generation Service", "url": "https://rahuladsfixer.online/services/sales-generation-services" },
+    { "type": "course", "name": "Advertising Masterclass (₹999 English & Hindi)", "url": "https://rahuladsfixer.online/courses" },
     { "type": "tool", "name": "Meta Ad Copy Policy Risk Checker", "url": "https://rahuladsfixer.online/tools/meta-ad-policy-checker" },
     { "type": "tool", "name": "ROAS & Safe Budget Scaling Calculator", "url": "https://rahuladsfixer.online/tools/roas-scaling-calculator" }
   ]

@@ -6,6 +6,7 @@ import {
   industryPlaybooks,
   servicePlaybooks,
 } from '../data/seoPlaybooksData';
+import { masterclassCourse, servicePackages } from '../data/growthServicesAndCoursesData';
 
 export interface ResolvedSeoMeta {
   title: string;
@@ -67,6 +68,138 @@ export function resolveRouteMeta(pathname: string): ResolvedSeoMeta {
           personEntity,
           professionalServiceEntity,
           { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'RahulAdsFixer', url: `${SITE_URL}/` },
+        ],
+      },
+    };
+  }
+
+  if (clean === '/services') {
+    return {
+      title: 'Growth Services — Lead & Sales Generation | RahulAdsFixer',
+      description:
+        'Two all-inclusive growth services: Lead Generation (₹16,000/$189) and Sales Generation (₹21,000/$249). Managed Meta & Google Ads, Server CAPI, CRO funnels & compliance.',
+      canonical: `${SITE_URL}/services`,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          personEntity,
+          professionalServiceEntity,
+          {
+            '@type': 'ItemList',
+            name: 'RahulAdsFixer Growth Services',
+            url: `${SITE_URL}/services`,
+            itemListElement: servicePackages.map((p, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              item: {
+                '@type': 'Service',
+                name: p.name,
+                description: p.summary,
+                url: `${SITE_URL}/services/${p.slug}`,
+                provider: { '@id': `${SITE_URL}/#person` },
+                offers: {
+                  '@type': 'Offer',
+                  priceCurrency: 'INR',
+                  price: p.priceInr.replace(/[^0-9]/g, ''),
+                },
+              },
+            })),
+          },
+        ],
+      },
+    };
+  }
+
+  const matchedPkg = servicePackages.find((p) => clean === `/services/${p.slug}`);
+  if (matchedPkg) {
+    return {
+      title: `${matchedPkg.name} Service (${matchedPkg.priceInr} / ${matchedPkg.priceUsd}) | RahulAdsFixer`,
+      description: matchedPkg.summary.slice(0, 158),
+      canonical: `${SITE_URL}/services/${matchedPkg.slug}`,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          personEntity,
+          {
+            '@type': 'Service',
+            name: matchedPkg.name,
+            description: matchedPkg.summary,
+            url: `${SITE_URL}/services/${matchedPkg.slug}`,
+            provider: { '@id': `${SITE_URL}/#person` },
+            offers: {
+              '@type': 'Offer',
+              priceCurrency: 'INR',
+              price: matchedPkg.priceInr.replace(/[^0-9]/g, ''),
+            },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: 'Services', item: `${SITE_URL}/services` },
+              { '@type': 'ListItem', position: 3, name: matchedPkg.name, item: `${SITE_URL}/services/${matchedPkg.slug}` },
+            ],
+          },
+        ],
+      },
+    };
+  }
+
+  if (clean === '/courses') {
+    return {
+      title: 'Advertising Masterclass (₹999 English & Hindi) | RahulAdsFixer',
+      description: masterclassCourse.heroSubtitle,
+      canonical: `${SITE_URL}/courses`,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          personEntity,
+          {
+            '@type': 'Course',
+            name: masterclassCourse.fullTitle,
+            description: masterclassCourse.fullDescription,
+            url: `${SITE_URL}/courses`,
+            provider: { '@id': `${SITE_URL}/#person` },
+            offers: {
+              '@type': 'Offer',
+              priceCurrency: 'INR',
+              price: '999',
+            },
+          },
+        ],
+      },
+    };
+  }
+
+  if (clean === '/courses/meta-ads-mastery-bootcamp') {
+    return {
+      title: 'Full 10-Module Masterclass Syllabus (₹999) | RahulAdsFixer',
+      description: masterclassCourse.fullDescription.slice(0, 158),
+      canonical: `${SITE_URL}/courses/meta-ads-mastery-bootcamp`,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          personEntity,
+          {
+            '@type': 'Course',
+            name: masterclassCourse.fullTitle,
+            description: masterclassCourse.fullDescription,
+            url: `${SITE_URL}/courses/meta-ads-mastery-bootcamp`,
+            provider: { '@id': `${SITE_URL}/#person` },
+            offers: {
+              '@type': 'Offer',
+              priceCurrency: 'INR',
+              price: '999',
+            },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: 'Courses', item: `${SITE_URL}/courses` },
+              { '@type': 'ListItem', position: 3, name: 'Full Syllabus', item: `${SITE_URL}/courses/meta-ads-mastery-bootcamp` },
+            ],
+          },
         ],
       },
     };

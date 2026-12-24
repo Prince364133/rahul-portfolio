@@ -105,7 +105,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({ toolSlug, onNavigate }) =>
 
   return (
     <div className="min-h-screen bg-[#050810] text-white">
-      <div className="border-b border-white/10 bg-[#070B16]/90 backdrop-blur-md">
+      <div className="border-b border-white/10 bg-[#070B16]/90 pt-16 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8">
           <a
             className="inline-flex items-center gap-2 label-ui text-xs uppercase tracking-[0.12em] text-[#BAE6FF] hover:text-white"
