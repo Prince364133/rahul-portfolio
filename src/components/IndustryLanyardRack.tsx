@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Bitcoin,
   BookOpen,
@@ -27,7 +27,9 @@ interface BadgeTheme {
   strapColor: string;
   accentHex: string;
   softBg: string;
+  dropPx: number;
   tiltDeg: number;
+  phase: number;
   Icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
 }
 
@@ -37,7 +39,9 @@ const BADGE_THEMES: Record<string, BadgeTheme> = {
     strapColor: '#db2777',
     accentHex: '#db2777',
     softBg: 'rgba(236, 72, 153, 0.1)',
-    tiltDeg: -2.2,
+    dropPx: 6,
+    tiltDeg: -1.8,
+    phase: 0.0,
     Icon: HeartHandshake,
   },
   'health-industry': {
@@ -45,7 +49,9 @@ const BADGE_THEMES: Record<string, BadgeTheme> = {
     strapColor: '#059669',
     accentHex: '#059669',
     softBg: 'rgba(16, 185, 129, 0.1)',
-    tiltDeg: 1.8,
+    dropPx: 20,
+    tiltDeg: 1.5,
+    phase: 0.9,
     Icon: Stethoscope,
   },
   'ayurvedic-herbal': {
@@ -53,7 +59,9 @@ const BADGE_THEMES: Record<string, BadgeTheme> = {
     strapColor: '#16a34a',
     accentHex: '#15803d',
     softBg: 'rgba(34, 197, 94, 0.1)',
-    tiltDeg: -1.4,
+    dropPx: 2,
+    tiltDeg: -1.3,
+    phase: 1.7,
     Icon: Leaf,
   },
   'stock-market': {
@@ -61,7 +69,9 @@ const BADGE_THEMES: Record<string, BadgeTheme> = {
     strapColor: '#1d4ed8',
     accentHex: '#1d4ed8',
     softBg: 'rgba(37, 99, 235, 0.1)',
-    tiltDeg: 1.5,
+    dropPx: 14,
+    tiltDeg: 1.6,
+    phase: 2.5,
     Icon: CandlestickChart,
   },
   'gambling-gaming': {
@@ -69,7 +79,9 @@ const BADGE_THEMES: Record<string, BadgeTheme> = {
     strapColor: '#6d28d9',
     accentHex: '#6d28d9',
     softBg: 'rgba(124, 58, 237, 0.1)',
-    tiltDeg: -1.9,
+    dropPx: 22,
+    tiltDeg: -2.0,
+    phase: 3.3,
     Icon: Gamepad2,
   },
   'black-hat-world': {
@@ -77,7 +89,9 @@ const BADGE_THEMES: Record<string, BadgeTheme> = {
     strapColor: '#ea580c',
     accentHex: '#d97706',
     softBg: 'rgba(245, 158, 11, 0.12)',
+    dropPx: 5,
     tiltDeg: 1.4,
+    phase: 4.1,
     Icon: ShieldAlert,
   },
   'cbd-hemp': {
@@ -85,7 +99,9 @@ const BADGE_THEMES: Record<string, BadgeTheme> = {
     strapColor: '#047857',
     accentHex: '#047857',
     softBg: 'rgba(5, 150, 105, 0.1)',
-    tiltDeg: -1.6,
+    dropPx: 16,
+    tiltDeg: -1.5,
+    phase: 4.8,
     Icon: Sprout,
   },
   'adult-sex-toys': {
@@ -93,7 +109,9 @@ const BADGE_THEMES: Record<string, BadgeTheme> = {
     strapColor: '#be185d',
     accentHex: '#be185d',
     softBg: 'rgba(219, 39, 119, 0.1)',
-    tiltDeg: 2.0,
+    dropPx: 9,
+    tiltDeg: 1.9,
+    phase: 5.5,
     Icon: Lock,
   },
   'bitcoin-crypto': {
@@ -101,7 +119,9 @@ const BADGE_THEMES: Record<string, BadgeTheme> = {
     strapColor: '#b45309',
     accentHex: '#b45309',
     softBg: 'rgba(217, 119, 6, 0.1)',
-    tiltDeg: -1.5,
+    dropPx: 18,
+    tiltDeg: -1.4,
+    phase: 6.2,
     Icon: Bitcoin,
   },
   'digital-ebooks': {
@@ -109,13 +129,14 @@ const BADGE_THEMES: Record<string, BadgeTheme> = {
     strapColor: '#1e40af',
     accentHex: '#1d4ed8',
     softBg: 'rgba(37, 99, 235, 0.1)',
-    tiltDeg: 1.9,
+    dropPx: 8,
+    tiltDeg: 1.7,
+    phase: 6.9,
     Icon: BookOpen,
   },
 };
 
 function MiniBadgeQr({ seed }: { seed: string }) {
-  // Deterministic 7x7 pseudo-QR pattern inside crisp corner finders
   let hash = 0;
   for (let i = 0; i < seed.length; i++) {
     hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
@@ -123,8 +144,7 @@ function MiniBadgeQr({ seed }: { seed: string }) {
   const cells: React.ReactElement[] = [];
   for (let r = 0; r < 7; r++) {
     for (let c = 0; c < 7; c++) {
-      const inCorner =
-        (r < 2 && c < 2) || (r < 2 && c > 4) || (r > 4 && c < 2);
+      const inCorner = (r < 2 && c < 2) || (r < 2 && c > 4) || (r > 4 && c < 2);
       if (inCorner) continue;
       const bit = ((hash >>> ((r * 7 + c) % 30)) ^ (r * 3 + c)) & 1;
       if (bit === 1) {
@@ -159,10 +179,71 @@ function MiniBadgeQr({ seed }: { seed: string }) {
   );
 }
 
+interface PhysState {
+  sw: number[];
+  vsw: number[];
+  ry: number[];
+  vry: number[];
+  dx: number[];
+  vdx: number[];
+  st: number[];
+  vst: number[];
+  pop: number[];
+  vpop: number[];
+  lift: number[];
+  vlift: number[];
+}
+
+function springStep(
+  pos: number[],
+  vel: number[],
+  idx: number,
+  target: number,
+  stiffness: number,
+  damping: number,
+  dt: number
+) {
+  const v = vel[idx] ?? 0;
+  const x = pos[idx] ?? 0;
+  const acc = -stiffness * (x - target) - 2 * damping * Math.sqrt(stiffness) * v;
+  const nv = v + acc * dt;
+  vel[idx] = nv;
+  pos[idx] = x + nv * dt;
+}
+
 export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
   onNavigate,
 }) => {
   const [activeId, setActiveId] = useState<string | null>('black-hat-world');
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+
+  const activeIdRef = useRef<string | null>(activeId);
+  const hoveredIdxRef = useRef<number | null>(hoveredIdx);
+  activeIdRef.current = activeId;
+  hoveredIdxRef.current = hoveredIdx;
+
+  const rackRef = useRef<HTMLDivElement>(null);
+  const hangerRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const swingRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const cardBodyRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const shadowRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const cordRefs = useRef<(HTMLSpanElement | null)[]>([]);
+
+  const lastPointerRef = useRef<{ x: number; t: number }>({ x: 0, t: 0 });
+  const physRef = useRef<PhysState>({
+    sw: specializedIndustries.map((_, i) => (i % 2 === 0 ? 1.8 : -1.8)),
+    vsw: specializedIndustries.map(() => 0),
+    ry: specializedIndustries.map((ind) => (ind.id === 'black-hat-world' ? 180 : 0)),
+    vry: specializedIndustries.map(() => 0),
+    dx: specializedIndustries.map(() => 0),
+    vdx: specializedIndustries.map(() => 0),
+    st: specializedIndustries.map(() => 0),
+    vst: specializedIndustries.map(() => 0),
+    pop: specializedIndustries.map((ind) => (ind.id === 'black-hat-world' ? 1 : 0)),
+    vpop: specializedIndustries.map(() => 0),
+    lift: specializedIndustries.map((ind) => (ind.id === 'black-hat-world' ? 1 : 0)),
+    vlift: specializedIndustries.map(() => 0),
+  });
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -172,13 +253,149 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  // Real-time 3D pendulum sway, horizontal breathing wave, flip, glare & elastic reel loop
+  useEffect(() => {
+    const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf = 0;
+    let last = performance.now();
+    const start = last;
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.032, Math.max(0.004, (now - last) / 1000));
+      last = now;
+      const t = (now - start) / 1000;
+      const p = physRef.current;
+      const curActive = activeIdRef.current;
+      const curHover = hoveredIdxRef.current;
+
+      for (let i = 0; i < specializedIndustries.length; i++) {
+        const ind = specializedIndustries[i];
+        const theme = BADGE_THEMES[ind.id] || BADGE_THEMES['stock-market'];
+        const isFlipped = curActive === ind.id;
+        const isHovered = curHover === i;
+
+        // Continuous organic breeze sway + 3D rotateY + forward/back horizontal drift
+        const breeze = rm
+          ? 0
+          : Math.sin(t * 1.15 + theme.phase) * 2.1 +
+            Math.sin(t * 0.57 + theme.phase * 1.4) * 1.1;
+        const swayTarget = isFlipped ? 0 : theme.tiltDeg * 0.55 + breeze;
+        const idleRy = rm
+          ? 0
+          : Math.sin(t * 0.92 + theme.phase * 1.2) * 11 +
+            Math.cos(t * 0.45 + theme.phase) * 4;
+        const targetRy = isFlipped ? 180 : idleRy;
+        const idleDx = rm ? 0 : Math.sin(t * 0.68 + theme.phase) * 5.5;
+        const idleSt = rm
+          ? 0
+          : isFlipped
+          ? 6
+          : isHovered
+          ? 8
+          : Math.sin(t * 1.05 + theme.phase * 0.9) * 3.5;
+
+        springStep(p.sw, p.vsw, i, swayTarget, isFlipped ? 42 : 24, 0.34, dt);
+        springStep(p.ry, p.vry, i, targetRy, isFlipped ? 64 : 38, isFlipped ? 0.56 : 0.45, dt);
+        springStep(p.dx, p.vdx, i, isFlipped ? 0 : idleDx, 30, 0.42, dt);
+        springStep(p.st, p.vst, i, idleSt, 52, 0.48, dt);
+        springStep(p.pop, p.vpop, i, isFlipped ? 1 : isHovered ? 0.42 : 0, 72, 0.55, dt);
+        springStep(p.lift, p.vlift, i, isFlipped ? 1 : isHovered ? 0.5 : 0, 68, 0.52, dt);
+
+        // Neighbor subtle coupling on horizontal nudge
+        if (i > 0 && Math.abs(p.vsw[i]) > 6) {
+          p.vsw[i - 1] += p.vsw[i] * dt * 0.55;
+        }
+        if (i < specializedIndustries.length - 1 && Math.abs(p.vsw[i]) > 6) {
+          p.vsw[i + 1] += p.vsw[i] * dt * 0.55;
+        }
+
+        const hangerEl = hangerRefs.current[i];
+        if (hangerEl) {
+          hangerEl.style.transform = `translate3d(${p.dx[i].toFixed(2)}px, 0, 0)`;
+          hangerEl.style.zIndex = isFlipped ? '45' : isHovered ? '32' : '10';
+        }
+
+        const swingEl = swingRefs.current[i];
+        if (swingEl) {
+          swingEl.style.transform = `rotate(${p.sw[i].toFixed(2)}deg)`;
+        }
+
+        const cordEl = cordRefs.current[i];
+        if (cordEl) {
+          const scaleY = Math.max(0.65, (12 + p.st[i]) / 12);
+          cordEl.style.transform = `scaleY(${scaleY.toFixed(3)})`;
+        }
+
+        const bodyEl = cardBodyRefs.current[i];
+        if (bodyEl) {
+          const scale = 1 + p.pop[i] * 0.11;
+          const zLift = p.lift[i] * 48 + Math.sin(t * 0.92 + theme.phase) * (rm || isFlipped ? 0 : 12);
+          const yShift = p.st[i] - p.lift[i] * 6;
+          const ry = p.ry[i];
+          const cosAbs = Math.abs(Math.cos((ry * Math.PI) / 180));
+          const glareShift = (((ry + 90) % 180) + 180) % 180 - 90;
+
+          bodyEl.style.transform = `perspective(900px) translate3d(0, ${yShift.toFixed(
+            2
+          )}px, ${zLift.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+          bodyEl.style.setProperty('--gx', `${(glareShift * 0.9).toFixed(1)}%`);
+          bodyEl.style.setProperty('--shade', `${((1 - cosAbs) * 0.28).toFixed(3)}`);
+        }
+
+        const shadowEl = shadowRefs.current[i];
+        if (shadowEl) {
+          const cosAbs = Math.max(0.2, Math.abs(Math.cos((p.ry[i] * Math.PI) / 180)));
+          const sScale = cosAbs * (1 + p.pop[i] * 0.14);
+          shadowEl.style.transform = `scaleX(${sScale.toFixed(3)}) translateY(${(
+            p.lift[i] * 6
+          ).toFixed(1)}px)`;
+          shadowEl.style.opacity = `${(0.45 + p.lift[i] * 0.4).toFixed(2)}`;
+        }
+      }
+
+      raf = window.requestAnimationFrame(tick);
+    };
+
+    raf = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(raf);
+  }, []);
+
+  // Hover breeze push impulse when cursor sweeps across the rail
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const now = performance.now();
+    const prev = lastPointerRef.current;
+    const dt = Math.max(8, now - prev.t);
+    const vx = (e.clientX - prev.x) / dt; // px/ms
+    lastPointerRef.current = { x: e.clientX, t: now };
+    if (Math.abs(vx) < 0.08) return;
+
+    const p = physRef.current;
+    const impulse = Math.max(-18, Math.min(18, vx * 14));
+    for (let i = 0; i < specializedIndustries.length; i++) {
+      const el = hangerRefs.current[i];
+      if (!el) continue;
+      const rect = el.getBoundingClientRect();
+      const dist = Math.abs(e.clientX - (rect.left + rect.width / 2));
+      if (dist < 140) {
+        const falloff = 1 - dist / 140;
+        p.vsw[i] -= impulse * falloff * 1.15;
+        p.vdx[i] += impulse * falloff * 0.9;
+        p.vry[i] += impulse * falloff * 2.2;
+      }
+    }
+  };
+
   const activeIndustry: SpecializedIndustryItem | undefined =
     specializedIndustries.find((ind) => ind.id === activeId);
 
   const row1 = specializedIndustries.slice(0, 5);
   const row2 = specializedIndustries.slice(5, 10);
 
-  const toggleBadge = (id: string) => {
+  const toggleBadge = (id: string, idx: number) => {
+    const p = physRef.current;
+    // Tactile click swing flick
+    p.vsw[idx] += (idx % 2 === 0 ? 1 : -1) * 26;
+    p.vst[idx] += 36;
     setActiveId((prev) => (prev === id ? null : id));
     trackEvent('lanyard_badge_flipped', { industry: id });
   };
@@ -189,7 +406,7 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
     onNavigate(`/services/${slug}`);
   };
 
-  const renderMarqueeCard = (ind: SpecializedIndustryItem, dupKey: string) => {
+  const renderMarqueeCard = (ind: SpecializedIndustryItem, origIdx: number, dupKey: string) => {
     const theme = BADGE_THEMES[ind.id] || BADGE_THEMES['stock-market'];
     const Icon = theme.Icon;
     const isSelected = activeId === ind.id;
@@ -208,7 +425,7 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
             : '#ffffff',
         }}
         type="button"
-        onClick={() => toggleBadge(ind.id)}
+        onClick={() => toggleBadge(ind.id, origIdx)}
       >
         <div className="flex items-center justify-between gap-2">
           <span
@@ -231,11 +448,15 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
 
   return (
     <div className="w-full">
-      {/* Hanging Lanyard ID-Card Rack */}
-      <div className="relative -mx-5 overflow-x-auto pb-8 pt-2 no-scrollbar sm:-mx-8 md:-mx-10">
-        <div className="relative min-w-[1260px] px-4">
+      {/* Interactive 3D Hanging Lanyard ID-Card Rack */}
+      <div
+        className="relative -mx-5 overflow-x-auto pb-8 pt-3 no-scrollbar sm:-mx-8 md:-mx-10"
+        ref={rackRef}
+        onPointerMove={handlePointerMove}
+      >
+        <div className="relative min-w-[1240px] px-4">
           {/* Metallic Horizontal Rail Bar with End Caps */}
-          <div className="relative flex items-center">
+          <div className="relative z-20 flex items-center">
             <span
               aria-hidden="true"
               className="h-5 w-2.5 shrink-0 rounded-full bg-gradient-to-b from-slate-400 via-slate-600 to-slate-900 shadow-md"
@@ -247,146 +468,130 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
             />
           </div>
 
-          {/* 10 Hanging Lanyard Badges */}
-          <div className="relative -mt-[2px] flex items-start justify-between gap-2 px-3 pb-10 pt-0">
-            {specializedIndustries.map((ind) => {
+          {/* 10 3D Pendulum Hanging Lanyard Badges */}
+          <div
+            className="relative -mt-[3px] flex items-start justify-between gap-2 px-3 pb-14 pt-0"
+            style={{ perspective: '1200px', transformStyle: 'preserve-3d' }}
+          >
+            {specializedIndustries.map((ind, idx) => {
               const theme = BADGE_THEMES[ind.id] || BADGE_THEMES['stock-market'];
               const Icon = theme.Icon;
-              const isFlipped = activeId === ind.id;
+              const strapHeight = 40 + theme.dropPx;
 
               return (
                 <div
-                  className={`rm-lanyard-item relative flex w-[124px] shrink-0 flex-col items-center lg:w-[130px] ${
-                    isFlipped ? 'is-flipped' : ''
-                  }`}
+                  className="relative flex w-[124px] shrink-0 flex-col items-center lg:w-[128px]"
                   key={ind.id}
-                  style={{
-                    transform: `rotate(${theme.tiltDeg}deg)`,
+                  ref={(el) => {
+                    hangerRefs.current[idx] = el;
                   }}
+                  style={{ willChange: 'transform' }}
+                  onMouseEnter={() => {
+                    setHoveredIdx(idx);
+                    physRef.current.vst[idx] += 22;
+                  }}
+                  onMouseLeave={() => setHoveredIdx(null)}
                 >
                   {/* Metal Ring Wrapping Rail */}
                   <span
                     aria-hidden="true"
-                    className="h-3.5 w-3.5 rounded-full border-2 border-slate-300 bg-slate-700 shadow-sm"
+                    className="relative z-20 h-3.5 w-3.5 rounded-full border-2 border-slate-300 bg-slate-800 shadow-sm"
                   />
-                  {/* Woven Colored Strap */}
-                  <span
-                    aria-hidden="true"
-                    className="rm-lanyard-strap -mt-1"
-                    style={{ backgroundColor: theme.strapColor }}
-                  />
-                  {/* Dark Clasp Joint */}
-                  <span aria-hidden="true" className="rm-lanyard-clasp -mt-1" />
-                  {/* Silver Metallic Clip */}
-                  <span aria-hidden="true" className="rm-lanyard-clip -mt-1.5 z-10" />
 
-                  {/* 3D Flip Badge Card */}
+                  {/* Pendulum Pivot Group (Strap + Clasp + Cord + Clip + 3D Card) */}
                   <div
-                    aria-label={`${ind.name} — click to flip badge`}
-                    className="rm-lanyard-scene -mt-1.5 h-[222px] w-full cursor-pointer"
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => toggleBadge(ind.id)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        toggleBadge(ind.id);
-                      }
+                    className="rm-lanyard-item -mt-1 flex w-full flex-col items-center"
+                    ref={(el) => {
+                      swingRefs.current[idx] = el;
                     }}
                   >
-                    <div className="rm-lanyard-inner">
-                      {/* FRONT FACE */}
-                      <div className="rm-lanyard-face flex flex-col justify-between border border-slate-200/80">
-                        <div>
-                          {/* Colored Header Band */}
-                          <div
-                            className="relative flex h-[64px] items-start justify-center pt-2.5"
-                            style={{ background: theme.gradient }}
-                          >
-                            <span
-                              aria-hidden="true"
-                              className="h-2 w-8 rounded-full bg-white/80 shadow-inner"
-                            />
-                            {/* White Circular Icon Badge */}
+                    {/* Woven Colored Strap */}
+                    <span
+                      aria-hidden="true"
+                      className="rm-lanyard-strap"
+                      style={{
+                        backgroundColor: theme.strapColor,
+                        height: `${strapHeight}px`,
+                      }}
+                    />
+                    {/* Dark Retractable Reel Clasp */}
+                    <span aria-hidden="true" className="rm-lanyard-clasp -mt-1 z-10" />
+                    {/* Elastic Stretch Cord */}
+                    <span
+                      aria-hidden="true"
+                      className="rm-lanyard-cord -mt-0.5"
+                      ref={(el) => {
+                        cordRefs.current[idx] = el;
+                      }}
+                    />
+                    {/* Silver Metallic Clip */}
+                    <span aria-hidden="true" className="rm-lanyard-clip -mt-1 z-10" />
+
+                    {/* 3D Flip Badge Card */}
+                    <div
+                      aria-label={`${ind.name} — click to flip badge`}
+                      className="relative -mt-1.5 h-[222px] w-full cursor-pointer"
+                      role="button"
+                      style={{ transformStyle: 'preserve-3d' }}
+                      tabIndex={0}
+                      onClick={() => toggleBadge(ind.id, idx)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          toggleBadge(ind.id, idx);
+                        }
+                      }}
+                    >
+                      <div
+                        className="rm-lanyard-card-body relative h-full w-full"
+                        ref={(el) => {
+                          cardBodyRefs.current[idx] = el;
+                        }}
+                      >
+                        {/* Left/Right 3D Thickness Edges */}
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-y-3 left-0 block w-[2px] bg-slate-300"
+                          style={{ transform: 'translateX(-1px) rotateY(90deg)' }}
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-y-3 right-0 block w-[2px] bg-slate-300"
+                          style={{ transform: 'translateX(1px) rotateY(90deg)' }}
+                        />
+
+                        {/* FRONT FACE */}
+                        <div className="rm-lanyard-face rm-lanyard-front flex flex-col justify-between border border-slate-200/90">
+                          <div>
                             <div
-                              className="absolute -bottom-6 flex h-12 w-12 items-center justify-center rounded-full border-[3px] border-white bg-white shadow-md"
+                              className="relative flex h-[64px] items-start justify-center pt-2.5"
+                              style={{ background: theme.gradient }}
                             >
-                              <Icon
-                                className="h-5 w-5"
-                                style={{ color: theme.accentHex }}
+                              <span
+                                aria-hidden="true"
+                                className="h-2 w-8 rounded-full bg-white/85 shadow-inner"
                               />
+                              <div className="absolute -bottom-6 flex h-12 w-12 items-center justify-center rounded-full border-[3px] border-white bg-white shadow-md">
+                                <Icon className="h-5 w-5" style={{ color: theme.accentHex }} />
+                              </div>
+                            </div>
+
+                            <div className="px-2.5 pb-2 pt-8 text-center">
+                              <h3 className="text-[11px] font-black leading-tight text-[#0F172A]">
+                                {ind.name}
+                              </h3>
+                              <p className="mt-1 text-[8.5px] font-semibold leading-tight text-slate-500">
+                                {ind.subtitle}
+                              </p>
+                              <p className="mt-1.5 truncate text-[7px] font-bold uppercase tracking-[0.06em] text-slate-400">
+                                {ind.eyebrow}
+                              </p>
                             </div>
                           </div>
 
-                          <div className="px-2.5 pb-2 pt-8 text-center">
-                            <h3 className="text-[11px] font-black leading-tight text-[#0F172A]">
-                              {ind.name}
-                            </h3>
-                            <p className="mt-1 text-[8.5px] font-semibold leading-tight text-slate-500">
-                              {ind.subtitle}
-                            </p>
-                            <p className="mt-1.5 truncate text-[7px] font-bold uppercase tracking-[0.06em] text-slate-400">
-                              {ind.eyebrow}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="px-2.5 pb-2.5">
-                          <a
-                            className="flex w-full items-center justify-center gap-1 rounded-lg bg-[#2563eb] py-1.5 label-ui text-[9px] font-bold text-white shadow-sm transition hover:bg-[#1d4ed8]"
-                            href={buildWhatsAppHref(
-                              rahulProfile.whatsappUrl,
-                              `Hi RahulAdsFixer, I need help with ${ind.name} (${ind.recommendedLabel}).`
-                            )}
-                            rel="noreferrer noopener"
-                            target="_blank"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              trackEvent('whatsapp_cta_clicked', {
-                                location: 'lanyard_front',
-                                industry: ind.id,
-                              });
-                            }}
-                          >
-                            Get Now ↗
-                          </a>
-                        </div>
-                      </div>
-
-                      {/* BACK FACE */}
-                      <div className="rm-lanyard-face rm-lanyard-back flex flex-col justify-between border border-slate-300 bg-white">
-                        <div>
-                          <div
-                            className="h-2.5 w-full"
-                            style={{ background: theme.gradient }}
-                          />
-                          <div className="p-2.5">
-                            <h3 className="text-[10.5px] font-black leading-tight text-[#0F172A]">
-                              {ind.name}
-                            </h3>
-                            <p className="mt-0.5 text-[7.5px] font-semibold text-slate-500">
-                              {ind.subtitle}
-                            </p>
-                            <p className="mt-1.5 line-clamp-4 text-[7.5px] leading-[1.35] text-slate-600">
-                              {ind.description}
-                            </p>
-                            <div className="mt-1.5 flex flex-wrap gap-1">
-                              {ind.chips.slice(0, 3).map((chip) => (
-                                <span
-                                  className="rounded border border-slate-200 bg-slate-50 px-1 py-0.5 text-[6.5px] font-bold text-slate-700"
-                                  key={chip}
-                                >
-                                  {chip}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="flex items-end justify-between gap-1 px-2.5 pb-2.5">
-                          <div className="min-w-0 flex-1 space-y-1">
+                          <div className="px-2.5 pb-2.5">
                             <a
-                              className="inline-flex items-center justify-center rounded-md bg-[#2563eb] px-2 py-1 text-[7.5px] font-bold text-white hover:bg-[#1d4ed8]"
+                              className="flex w-full items-center justify-center gap-1 rounded-lg bg-[#2563eb] py-1.5 label-ui text-[9px] font-bold text-white shadow-sm transition hover:bg-[#1d4ed8]"
                               href={buildWhatsAppHref(
                                 rahulProfile.whatsappUrl,
                                 `Hi RahulAdsFixer, I need help with ${ind.name} (${ind.recommendedLabel}).`
@@ -396,24 +601,93 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
                               onClick={(e) => {
                                 e.stopPropagation();
                                 trackEvent('whatsapp_cta_clicked', {
-                                  location: 'lanyard_back',
+                                  location: 'lanyard_front',
                                   industry: ind.id,
                                 });
                               }}
                             >
                               Get Now ↗
                             </a>
-                            <a
-                              className="block truncate text-[7px] font-bold text-blue-700 hover:underline"
-                              href={`/services/${ind.recommendedSlug}`}
-                              onClick={(e) => handleServiceLink(e, ind.recommendedSlug)}
-                            >
-                              ↗ {ind.recommendedLabel}
-                            </a>
                           </div>
-                          <MiniBadgeQr seed={ind.id} />
+
+                          <span aria-hidden="true" className="rm-lanyard-glare" />
+                          <span aria-hidden="true" className="rm-lanyard-shade" />
+                        </div>
+
+                        {/* BACK FACE */}
+                        <div className="rm-lanyard-face rm-lanyard-back flex flex-col justify-between border border-slate-300 bg-white">
+                          <div>
+                            <div
+                              className="h-2.5 w-full"
+                              style={{ background: theme.gradient }}
+                            />
+                            <div className="p-2.5">
+                              <h3 className="text-[10.5px] font-black leading-tight text-[#0F172A]">
+                                {ind.name}
+                              </h3>
+                              <p className="mt-0.5 text-[7.5px] font-semibold text-slate-500">
+                                {ind.subtitle}
+                              </p>
+                              <p className="mt-1.5 line-clamp-4 text-[7.5px] leading-[1.35] text-slate-600">
+                                {ind.description}
+                              </p>
+                              <div className="mt-1.5 flex flex-wrap gap-1">
+                                {ind.chips.slice(0, 3).map((chip) => (
+                                  <span
+                                    className="rounded border border-slate-200 bg-slate-50 px-1 py-0.5 text-[6.5px] font-bold text-slate-700"
+                                    key={chip}
+                                  >
+                                    {chip}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="flex items-end justify-between gap-1 px-2.5 pb-2.5">
+                            <div className="min-w-0 flex-1 space-y-1">
+                              <a
+                                className="inline-flex items-center justify-center rounded-md bg-[#2563eb] px-2 py-1 text-[7.5px] font-bold text-white hover:bg-[#1d4ed8]"
+                                href={buildWhatsAppHref(
+                                  rahulProfile.whatsappUrl,
+                                  `Hi RahulAdsFixer, I need help with ${ind.name} (${ind.recommendedLabel}).`
+                                )}
+                                rel="noreferrer noopener"
+                                target="_blank"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  trackEvent('whatsapp_cta_clicked', {
+                                    location: 'lanyard_back',
+                                    industry: ind.id,
+                                  });
+                                }}
+                              >
+                                Get Now ↗
+                              </a>
+                              <a
+                                className="block truncate text-[7px] font-bold text-blue-700 hover:underline"
+                                href={`/services/${ind.recommendedSlug}`}
+                                onClick={(e) => handleServiceLink(e, ind.recommendedSlug)}
+                              >
+                                ↗ {ind.recommendedLabel}
+                              </a>
+                            </div>
+                            <MiniBadgeQr seed={ind.id} />
+                          </div>
+
+                          <span aria-hidden="true" className="rm-lanyard-glare" />
+                          <span aria-hidden="true" className="rm-lanyard-shade" />
                         </div>
                       </div>
+
+                      {/* Dynamic 3D Floor Shadow */}
+                      <div
+                        aria-hidden="true"
+                        className="rm-lanyard-shadow"
+                        ref={(el) => {
+                          shadowRefs.current[idx] = el;
+                        }}
+                      />
                     </div>
                   </div>
                 </div>
@@ -436,7 +710,7 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
           </>
         ) : (
           <p className="text-xs font-semibold text-slate-500">
-            Click any hanging industry badge above (or card below) to flip &amp; inspect details
+            Sweep cursor across the hangers to push them, or click any badge to flip in 3D
           </p>
         )}
       </div>
@@ -453,7 +727,6 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
         </div>
 
         <div className="-mx-5 space-y-3 overflow-hidden px-5 sm:-mx-8 sm:px-8 md:-mx-10 md:px-10">
-          {/* Row 1 */}
           <div className="rm-marquee-wrap">
             {[0, 1].map((dup) => (
               <div
@@ -461,12 +734,11 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
                 className="rm-marquee-track"
                 key={`rack-r1-${dup}`}
               >
-                {row1.map((ind) => renderMarqueeCard(ind, `r1-${dup}-${ind.id}`))}
+                {row1.map((ind, i) => renderMarqueeCard(ind, i, `r1-${dup}-${ind.id}`))}
               </div>
             ))}
           </div>
 
-          {/* Row 2 Reverse */}
           <div className="rm-marquee-wrap">
             {[0, 1].map((dup) => (
               <div
@@ -474,7 +746,7 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
                 className="rm-marquee-track is-reverse"
                 key={`rack-r2-${dup}`}
               >
-                {row2.map((ind) => renderMarqueeCard(ind, `r2-${dup}-${ind.id}`))}
+                {row2.map((ind, i) => renderMarqueeCard(ind, i + 5, `r2-${dup}-${ind.id}`))}
               </div>
             ))}
           </div>
