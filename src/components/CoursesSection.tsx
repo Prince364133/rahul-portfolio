@@ -186,29 +186,40 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onNavigate }) =>
           </div>
         </div>
 
-        {/* 3 Track Cards */}
-        <div className="rm-reveal mt-7 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {masterclassCourse.trackCards.map((tr, i) => {
-            const badgeCls = [
-              'bg-blue-50 text-blue-700 border-blue-200/80',
-              'bg-emerald-50 text-emerald-700 border-emerald-200/80',
-              'bg-indigo-50 text-indigo-700 border-indigo-200/80',
-            ][i % 3];
-            return (
+        {/* 3 Track Cards Slider with Real Promo Banners */}
+        <div className="rm-reveal -mx-5 mt-7 overflow-hidden px-5 sm:-mx-8 sm:px-8 md:mx-0 md:px-0">
+          <div className="rm-marquee-wrap">
+            {[0, 1].map((dup) => (
               <div
-                className="rounded-[22px] border border-slate-200/90 bg-white p-5 text-[#0F172A] shadow-[0_14px_34px_rgba(15,23,42,0.07)]"
-                key={tr.badge}
+                aria-hidden={dup === 1 ? 'true' : undefined}
+                className="rm-marquee-track"
+                key={`cs-trk-${dup}`}
               >
-                <span
-                  className={`inline-flex rounded-full border px-2.5 py-1 label-ui text-[10px] font-bold uppercase tracking-[0.1em] ${badgeCls}`}
-                >
-                  {tr.badge}
-                </span>
-                <h4 className="mt-3 text-base font-extrabold text-[#0F172A]">{tr.title}</h4>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{tr.description}</p>
+                {masterclassCourse.trackCards.map((tr) => (
+                  <div
+                    className="w-[285px] shrink-0 overflow-hidden rounded-[22px] border border-slate-200/90 bg-white text-[#0F172A] shadow-[0_14px_34px_rgba(15,23,42,0.07)] sm:w-[320px]"
+                    key={`${dup}-${tr.badge}`}
+                  >
+                    <img
+                      alt={tr.title}
+                      className="h-[155px] w-full object-cover"
+                      loading="lazy"
+                      src={tr.image}
+                    />
+                    <div className="p-4">
+                      <span className="inline-flex rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 label-ui text-[9px] font-bold uppercase tracking-[0.1em] text-blue-700">
+                        {tr.badge}
+                      </span>
+                      <h4 className="mt-2.5 text-sm font-extrabold text-[#0F172A]">{tr.title}</h4>
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                        {tr.description}
+                      </p>
+                    </div>
+                  </div>
+                ))}
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
 
         {/* Interactive 10-Module Curriculum */}

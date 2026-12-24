@@ -48,11 +48,12 @@ export interface CapabilityDeskItem {
   tag: string;
   title: string;
   description: string;
+  image: string;
 }
 
 export interface DivisionProofItem {
   id: string;
-  category: 'roas' | 'leads' | 'global';
+  category: 'roas' | 'leads' | 'india';
   market: string;
   title: string;
   subtitle: string;
@@ -71,6 +72,7 @@ export interface CourseTrackCard {
   badge: string;
   title: string;
   description: string;
+  image: string;
 }
 
 export interface BrandTestimonialItem {
@@ -393,6 +395,7 @@ export const serviceCapabilityDesks: CapabilityDeskItem[] = [
     tag: 'Edge Shield',
     title: 'Traffic Shield & Ad Protection Suite',
     description: 'Edge filtering, clean review paths & compliant campaign delivery setup.',
+    image: '/media/promo/service2_banner1.png',
   },
   {
     id: 'account-protection',
@@ -400,6 +403,7 @@ export const serviceCapabilityDesks: CapabilityDeskItem[] = [
     tag: 'Account Protection',
     title: 'Confident Campaign Approval Desk',
     description: 'Protect ad account standing while delivering conversion funnels cleanly.',
+    image: '/media/promo/service1_banner1.png',
   },
   {
     id: 'edge-architecture',
@@ -407,6 +411,7 @@ export const serviceCapabilityDesks: CapabilityDeskItem[] = [
     tag: 'Edge Architecture',
     title: 'Dedicated Edge & Routing Architecture',
     description: 'Custom traffic rules engineered for strict verticals and multi-geo buyers.',
+    image: '/media/promo/service2_banner2.png',
   },
   {
     id: 'rejection-fix',
@@ -414,6 +419,7 @@ export const serviceCapabilityDesks: CapabilityDeskItem[] = [
     tag: 'Rejection Fix',
     title: 'Rejected Ads Recovery & Funnel Fix',
     description: 'Resolve policy flags, align landing disclosures & restore lead/sales flow.',
+    image: '/media/promo/service1_banner2.png',
   },
   {
     id: 'bm-recovery',
@@ -421,6 +427,7 @@ export const serviceCapabilityDesks: CapabilityDeskItem[] = [
     tag: 'BM Recovery',
     title: 'Disabled Ad Account & BM Support',
     description: 'Structured audit checklists for restricted Business Managers and campaigns.',
+    image: '/media/promo/service1_banner3.png',
   },
   {
     id: 'high-scrutiny',
@@ -428,6 +435,7 @@ export const serviceCapabilityDesks: CapabilityDeskItem[] = [
     tag: 'High-Scrutiny',
     title: 'Restricted Industry Growth Desk',
     description: 'Managed execution built around Ayurvedic, Wellness, Skill Gaming & Fintech rules.',
+    image: '/media/promo/service2_banner3.png',
   },
 ];
 
@@ -484,11 +492,20 @@ export const divisionProofCards: DivisionProofItem[] = [
     image: '/media/proof/twelve-campaigns-2083.webp',
   },
   {
+    id: 'd10',
+    category: 'india',
+    market: 'India · INR',
+    title: 'India D2C Purchases @ ₹39.39 CPA',
+    subtitle: '18 Live Website Purchases · 7-Day Click',
+    badge: '₹708.92 Spend',
+    image: '/media/proof/india-d2c-purchases.jpg',
+  },
+  {
     id: 'd5',
     category: 'leads',
     market: 'Performance Lead Gen · USD',
-    title: '823 Website Leads at $0.54 CPL',
-    subtitle: '$0.54 Avg CPL · $443.16 Spend · 125K Impr.',
+    title: '658 Website Leads at $0.54 CPL',
+    subtitle: '$0.54 Avg CPL · $386.37 Spend · 125K Impr.',
     badge: '$0.37 Best Creative',
     image: '/media/proof/leads-823-054cpl.webp',
   },
@@ -512,7 +529,7 @@ export const divisionProofCards: DivisionProofItem[] = [
   },
   {
     id: 'd8',
-    category: 'global',
+    category: 'leads',
     market: 'International · USD',
     title: '480 Website Leads at $1.78 CPL',
     subtitle: '$1.78 Avg CPL · 115K Reach',
@@ -521,12 +538,21 @@ export const divisionProofCards: DivisionProofItem[] = [
   },
   {
     id: 'd9',
-    category: 'global',
+    category: 'leads',
     market: 'High-Volume Forms · USD',
     title: 'Mobile Lead Forms ($0.05–$0.13 CPL)',
-    subtitle: '$0.0503 – $0.13 Cost Per Lead · 407+ Form Leads',
+    subtitle: '$0.0503 – $0.13 Cost Per Lead · $40.03 Test',
     badge: 'Rapid Split Test',
     image: '/media/proof/mobile-zenz-leads.webp',
+  },
+  {
+    id: 'd11',
+    category: 'india',
+    market: 'India D2C · INR',
+    title: '78,556 India Brand Reach at ₹2.00 CPM',
+    subtitle: '₹1.80 – ₹2.00 Per 1,000 Reached',
+    badge: '₹156.78 Spend',
+    image: '/media/proof/india-brand-reach.jpg',
   },
 ];
 
@@ -624,6 +650,8 @@ export const masterclassCourse = {
   priceInr: '₹999',
   priceUsd: '$12',
   duration: '6 Hours',
+  promoVideoUrl:
+    'https://pub-f546a9b37bdd4c7d94addceab429e7f7.r2.dev/ADFIXER_BY_RAHUL_ANDROMEDA_REEL.mp4',
   moduleSummary: '10 Modules · 65 Lessons · English & Hindi',
   audienceLine: 'Beginners, D2C Founders, Performance Buyers & Agencies',
   passTitle: 'Basics to Advanced Mastery (₹999)',
@@ -656,18 +684,21 @@ export const masterclassCourse = {
       title: 'Complete Meta Ads & Edge Training Program',
       description:
         'Learn edge setup, approval strategy, creative hooks & scaling systems step by step.',
+      image: '/media/promo/service3_banner1.png',
     },
     {
       badge: 'Operator Skills',
       title: 'Operator Blueprint + Support Community',
       description:
         'Master account safety, ad setup, creative compliance & conversion diagnostics.',
+      image: '/media/promo/service3_banner2.png',
     },
     {
       badge: '₹999 Lifetime',
       title: 'Basics to Advanced Mastery (₹999)',
       description:
         'Policy-safe frameworks, Server CAPI attribution & sales scaling walkthroughs.',
+      image: '/media/promo/service3_banner3.png',
     },
   ] as CourseTrackCard[],
   modules: [

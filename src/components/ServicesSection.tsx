@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, CheckCircle2, ShieldCheck, Layers, Cpu, LifeBuoy, Lock, Flame } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { rahulProfile } from '../data/rahulData';
 import {
   serviceCapabilityDesks,
@@ -11,8 +11,6 @@ import { buildWhatsAppHref, trackEvent } from '../utils/analytics';
 interface ServicesSectionProps {
   onNavigate: (path: string) => void;
 }
-
-const deskIcons = [ShieldCheck, Lock, Cpu, LifeBuoy, Layers, Flame];
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) => {
   const secRef = useRef<HTMLElement>(null);
@@ -267,29 +265,37 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
           <h3 className="mb-5 text-center label-ui text-xs uppercase tracking-[0.18em] text-[#BAE6FF]">
             Core Service Capabilities &amp; Account Desks
           </h3>
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-            {serviceCapabilityDesks.map((desk, i) => {
-              const Icon = deskIcons[i % deskIcons.length];
-              return (
-                <div
-                  className="rounded-[20px] border border-[#BAE6FF]/[0.14] bg-[#090E1A] p-5 transition-colors hover:border-[#38BDF8]/45"
-                  key={desk.id}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#38BDF8]/30 bg-[#38BDF8]/[0.12] text-[#38BDF8]">
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 label-ui text-[9px] uppercase tracking-[0.1em] text-[#CBD5E1]">
-                      {desk.tag}
-                    </span>
+          <div className="rm-marquee-wrap -mx-5 px-5 sm:-mx-8 sm:px-8 md:mx-0 md:px-0">
+            {[0, 1].map((dup) => (
+              <div
+                aria-hidden={dup === 1 ? 'true' : undefined}
+                className="rm-marquee-track"
+                key={`srv-desk-${dup}`}
+              >
+                {serviceCapabilityDesks.map((desk) => (
+                  <div
+                    className="w-[270px] shrink-0 overflow-hidden rounded-[20px] border border-[#BAE6FF]/[0.14] bg-[#090E1A] transition-colors hover:border-[#38BDF8]/45 sm:w-[300px]"
+                    key={`${dup}-${desk.id}`}
+                  >
+                    <img
+                      alt={desk.title}
+                      className="h-[148px] w-full object-cover"
+                      loading="lazy"
+                      src={desk.image}
+                    />
+                    <div className="p-4">
+                      <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 label-ui text-[9px] uppercase tracking-[0.1em] text-[#38BDF8]">
+                        {desk.tag}
+                      </span>
+                      <h4 className="mt-2.5 text-sm font-extrabold text-white">{desk.title}</h4>
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#94A3B8]">
+                        {desk.description}
+                      </p>
+                    </div>
                   </div>
-                  <h4 className="mt-3.5 text-base font-extrabold text-white">{desk.title}</h4>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#94A3B8]">
-                    {desk.description}
-                  </p>
-                </div>
-              );
-            })}
+                ))}
+              </div>
+            ))}
           </div>
         </div>
 

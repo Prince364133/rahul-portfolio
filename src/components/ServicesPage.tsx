@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  Maximize2,
   ShieldAlert,
   ShieldCheck,
   Search,
@@ -10,14 +11,11 @@ import {
   Sparkles,
   Workflow,
   TrendingUp,
-  Lock,
-  Cpu,
-  LifeBuoy,
-  Flame,
   X,
 } from 'lucide-react';
 import { rahulProfile } from '../data/rahulData';
 import {
+  CapabilityDeskItem,
   DivisionProofItem,
   ServicePackageItem,
   divisionProofCards,
@@ -25,23 +23,70 @@ import {
   serviceExecutionPillars,
   servicePackages,
   servicesClientTestimonials,
+  specializedIndustries,
   supportedAdPlatforms,
 } from '../data/growthServicesAndCoursesData';
 import { IndustryLanyardRack } from './IndustryLanyardRack';
-import { buildWhatsAppHref, trackEvent } from '../utils/analytics';
+import { PaymentModal, PaymentSelection } from './PaymentModal';
+import { trackEvent } from '../utils/analytics';
 
 interface ServicesPageProps {
   onNavigate: (path: string) => void;
 }
 
-const deskIcons = [ShieldCheck, Lock, Cpu, LifeBuoy, Layers, Flame];
 const stepIcons = [Search, ShieldCheck, Layers, Sparkles, Workflow, TrendingUp];
+
+const provenNicheRow1 = [
+  { name: 'Sexual Wellness', tag: 'AGE-GATED & COMPLIANT', color: 'text-rose-700 bg-rose-50 border-rose-200' },
+  { name: 'Health Industry', tag: 'CLINICS & SUPPLEMENTS', color: 'text-emerald-700 bg-emerald-50 border-emerald-200' },
+  { name: 'Ayurvedic & Herbal', tag: 'AYUSH SAFE CLAIMS', color: 'text-green-700 bg-green-50 border-green-200' },
+  { name: 'Stock Market & Trading', tag: 'LEAD GEN & WEBINARS', color: 'text-blue-700 bg-blue-50 border-blue-200' },
+  { name: 'Gambling & Skill Gaming', tag: 'FIRST-DEPOSIT SCALE', color: 'text-indigo-700 bg-indigo-50 border-indigo-200' },
+  { name: 'Black Hat World Ads', tag: 'HIGH-RISK & EDGE SHIELD', color: 'text-amber-800 bg-amber-50 border-amber-200' },
+];
+
+const provenNicheRow2 = [
+  { name: 'CBD & Hemp Wellness', tag: 'RESTRICTED APPROVALS', color: 'text-emerald-700 bg-emerald-50 border-emerald-200' },
+  { name: 'Adult & Sex Toys', tag: 'DISCREET INTIMATE D2C', color: 'text-pink-700 bg-pink-50 border-pink-200' },
+  { name: 'Bitcoin & Crypto', tag: 'WEB3 & FINTECH ADS', color: 'text-amber-800 bg-amber-50 border-amber-200' },
+  { name: 'Digital Products & E-Books', tag: 'INSTANT CHECKOUT ROAS', color: 'text-blue-700 bg-blue-50 border-blue-200' },
+  { name: 'E-Commerce & D2C', tag: '15.51X ROAS CATALOGS', color: 'text-sky-700 bg-sky-50 border-sky-200' },
+  { name: 'Real Estate & B2B', tag: 'HIGH-TICKET PIPELINES', color: 'text-violet-700 bg-violet-50 border-violet-200' },
+];
 
 export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
   const [pkgView, setPkgView] = useState<Record<string, 'overview' | 'workflow'>>({});
   const [deskFilter, setDeskFilter] = useState<'all' | 'edge' | 'recovery'>('all');
-  const [proofFilter, setProofFilter] = useState<'all' | 'roas' | 'leads' | 'global'>('all');
+  const [proofFilter, setProofFilter] = useState<'all' | 'roas' | 'leads' | 'india'>('all');
   const [zoomedProof, setZoomedProof] = useState<DivisionProofItem | null>(null);
+  const [zoomedDesk, setZoomedDesk] = useState<CapabilityDeskItem | null>(null);
+  const [paySelection, setPaySelection] = useState<PaymentSelection | null>(null);
+
+  const openPkgPay = (pkg: ServicePackageItem) => {
+    setPaySelection({
+      slug: pkg.slug,
+      title: `${pkg.name} Service`,
+      amountInr: Number(pkg.priceInr.replace(/[^0-9]/g, '')),
+      amountUsd: Number(pkg.priceUsd.replace(/[^0-9]/g, '')),
+      badge: pkg.badge,
+      description: pkg.summary,
+      splitLabel: pkg.splitNote,
+    });
+  };
+
+  const openDefaultServicePay = (title = 'Lead Generation Service', isSales = false) => {
+    setPaySelection({
+      slug: isSales ? 'sales-generation-services' : 'sales-leads',
+      title,
+      amountInr: isSales ? 21000 : 16000,
+      amountUsd: isSales ? 249 : 189,
+      badge: isSales ? 'Sales Gen Pack' : 'Lead Gen Pack',
+      description: 'Managed Meta & Google Ads, Server CAPI, CRO Funnels & Compliance Audits.',
+      splitLabel: isSales
+        ? '50% Before Starting (₹10,500) · 50% After 15 Days (₹10,500)'
+        : '50% Before Starting (₹8,000) · 50% After 15 Days (₹8,000)',
+    });
+  };
 
   const filteredDesks =
     deskFilter === 'all'
@@ -58,6 +103,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
     trackEvent('services_page_nav', { target: path });
     onNavigate(path);
   };
+
+  const testRow1 = servicesClientTestimonials.slice(0, 3);
+  const testRow2 = servicesClientTestimonials.slice(3, 6);
 
   return (
     <div className="min-h-screen bg-[#050810] text-white">
@@ -79,10 +127,10 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
             className="hero-heading mt-1 font-black uppercase leading-[0.98] tracking-tight"
             style={{ fontSize: 'clamp(2.25rem, 6.2vw, 4.75rem)' }}
           >
-            Lead Generation &amp; Sales Generation
+            Lead &amp; Sales Generation Meta Ads Services
           </h1>
           <p className="mt-4 max-w-[780px] text-base leading-relaxed text-[#CBD5E1] sm:text-lg">
-            Two all-inclusive growth services: Lead Generation and Sales Generation. Includes full Meta &amp; Google Ads management, Server-Side CAPI, CRO landing pages, Hinglish creative scripts, and policy compliance audits.
+            Two all-inclusive growth services: Lead Generation (₹16,000) and Sales Generation (₹21,000). Includes full Meta &amp; Google Ads management, Server-Side CAPI, CRO landing pages, Hinglish creative scripts, policy compliance audits &amp; instant 180pay checkout.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -92,6 +140,13 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
             >
               View 2 Service Packs ↓
             </a>
+            <button
+              className="cursor-pointer rounded-full border border-[#38BDF8]/40 bg-[#38BDF8]/[0.12] px-6 py-3 label-ui text-xs uppercase tracking-[0.08em] text-[#BAE6FF] transition hover:bg-[#38BDF8] hover:text-[#050810]"
+              type="button"
+              onClick={() => openDefaultServicePay('Sales Generation Service', true)}
+            >
+              Pay via 180pay ↗
+            </button>
             <a
               className="rounded-full border border-white/20 bg-white/5 px-6 py-3 label-ui text-xs uppercase tracking-[0.08em] text-white transition hover:border-[#38BDF8]"
               href="/courses"
@@ -99,34 +154,22 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
             >
               Explore ₹999 Masterclass →
             </a>
-            <a
-              className="rounded-full border border-[#38BDF8]/40 bg-[#38BDF8]/10 px-6 py-3 label-ui text-xs uppercase tracking-[0.08em] text-[#BAE6FF] transition hover:bg-[#38BDF8] hover:text-[#050810]"
-              href={buildWhatsAppHref(
-                rahulProfile.whatsappUrl,
-                'Hi RahulAdsFixer, I want to inquire about your Lead Generation / Sales Generation services.'
-              )}
-              rel="noreferrer noopener"
-              target="_blank"
-            >
-              WhatsApp Inquiry ↗
-            </a>
           </div>
         </div>
       </header>
 
-      {/* Light Surface Band: Hanging Lanyard Rack + Dual-Row Marquee + 2 Service Packages */}
+      {/* Light Surface Band: Auto-Sliding Lanyard Rack + Dual-Row Marquee + 2 Service Packages */}
       <section
         className="rounded-t-[40px] px-5 py-14 text-[#0F172A] sm:rounded-t-[50px] sm:px-8 sm:py-16 md:rounded-t-[60px] md:px-10"
         id="packages"
         style={{ background: 'var(--surface)' }}
       >
         <div className="mx-auto max-w-[1280px] space-y-12">
-          {/* Interactive Hanging Lanyard ID-Card Rack + Synced Dual-Row Industry Marquee */}
           <IndustryLanyardRack onNavigate={onNavigate} />
 
-          {/* 2 Service Packages (Directly Below Marquee, Matching Reference Layout) */}
+          {/* 2 Flagship Service Package Cards */}
           <div className="mx-auto max-w-[1180px]">
-            <div className="mt-2 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               {servicePackages.map((pkg) => {
                 const view = pkgView[pkg.slug] ?? 'overview';
                 return (
@@ -226,17 +269,13 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
                     </div>
 
                     <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-5">
-                      <a
-                        className="inline-flex items-center gap-2 rounded-full bg-[#0B1220] px-5 py-2.5 label-ui text-xs uppercase tracking-[0.08em] text-white transition hover:bg-blue-700"
-                        href={buildWhatsAppHref(
-                          rahulProfile.whatsappUrl,
-                          `Hi RahulAdsFixer, I want to book ${pkg.name} (${pkg.priceInr} / ${pkg.priceUsd}).`
-                        )}
-                        rel="noreferrer noopener"
-                        target="_blank"
+                      <button
+                        className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#2563eb] px-5 py-2.5 label-ui text-xs uppercase tracking-[0.08em] text-white transition hover:bg-[#1d4ed8]"
+                        type="button"
+                        onClick={() => openPkgPay(pkg)}
                       >
-                        Get Now ↗
-                      </a>
+                        Get Now (180pay) ↗
+                      </button>
                       <a
                         className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-5 py-2.5 label-ui text-xs uppercase tracking-[0.08em] text-[#0F172A] hover:border-[#0B1220]"
                         href={`/services/${pkg.slug}`}
@@ -253,7 +292,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* Dark Band: Core Capabilities Desks + 6-Step Execution + Division Overview */}
+      {/* Dark Band: Core Service Capabilities & Account Desks SLIDER (with REAL Promo Banner Images!) */}
       <section
         className="rounded-t-[40px] px-5 py-20 text-white sm:rounded-t-[50px] sm:px-8 md:rounded-t-[60px] md:px-10"
         style={{
@@ -261,138 +300,263 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
           boxShadow: 'inset 0 1px 0 rgba(186, 230, 255, 0.16)',
         }}
       >
-        <div className="mx-auto max-w-[1120px] space-y-16">
-          {/* 6 Core Service Capabilities */}
-          <div>
-            <div className="text-center">
-              <p className="handwriting text-xl text-[#BAE6FF] sm:text-2xl">
+        <div className="mx-auto max-w-[1280px]">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-[700px]">
+              <p className="label-ui text-[11px] uppercase tracking-[0.14em] text-[#38BDF8]">
                 Service Tracks · Edge Shield, Rejection Fix &amp; BM Recovery
               </p>
               <h2 className="hero-heading mt-1 text-2xl font-black uppercase tracking-tight sm:text-4xl">
                 Core Service Capabilities &amp; Account Desks
               </h2>
-              <div className="mt-5 flex flex-wrap justify-center gap-2">
-                {[
-                  { id: 'all', label: 'All Desks (6)' },
-                  { id: 'edge', label: 'Edge Shield & Protection (3)' },
-                  { id: 'recovery', label: 'Rejection & BM Recovery (3)' },
-                ].map((tab) => (
-                  <button
-                    className={`cursor-pointer rounded-full px-4 py-2 label-ui text-[11px] uppercase tracking-[0.08em] transition ${
-                      deskFilter === tab.id
-                        ? 'bg-[#38BDF8] text-[#050810]'
-                        : 'border border-white/15 bg-white/5 text-[#CBD5E1] hover:border-[#38BDF8]'
-                    }`}
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setDeskFilter(tab.id as 'all' | 'edge' | 'recovery')}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
+              <p className="mt-2 text-sm text-[#CBD5E1]">
+                Every creative below maps directly to our done-for-you execution—from Edge Shield and Account Protection to Rejection Troubleshooting, BM Recovery, and High-Scrutiny Growth.
+              </p>
             </div>
-
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredDesks.map((desk, i) => {
-                const Icon = deskIcons[i % deskIcons.length];
-                return (
-                  <div
-                    className="flex flex-col justify-between rounded-[22px] border border-[#BAE6FF]/15 bg-[#090E1A] p-5"
-                    key={desk.id}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#38BDF8]/30 bg-[#38BDF8]/[0.12] text-[#38BDF8]">
-                          <Icon className="h-5 w-5" />
-                        </span>
-                        <span className="rounded-full bg-[#38BDF8]/[0.12] px-2.5 py-0.5 label-ui text-[10px] uppercase tracking-[0.08em] text-[#7DD3FC]">
-                          {desk.tag}
-                        </span>
-                      </div>
-                      <h3 className="mt-4 text-lg font-extrabold text-white">{desk.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
-                        {desk.description}
-                      </p>
-                    </div>
-                    <a
-                      className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-4 py-2 label-ui text-[11px] uppercase tracking-[0.08em] text-white hover:border-[#38BDF8] hover:text-[#38BDF8]"
-                      href={buildWhatsAppHref(
-                        rahulProfile.whatsappUrl,
-                        `Hi RahulAdsFixer, I need help with "${desk.title}".`
-                      )}
-                      rel="noreferrer noopener"
-                      target="_blank"
-                    >
-                      Get Now ↗
-                    </a>
-                  </div>
-                );
-              })}
+            <div className="flex flex-wrap gap-2">
+              {[
+                { id: 'all', label: 'All Desks (6)' },
+                { id: 'edge', label: 'Edge Shield & Protection (3)' },
+                { id: 'recovery', label: 'Rejection & BM Recovery (3)' },
+              ].map((tab) => (
+                <button
+                  className={`cursor-pointer rounded-full px-4 py-2 label-ui text-[11px] uppercase tracking-[0.08em] transition ${
+                    deskFilter === tab.id
+                      ? 'bg-[#38BDF8] text-[#050810]'
+                      : 'border border-white/15 bg-white/5 text-[#CBD5E1] hover:border-[#38BDF8]'
+                  }`}
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setDeskFilter(tab.id as 'all' | 'edge' | 'recovery')}
+                >
+                  {tab.label}
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* 3 Performance Division Pillars + Stats */}
-          <div>
-            <div className="text-center">
-              <p className="handwriting text-xl text-[#BAE6FF]">
-                @{rahulProfile.brandHandle} · Performance Division
-              </p>
-              <h2 className="hero-heading mt-1 text-2xl font-black uppercase tracking-tight sm:text-4xl">
-                Real Execution Across 12+ Niches
-              </h2>
-            </div>
-            <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
-              {serviceExecutionPillars.map((pil) => (
-                <article
-                  className="rounded-[22px] border border-white/[0.12] bg-[#090E1A] p-6"
-                  key={pil.label}
-                >
-                  <span className="label-ui text-[10px] uppercase tracking-[0.14em] text-[#38BDF8]">
-                    {pil.label}
-                  </span>
-                  <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">{pil.text}</p>
-                </article>
-              ))}
-            </div>
-            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {rahulProfile.aboutStats.map((st) => (
+          {/* Horizontal Auto-Scrolling Slider of Promo Banners */}
+          <div className="-mx-5 mt-8 overflow-hidden px-5 sm:-mx-8 sm:px-8 md:-mx-10 md:px-10">
+            <div className="rm-marquee-wrap">
+              {[0, 1].map((dup) => (
                 <div
-                  className="rounded-[22px] border border-[#38BDF8]/25 bg-[#090E1A] px-5 py-6 text-center"
-                  key={st.label}
+                  aria-hidden={dup === 1 ? 'true' : undefined}
+                  className="rm-marquee-track"
+                  key={`desk-dup-${dup}`}
                 >
-                  <p className="label-ui text-[10px] uppercase tracking-[0.16em] text-[#94A3B8]">
-                    {st.label}
-                  </p>
-                  <p className="mt-2 text-3xl font-black text-[#38BDF8] sm:text-4xl">
-                    {st.value}
-                  </p>
-                  <p className="mt-1.5 text-xs text-[#CBD5E1]">{st.sub}</p>
+                  {filteredDesks.map((desk) => (
+                    <article
+                      className="flex w-[300px] shrink-0 flex-col justify-between overflow-hidden rounded-[22px] border border-white/15 bg-[#090E1A] sm:w-[340px]"
+                      key={`${dup}-${desk.id}`}
+                    >
+                      <div className="p-3.5 pb-0">
+                        <div className="mb-2 flex items-center justify-between">
+                          <span className="label-ui text-[10px] font-bold uppercase tracking-[0.12em] text-[#38BDF8]">
+                            {desk.tag}
+                          </span>
+                          <button
+                            className="inline-flex cursor-pointer items-center gap-1 text-[10px] font-semibold text-[#94A3B8] hover:text-white"
+                            type="button"
+                            onClick={() => setZoomedDesk(desk)}
+                          >
+                            <Maximize2 className="h-3 w-3" /> Zoom
+                          </button>
+                        </div>
+                        <button
+                          className="block w-full cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-[#050810]"
+                          type="button"
+                          onClick={() => setZoomedDesk(desk)}
+                        >
+                          <img
+                            alt={desk.title}
+                            className="h-[168px] w-full object-cover transition duration-500 hover:scale-105"
+                            loading="lazy"
+                            src={desk.image}
+                          />
+                        </button>
+                      </div>
+
+                      <div className="flex flex-1 flex-col justify-between p-4">
+                        <div>
+                          <h3 className="text-base font-extrabold text-white">{desk.title}</h3>
+                          <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
+                            {desk.description}
+                          </p>
+                        </div>
+                        <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
+                          <span className="text-[11px] font-medium text-[#64748B]">
+                            Click to inspect
+                          </span>
+                          <button
+                            className="cursor-pointer rounded-full bg-[#2563eb] px-4 py-1.5 label-ui text-[10px] uppercase tracking-[0.08em] text-white hover:bg-[#1d4ed8]"
+                            type="button"
+                            onClick={() =>
+                              openDefaultServicePay(
+                                desk.title,
+                                desk.category === 'edge' || desk.id === 'high-scrutiny'
+                              )
+                            }
+                          >
+                            Get Now →
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
                 </div>
               ))}
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* How Execution Works 6-Step Bar */}
+      {/* Light Surface Band: 4 Pillars, 3 Metrics, Dual-Row 12+ Niches, 6-Step Bar, Proof Archive Slider (11), Testimonials Dual-Row Slider */}
+      <section
+        className="rounded-t-[40px] px-5 py-16 text-[#0F172A] sm:rounded-t-[50px] sm:px-8 sm:py-20 md:rounded-t-[60px] md:px-10"
+        style={{ background: 'var(--surface)' }}
+      >
+        <div className="mx-auto max-w-[1280px] space-y-16">
+          {/* 4 Capability Pills + 3 Key Metrics + Proven Across 12+ Niches Dual-Row Marquee */}
+          <div className="space-y-8">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {rahulProfile.toolBadges.map((tb) => (
+                <div
+                  className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm"
+                  key={tb.name}
+                >
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-blue-700">
+                    <ShieldCheck className="h-4 w-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-extrabold text-[#0F172A]">{tb.name}</p>
+                    <p className="truncate text-[11px] font-medium text-slate-500">{tb.sub}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+              {serviceExecutionPillars.map((pil) => (
+                <article
+                  className="rounded-[22px] border border-slate-200 bg-white p-5 shadow-sm"
+                  key={pil.label}
+                >
+                  <span className="label-ui text-[10px] font-bold uppercase tracking-[0.12em] text-blue-700">
+                    {pil.label}
+                  </span>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{pil.text}</p>
+                </article>
+              ))}
+            </div>
+
+            <div className="mx-auto grid max-w-[900px] grid-cols-1 gap-4 sm:grid-cols-3">
+              {rahulProfile.aboutStats.map((st, idx) => {
+                const c = ['text-blue-600', 'text-emerald-700', 'text-indigo-700'][idx % 3];
+                return (
+                  <div
+                    className="rounded-[24px] border border-slate-200 bg-white px-6 py-7 text-center shadow-[0_14px_34px_rgba(15,23,42,0.07)]"
+                    key={st.label}
+                  >
+                    <p className="label-ui text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">
+                      {st.label}
+                    </p>
+                    <p className={`mt-2 text-4xl font-black ${c}`}>{st.value}</p>
+                    <p className="mt-2 text-xs font-medium text-slate-600">{st.sub}</p>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Dual-Row Auto-Scrolling Proven Across 12+ Industries */}
+            <div>
+              <div className="mb-5 text-center">
+                <p className="handwriting text-xl text-[rgba(5,8,16,0.62)]">
+                  Rejected Ads Approved &amp; Scaled Safely
+                </p>
+                <h2 className="hero-heading--on-surface mt-0.5 text-2xl font-black uppercase tracking-tight sm:text-3xl">
+                  Proven Across 12+ Industries &amp; Strict Niches
+                </h2>
+              </div>
+              <div className="-mx-5 space-y-3 overflow-hidden px-5 sm:-mx-8 sm:px-8 md:-mx-10 md:px-10">
+                <div className="rm-marquee-wrap">
+                  {[0, 1].map((dup) => (
+                    <div
+                      aria-hidden={dup === 1 ? 'true' : undefined}
+                      className="rm-marquee-track is-fast"
+                      key={`pn1-${dup}`}
+                    >
+                      {provenNicheRow1.map((item) => (
+                        <div
+                          className="flex shrink-0 items-center gap-2.5 rounded-full border border-slate-200 bg-white px-5 py-2.5 shadow-sm"
+                          key={`${dup}-${item.name}`}
+                        >
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                          <span className="whitespace-nowrap text-xs font-extrabold text-[#0F172A]">
+                            {item.name}
+                          </span>
+                          <span
+                            className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 label-ui text-[9px] font-bold uppercase tracking-[0.08em] ${item.color}`}
+                          >
+                            {item.tag}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+                <div className="rm-marquee-wrap">
+                  {[0, 1].map((dup) => (
+                    <div
+                      aria-hidden={dup === 1 ? 'true' : undefined}
+                      className="rm-marquee-track is-reverse"
+                      key={`pn2-${dup}`}
+                    >
+                      {provenNicheRow2.map((item) => (
+                        <div
+                          className="flex shrink-0 items-center gap-2.5 rounded-full border border-slate-200 bg-white px-5 py-2.5 shadow-sm"
+                          key={`${dup}-${item.name}`}
+                        >
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-600" />
+                          <span className="whitespace-nowrap text-xs font-extrabold text-[#0F172A]">
+                            {item.name}
+                          </span>
+                          <span
+                            className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 label-ui text-[9px] font-bold uppercase tracking-[0.08em] ${item.color}`}
+                          >
+                            {item.tag}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* 6-Step Execution Bar */}
           <div>
-            <p className="label-ui mb-5 text-center text-xs uppercase tracking-[0.2em] text-[#94A3B8]">
+            <p className="label-ui mb-4 text-center text-xs font-bold uppercase tracking-[0.2em] text-slate-500">
               How {rahulProfile.brandHandle} Services Executes
             </p>
-            <div className="grid grid-cols-2 overflow-hidden rounded-[22px] border border-[#BAE6FF]/15 bg-[#090E1A] sm:grid-cols-3 md:grid-cols-6">
+            <div className="grid grid-cols-2 overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-sm sm:grid-cols-3 md:grid-cols-6">
               {rahulProfile.processSteps.map((step, i) => {
                 const Icon = stepIcons[i % stepIcons.length];
                 return (
                   <div
-                    className="border-b border-r border-white/10 p-4 md:border-b-0 md:p-5"
+                    className="relative border-b border-r border-slate-100 p-4 md:border-b-0 md:p-5"
                     key={step.num}
                   >
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#38BDF8]/30 bg-[#38BDF8]/[0.12] text-[#38BDF8]">
+                    <span className="absolute right-3 top-3 text-xl font-black text-slate-200">
+                      {step.num}
+                    </span>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 text-blue-700">
                       <Icon className="h-4 w-4" />
                     </span>
-                    <p className="mt-4 label-ui text-sm uppercase tracking-[0.06em] text-white">
-                      {step.num} · {step.title}
+                    <p className="mt-4 label-ui text-xs font-black uppercase tracking-[0.06em] text-[#0F172A]">
+                      {step.title}
                     </p>
-                    <p className="mt-1.5 whitespace-pre-line text-xs text-[#94A3B8]">
+                    <p className="mt-1 whitespace-pre-line text-[11px] text-slate-500">
                       {step.desc}
                     </p>
                   </div>
@@ -400,40 +564,30 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
               })}
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Light Surface Band: Proof Archive + Testimonials */}
-      <section
-        className="rounded-t-[40px] px-5 py-16 text-[#0F172A] sm:rounded-t-[50px] sm:px-8 sm:py-20 md:rounded-t-[60px] md:px-10"
-        style={{ background: 'var(--surface)' }}
-      >
-        <div className="mx-auto max-w-[1120px] space-y-16">
-          {/* Proof Archive */}
+          {/* Dashboard Results (11) — AUTO-SCROLLING SLIDER with Filter Tabs */}
           <div>
-            <div className="text-center">
-              <p className="handwriting text-xl text-[rgba(5,8,16,0.62)]">
-                Live Ads Manager Snapshots
-              </p>
-              <h2 className="hero-heading--on-surface mt-1 text-2xl font-black uppercase tracking-tight sm:text-4xl">
-                Proof Archive
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+              <h2 className="flex items-center gap-2 label-ui text-sm font-black uppercase tracking-[0.14em] text-[#0F172A]">
+                <TrendingUp className="h-4 w-4 text-blue-700" />
+                Dashboard Results ({divisionProofCards.length})
               </h2>
-              <div className="mt-5 flex flex-wrap justify-center gap-2">
+              <div className="flex flex-wrap gap-2">
                 {[
-                  { id: 'all', label: `All Proofs (${divisionProofCards.length})` },
-                  { id: 'roas', label: 'Sales & ROAS (3)' },
-                  { id: 'leads', label: 'Lead Gen USD/EUR (4)' },
-                  { id: 'global', label: 'Global & Forms (2)' },
+                  { id: 'all', label: `All Proofs ${divisionProofCards.length}` },
+                  { id: 'roas', label: 'Sales & ROAS 3' },
+                  { id: 'leads', label: 'Lead Gen (USD/EUR) 6' },
+                  { id: 'india', label: 'India INR 2' },
                 ].map((t) => (
                   <button
-                    className={`cursor-pointer rounded-full px-4 py-2 label-ui text-[11px] font-bold uppercase tracking-[0.08em] ${
+                    className={`cursor-pointer rounded-full px-4 py-1.5 label-ui text-[11px] font-bold transition ${
                       proofFilter === t.id
-                        ? 'bg-[#0B1220] text-white'
-                        : 'border border-slate-300 bg-white text-[#0F172A]'
+                        ? 'bg-[#2563eb] text-white'
+                        : 'border border-slate-300 bg-white text-[#0F172A] hover:border-[#2563eb]'
                     }`}
                     key={t.id}
                     type="button"
-                    onClick={() => setProofFilter(t.id as 'all' | 'roas' | 'leads' | 'global')}
+                    onClick={() => setProofFilter(t.id as 'all' | 'roas' | 'leads' | 'india')}
                   >
                     {t.label}
                   </button>
@@ -441,76 +595,118 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
               </div>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredProofs.map((item) => (
-                <button
-                  className="group cursor-pointer overflow-hidden rounded-[22px] border border-slate-200 bg-white text-left shadow-[0_14px_34px_rgba(15,23,42,0.08)] transition hover:-translate-y-1"
-                  key={item.id}
-                  type="button"
-                  onClick={() => setZoomedProof(item)}
-                >
-                  <div className="h-[170px] w-full overflow-hidden bg-[#060B16]">
-                    <img
-                      alt={item.title}
-                      className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
-                      loading="lazy"
-                      src={item.image}
-                    />
+            <div className="-mx-5 overflow-hidden px-5 sm:-mx-8 sm:px-8 md:-mx-10 md:px-10">
+              <div className="rm-marquee-wrap">
+                {[0, 1].map((dup) => (
+                  <div
+                    aria-hidden={dup === 1 ? 'true' : undefined}
+                    className="rm-marquee-track"
+                    key={`prf-dup-${dup}`}
+                  >
+                    {filteredProofs.map((item) => (
+                      <button
+                        className="group w-[300px] shrink-0 cursor-pointer overflow-hidden rounded-[22px] border border-slate-200 bg-white text-left shadow-[0_12px_28px_rgba(15,23,42,0.07)] transition hover:-translate-y-1 sm:w-[335px]"
+                        key={`${dup}-${item.id}`}
+                        type="button"
+                        onClick={() => setZoomedProof(item)}
+                      >
+                        <div className="flex items-center justify-between px-4 py-2.5 text-[10px] font-bold">
+                          <span className="flex items-center gap-1 text-emerald-700">
+                            <CheckCircle2 className="h-3.5 w-3.5" /> {item.market}
+                          </span>
+                          <span className="rounded-md border border-slate-200 px-2 py-0.5 text-slate-500">
+                            ↗ Inspect
+                          </span>
+                        </div>
+                        <div className="mx-3 overflow-hidden rounded-xl border border-slate-100 bg-[#060B16]">
+                          <img
+                            alt={item.title}
+                            className="h-[152px] w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                            loading="lazy"
+                            src={item.image}
+                          />
+                        </div>
+                        <div className="p-4">
+                          <h3 className="text-sm font-black text-[#0F172A]">{item.title}</h3>
+                          <p className="mt-1 text-xs font-semibold text-blue-700">
+                            {item.subtitle}
+                          </p>
+                        </div>
+                      </button>
+                    ))}
                   </div>
-                  <div className="p-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="label-ui text-[10px] font-bold uppercase tracking-[0.1em] text-blue-700">
-                        {item.market}
-                      </span>
-                      <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
-                        {item.badge}
-                      </span>
-                    </div>
-                    <h3 className="mt-1.5 text-base font-extrabold text-[#0F172A]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-xs text-slate-600">{item.subtitle}</p>
-                  </div>
-                </button>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Client Testimonials */}
+          {/* Client Testimonials — DUAL-ROW AUTO-SCROLLING SLIDER (Screenshot 1!) */}
           <div>
-            <div className="text-center">
+            <div className="mb-7 text-center">
               <p className="handwriting text-xl text-[rgba(5,8,16,0.62)]">Testimonials</p>
               <h2 className="hero-heading--on-surface mt-1 text-2xl font-black tracking-tight sm:text-4xl">
                 “From the Brands &amp; Teams We&apos;ve Scaled”
               </h2>
             </div>
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {servicesClientTestimonials.map((t) => (
-                <article
-                  className="flex flex-col justify-between rounded-[22px] border border-slate-200/90 bg-white p-5 shadow-sm"
-                  key={t.name}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-3">
-                        <span
-                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full label-ui text-[11px]"
-                          style={{ background: t.bg, color: t.color }}
+
+            <div className="-mx-5 space-y-4 overflow-hidden px-5 sm:-mx-8 sm:px-8 md:-mx-10 md:px-10">
+              {[
+                { row: testRow1, rev: false, id: 'tr1' },
+                { row: testRow2, rev: true, id: 'tr2' },
+              ].map(({ row, rev, id }) => (
+                <div className="rm-marquee-wrap" key={id}>
+                  {[0, 1].map((dup) => (
+                    <div
+                      aria-hidden={dup === 1 ? 'true' : undefined}
+                      className={`rm-marquee-track${rev ? ' is-reverse' : ''}`}
+                      key={`${id}-${dup}`}
+                    >
+                      {row.map((t) => (
+                        <article
+                          className="flex w-[330px] shrink-0 flex-col justify-between rounded-[22px] border border-slate-200 bg-white p-5 shadow-sm sm:w-[360px]"
+                          key={`${id}-${dup}-${t.name}`}
                         >
-                          {t.initials}
-                        </span>
-                        <div>
-                          <p className="label-ui text-sm text-[#0F172A]">{t.name}</p>
-                          <p className="text-xs text-slate-500">{t.role}</p>
-                        </div>
-                      </div>
+                          <div>
+                            <div className="flex items-start justify-between gap-2">
+                              <div className="flex items-center gap-2.5">
+                                <span
+                                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full label-ui text-[11px]"
+                                  style={{ background: t.bg, color: t.color }}
+                                >
+                                  {t.initials}
+                                </span>
+                                <div>
+                                  <p className="label-ui text-sm font-extrabold text-[#0F172A]">
+                                    {t.name}
+                                  </p>
+                                  <p className="text-[11px] text-slate-500">{t.role}</p>
+                                </div>
+                              </div>
+                              <span className="shrink-0 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 label-ui text-[9px] font-bold text-emerald-700">
+                                {t.metricBadge}
+                              </span>
+                            </div>
+                            <p className="mt-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                              {t.quote}
+                            </p>
+                          </div>
+                          <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+                            <span className="text-[11px] font-semibold text-slate-400">
+                              {t.label}
+                            </span>
+                            <button
+                              className="cursor-pointer text-xs font-extrabold text-blue-700 hover:underline"
+                              type="button"
+                              onClick={() => openDefaultServicePay(`${t.name} — Similar Scale`, true)}
+                            >
+                              Get Now →
+                            </button>
+                          </div>
+                        </article>
+                      ))}
                     </div>
-                    <p className="mt-3 text-sm leading-relaxed text-slate-600">{t.quote}</p>
-                  </div>
-                  <span className="mt-4 inline-flex w-fit rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 label-ui text-[10px] font-bold text-blue-700">
-                    {t.metricBadge}
-                  </span>
-                </article>
+                  ))}
+                </div>
               ))}
             </div>
           </div>
@@ -521,23 +717,19 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
       <section className="bg-[#050810] px-5 py-16 text-center text-white sm:px-8">
         <div className="mx-auto max-w-[960px]">
           <span className="inline-flex rounded-full border border-[#38BDF8]/40 bg-[#38BDF8]/[0.12] px-3.5 py-1 label-ui text-[10px] uppercase tracking-[0.12em] text-[#38BDF8]">
-            100% Client Account Ownership
+            100% Client Account Ownership · 180pay Checkout
           </span>
           <h2 className="hero-heading mt-4 text-2xl font-black uppercase tracking-tight sm:text-4xl">
             Ready to Launch? Get Your Service Inquiry Started in 30 Seconds
           </h2>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <a
-              className="rounded-full bg-[#38BDF8] px-7 py-3 label-ui text-xs uppercase tracking-[0.08em] text-[#050810] hover:bg-[#7DD3FC]"
-              href={buildWhatsAppHref(
-                rahulProfile.whatsappUrl,
-                'Hi RahulAdsFixer, I am ready to start Lead Generation / Sales Generation.'
-              )}
-              rel="noreferrer noopener"
-              target="_blank"
+            <button
+              className="cursor-pointer rounded-full bg-[#38BDF8] px-7 py-3 label-ui text-xs uppercase tracking-[0.08em] text-[#050810] hover:bg-[#7DD3FC]"
+              type="button"
+              onClick={() => openDefaultServicePay('Sales Generation Service', true)}
             >
-              Get Now on WhatsApp ↗
-            </a>
+              Get Now (180pay) ↗
+            </button>
             <a
               className="rounded-full border border-white/20 bg-white/5 px-6 py-3 label-ui text-xs uppercase tracking-[0.08em] text-white hover:border-[#38BDF8]"
               href="/courses"
@@ -559,6 +751,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
+      {/* Proof Zoom Modal */}
       {zoomedProof && (
         <div
           aria-modal="true"
@@ -591,6 +784,58 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
           </div>
         </div>
       )}
+
+      {/* Capability Banner Zoom Modal */}
+      {zoomedDesk && (
+        <div
+          aria-modal="true"
+          className="rm-modal-backdrop"
+          role="dialog"
+          onClick={() => setZoomedDesk(null)}
+        >
+          <div className="rm-modal-card max-w-[780px] p-5 sm:p-7" onClick={(e) => e.stopPropagation()}>
+            <div className="mb-4 flex items-start justify-between gap-4">
+              <div>
+                <p className="label-ui text-xs uppercase tracking-[0.14em] text-[#38BDF8]">
+                  {zoomedDesk.tag}
+                </p>
+                <h3 className="mt-1 text-xl font-bold text-white">{zoomedDesk.title}</h3>
+              </div>
+              <button
+                aria-label="Close preview"
+                className="glass-chip flex h-9 w-9 cursor-pointer items-center justify-center text-white"
+                type="button"
+                onClick={() => setZoomedDesk(null)}
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <img
+              alt={zoomedDesk.title}
+              className="max-h-[65vh] w-full rounded-xl object-contain"
+              src={zoomedDesk.image}
+            />
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm text-[#CBD5E1]">{zoomedDesk.description}</p>
+              <button
+                className="cursor-pointer rounded-full bg-[#38BDF8] px-5 py-2 label-ui text-xs uppercase tracking-[0.08em] text-[#050810]"
+                type="button"
+                onClick={() => {
+                  const title = zoomedDesk.title;
+                  const isSales = zoomedDesk.category === 'edge';
+                  setZoomedDesk(null);
+                  openDefaultServicePay(title, isSales);
+                }}
+              >
+                Get Now (180pay) ↗
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 180pay Payment Modal */}
+      <PaymentModal selection={paySelection} onClose={() => setPaySelection(null)} />
     </div>
   );
 };
@@ -604,7 +849,20 @@ export const ServicePackageDetailView: React.FC<ServicePackageDetailViewProps> =
   pkg,
   onNavigate,
 }) => {
+  const [paySelection, setPaySelection] = useState<PaymentSelection | null>(null);
   const desks = serviceCapabilityDesks.filter((d) => pkg.highlightDeskIds.includes(d.id));
+
+  const openPay = () => {
+    setPaySelection({
+      slug: pkg.slug,
+      title: `${pkg.name} Service`,
+      amountInr: Number(pkg.priceInr.replace(/[^0-9]/g, '')),
+      amountUsd: Number(pkg.priceUsd.replace(/[^0-9]/g, '')),
+      badge: pkg.badge,
+      description: pkg.summary,
+      splitLabel: pkg.splitNote,
+    });
+  };
 
   const handleNav = (e: React.MouseEvent, path: string) => {
     e.preventDefault();
@@ -641,7 +899,7 @@ export const ServicePackageDetailView: React.FC<ServicePackageDetailViewProps> =
           </div>
 
           <h1 className="hero-heading mt-4 text-3xl font-black uppercase leading-tight sm:text-5xl">
-            {pkg.name} · {pkg.priceInr} ({pkg.priceUsd})
+            {pkg.name} Meta Ads Service · {pkg.priceInr} ({pkg.priceUsd})
           </h1>
           <p className="mt-3 text-lg font-semibold text-[#E2E8F0]">{pkg.heroTitle}</p>
           <p className="mt-3 max-w-[780px] text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
@@ -651,7 +909,7 @@ export const ServicePackageDetailView: React.FC<ServicePackageDetailViewProps> =
           <div className="mt-7 grid grid-cols-1 gap-4 rounded-[24px] border border-[#38BDF8]/30 bg-[#090E1A] p-6 sm:grid-cols-12">
             <div className="sm:col-span-7">
               <span className="label-ui text-[10px] uppercase tracking-[0.14em] text-[#38BDF8]">
-                Service Package Pricing
+                Service Package Pricing · 180pay
               </span>
               <div className="mt-1 flex items-baseline gap-2">
                 <span className="text-4xl font-black text-white">{pkg.priceInr}</span>
@@ -674,21 +932,17 @@ export const ServicePackageDetailView: React.FC<ServicePackageDetailViewProps> =
               <div className="text-xs leading-relaxed text-[#94A3B8]">
                 <p className="font-bold text-white">Timeline &amp; Ownership</p>
                 <p className="mt-1">{pkg.timelineNote}</p>
-                <p className="mt-2 text-[#38BDF8] font-semibold">
+                <p className="mt-2 font-semibold text-[#38BDF8]">
                   100% Client Account Ownership
                 </p>
               </div>
-              <a
-                className="flex items-center justify-center gap-2 rounded-full bg-[#38BDF8] px-6 py-3 label-ui text-xs uppercase tracking-[0.08em] text-[#050810] transition hover:bg-[#7DD3FC]"
-                href={buildWhatsAppHref(
-                  rahulProfile.whatsappUrl,
-                  `Hi RahulAdsFixer, I want to request the ${pkg.name} package (${pkg.priceInr} / ${pkg.priceUsd} — 50/50 split).`
-                )}
-                rel="noreferrer noopener"
-                target="_blank"
+              <button
+                className="flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#38BDF8] px-6 py-3 label-ui text-xs uppercase tracking-[0.08em] text-[#050810] transition hover:bg-[#7DD3FC]"
+                type="button"
+                onClick={openPay}
               >
-                Request This Service ↗
-              </a>
+                Request &amp; Pay (180pay) ↗
+              </button>
             </div>
           </div>
         </div>
@@ -742,37 +996,20 @@ export const ServicePackageDetailView: React.FC<ServicePackageDetailViewProps> =
             </div>
           </div>
 
-          <div>
-            <h2 className="hero-heading--on-surface text-2xl font-black uppercase">
-              Execution Blueprint &amp; Timeline
-            </h2>
-            <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-              {pkg.workflowSteps.map((st) => (
-                <div
-                  className="rounded-[20px] border border-slate-200 bg-white p-5 shadow-sm"
-                  key={st.step}
-                >
-                  <span className="label-ui text-[10px] font-bold uppercase tracking-[0.12em] text-blue-700">
-                    STEP {st.step}
-                  </span>
-                  <h3 className="mt-1 text-lg font-extrabold text-[#0F172A]">{st.title}</h3>
-                  <p className="mt-1.5 text-sm text-slate-600">{st.detail}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {desks.map((d) => (
               <div
-                className="rounded-[20px] border border-slate-200 bg-white p-5 shadow-sm"
+                className="overflow-hidden rounded-[20px] border border-slate-200 bg-white shadow-sm"
                 key={d.id}
               >
-                <span className="label-ui text-[10px] font-bold uppercase tracking-[0.1em] text-blue-700">
-                  {d.tag}
-                </span>
-                <h3 className="mt-1.5 text-base font-extrabold text-[#0F172A]">{d.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{d.description}</p>
+                <img alt={d.title} className="h-[140px] w-full object-cover" src={d.image} />
+                <div className="p-4">
+                  <span className="label-ui text-[10px] font-bold uppercase tracking-[0.1em] text-blue-700">
+                    {d.tag}
+                  </span>
+                  <h3 className="mt-1 text-base font-extrabold text-[#0F172A]">{d.title}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600">{d.description}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -822,6 +1059,8 @@ export const ServicePackageDetailView: React.FC<ServicePackageDetailViewProps> =
           </div>
         </div>
       </section>
+
+      <PaymentModal selection={paySelection} onClose={() => setPaySelection(null)} />
     </div>
   );
 };
