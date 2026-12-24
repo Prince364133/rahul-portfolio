@@ -187,7 +187,9 @@ export const ConnectFooter: React.FC = () => {
           className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-medium text-[#94A3B8]"
         >
           <a className="hover:text-[#38BDF8]" href="/blog">Blog &amp; Guides</a>
-          <a className="hover:text-[#38BDF8]" href="/services/meta-ads-specialist-india">Meta Ads Specialist India</a>
+          <a className="hover:text-[#38BDF8]" href="/services/meta-ads-specialist-india">Meta Ads India</a>
+          <a className="hover:text-[#38BDF8]" href="/services/meta-ads-consultant-usa">Meta Ads USA</a>
+          <a className="hover:text-[#38BDF8]" href="/services/meta-ads-consultant-uk">Meta Ads UK &amp; EU</a>
           <a className="hover:text-[#38BDF8]" href="/privacy">Privacy Policy</a>
           <a className="hover:text-[#38BDF8]" href="/terms">Terms &amp; Conditions</a>
           <a className="hover:text-[#38BDF8]" href="/refund-policy">Refund Policy</a>

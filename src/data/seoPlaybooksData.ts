@@ -33,6 +33,86 @@ export const SITE_URL = 'https://rahuladsfixer.online';
 
 export const servicePlaybooks: ServicePlaybookPage[] = [
   {
+    slug: 'meta-ads-consultant-usa',
+    titleTag: 'Meta Ads Consultant USA (USD) | RahulAdsFixer',
+    metaDescription:
+      'Hire Rahul Mishra (RahulAdsFixer) for US Meta Ads scaling, disabled ad account recovery & Server CAPI. Proven $90,739 US spend (12,537 FTDs @ $7.24 CPA).',
+    h1: 'Meta Ads Consultant for US Businesses & D2C Brands',
+    eyebrow: 'United States · USD Billing · Remote Senior Consultant',
+    heroSub:
+      'Work directly with Rahul Mishra (@RahulAdsFixer) on US Meta Ads acquisition, rejected ad compliance, disabled Business Manager recovery, and Server-Side CAPI tracking. Proven on a $90,739.28 US account delivering 12,537 first-deposit conversions at $7.24 CPA across 9.96M+ impressions.',
+    proofBadge: '$90,739.28 US Spend · $7.24 Avg CPA',
+    problemTitle: 'Why US Advertisers Need Compliance-First Media Buying',
+    problemPoints: [
+      'US CPMs spike fast when creative fatigue or personal-attribute flags throttle delivery inside Advantage+ campaigns.',
+      'iOS/Safari ITP privacy restrictions drop 30–50% of browser-only Purchase events without Server-Side CAPI.',
+      'Automated account restrictions stall revenue when generic agencies lack structured Business Manager forensics.',
+    ],
+    solutionSteps: [
+      { step: '01', title: 'US Account & Policy Audit (48h)', detail: 'Review Account Quality, pixel EMQ, domain verification, and FTC/Meta claim compliance.' },
+      { step: '02', title: 'First-Party CAPI & Stripe/Shopify Sync', detail: 'Deploy dual Browser + Server CAPI (event_id) and S2S Purchase webhooks for accurate US attribution.' },
+      { step: '03', title: 'Direct-Response Creative Testing', detail: 'Launch compliant static and UGC video angles tailored to US buyer skepticism and high CPMs.' },
+      { step: '04', title: 'Profitable USD Budget Scaling', detail: 'Scale winning ad sets via +15–20% pacing rules without resetting learning or triggering velocity bans.' },
+    ],
+    deliverables: [
+      'Lead Generation: $189 / ₹16,000 (50% upfront · 50% after 15 days)',
+      'Sales Generation: $249 / ₹21,000 (50% upfront · 50% after 15 days)',
+      'Direct US-timezone async communication & weekly performance reporting',
+      'Full Server-Side Meta CAPI & Stripe/Shopify webhook setup included',
+    ],
+    faqs: [
+      {
+        q: 'How is billing handled for US clients?',
+        a: 'US engagements are billed transparently in USD ($189 Lead Generation / $249 Sales Generation on a 50/50 split). Direct Meta ad spend stays on your own US business card.',
+      },
+      {
+        q: 'Do you support US high-scrutiny niches like Nutra, CBD topicals, or fintech?',
+        a: 'Yes — compliant creative framing, editorial pre-landers, and Server CAPI sanitization help navigate stricter Meta review rules without deceptive bait-and-switch.',
+      },
+    ],
+    relatedCaseStudyId: 'us-first-deposit',
+  },
+  {
+    slug: 'meta-ads-consultant-uk',
+    titleTag: 'Meta Ads Consultant UK & Europe | RahulAdsFixer',
+    metaDescription:
+      'UK & European Meta Ads consultant (GBP/EUR). Proven €2.00–€2.33 EU lead CPL, GDPR-aware Server CAPI, rejected ad fixes & D2C ROAS scaling.',
+    h1: 'Meta Ads Consultant for UK & European Businesses',
+    eyebrow: 'United Kingdom & Europe · GBP / EUR Billing',
+    heroSub:
+      'Independent Meta Ads consulting for UK and European brands needing GDPR-aware Server-Side CAPI tracking, policy-safe ad approvals, and steady lead generation. Proven across European campaigns delivering 256 leads at €2.00 CPL and 325 leads at €2.33 CPL.',
+    proofBadge: '€2.00–€2.33 Verified EU Lead CPL',
+    problemTitle: 'Common Meta Ads Challenges in UK & EU Markets',
+    problemPoints: [
+      'GDPR/cookie consent banners reduce client-side Meta Pixel signals unless paired with clean server-side tracking.',
+      'Higher scrutiny on health, finance, and wellness claims leads to sudden ad rejections across UK and EU zones.',
+      'Fragmented freelancers leave tracking, landing page CRO, and media buying disconnected.',
+    ],
+    solutionSteps: [
+      { step: '01', title: 'GDPR-Aware Tracking & Account Audit', detail: 'Check consent-aligned Server CAPI firing, EMQ scores, and Account Quality flags within 48 hours.' },
+      { step: '02', title: 'Compliant UK/EU Creative & Funnel Build', detail: 'Craft clear value-first ad copy and fast mobile landing pages meeting UK/EU ad transparency norms.' },
+      { step: '03', title: 'Lead & Purchase CAPI Integration', detail: 'Connect CRM/WhatsApp leads or Shopify/Stripe Purchase webhooks with event_id deduplication.' },
+      { step: '04', title: 'Steady EUR/GBP Scaling', detail: 'Scale profitable campaigns horizontally across regions while holding stable CPL and ROAS.' },
+    ],
+    deliverables: [
+      'Lead Generation: $189 / ₹16,000 equiv. (50/50 milestone split)',
+      'Sales Generation: $249 / ₹21,000 equiv. (50/50 milestone split)',
+      'Consent-aware Server-Side Meta CAPI & CRM webhook engineering',
+      'Direct collaboration with Rahul Mishra (@RahulAdsFixer)',
+    ],
+    faqs: [
+      {
+        q: 'Do you have proven European Meta Ads results?',
+        a: 'Yes — verified European campaigns include 256 website leads at €2.00 CPL (€512.81 spend) and 325 website leads at €2.33 CPL (€756.24 spend).',
+      },
+      {
+        q: 'Can you fix rejected UK/EU Meta ads?',
+        a: 'Yes — we audit ad copy, visual text overlays, and landing page disclosures to re-submit policy-aligned ads cleanly.',
+      },
+    ],
+    relatedCaseStudyId: 'european-leads',
+  },
+  {
     slug: 'meta-ads-specialist-india',
     titleTag: 'Meta Ads Specialist India | Rahul Mishra (RahulAdsFixer)',
     metaDescription:

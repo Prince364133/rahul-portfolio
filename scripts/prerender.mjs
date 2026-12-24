@@ -354,6 +354,20 @@ async function run() {
     const mdHref = r.path === '/' ? '/services.md' : `${r.path}.md`;
     const jsonLdTag = `<script id="rm-jsonld" type="application/ld+json">${JSON.stringify(meta.jsonLd)}</script>`;
     const mdLinkTag = r.path === '/' ? '' : `<link rel="alternate" type="text/markdown" href="${mdHref}" />`;
+    const intlHreflangPaths = new Set([
+      '/',
+      '/services/meta-ads-specialist-india',
+      '/services/meta-ads-consultant-usa',
+      '/services/meta-ads-consultant-uk',
+    ]);
+    const hreflangTags = intlHreflangPaths.has(r.path)
+      ? [
+          `<link rel="alternate" hreflang="x-default" href="${SITE_URL}/" />`,
+          `<link rel="alternate" hreflang="en-IN" href="${SITE_URL}/services/meta-ads-specialist-india" />`,
+          `<link rel="alternate" hreflang="en-US" href="${SITE_URL}/services/meta-ads-consultant-usa" />`,
+          `<link rel="alternate" hreflang="en-GB" href="${SITE_URL}/services/meta-ads-consultant-uk" />`,
+        ].join('\n  ')
+      : '';
     const imgUrl = meta.ogImage || `${SITE_URL}/media/rahul-avatar-600.jpg`;
 
     let html = baseHtml
@@ -375,7 +389,7 @@ async function run() {
     html = replaceOrInjectMeta(html, 'name', 'twitter:image', imgUrl);
 
     html = html
-      .replace('</head>', `  ${mdLinkTag}\n  ${jsonLdTag}\n  </head>`)
+      .replace('</head>', `  ${mdLinkTag}\n  ${hreflangTags}\n  ${jsonLdTag}\n  </head>`)
       .replace('<div id="root"></div>', `<div id="root">${r.bodyHtml}</div>`);
 
     if (r.path === '/') {
