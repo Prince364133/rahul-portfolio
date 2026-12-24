@@ -1,8 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Bitcoin,
   BookOpen,
   CandlestickChart,
+  ChevronLeft,
+  ChevronRight,
   Gamepad2,
   HeartHandshake,
   Leaf,
@@ -39,7 +41,7 @@ const BADGE_THEMES: Record<string, BadgeTheme> = {
     strapColor: '#db2777',
     accentHex: '#db2777',
     softBg: 'rgba(236, 72, 153, 0.1)',
-    dropPx: 6,
+    dropPx: 8,
     tiltDeg: -1.8,
     phase: 0.0,
     Icon: HeartHandshake,
@@ -59,8 +61,8 @@ const BADGE_THEMES: Record<string, BadgeTheme> = {
     strapColor: '#16a34a',
     accentHex: '#15803d',
     softBg: 'rgba(34, 197, 94, 0.1)',
-    dropPx: 2,
-    tiltDeg: -1.3,
+    dropPx: 4,
+    tiltDeg: -1.4,
     phase: 1.7,
     Icon: Leaf,
   },
@@ -79,7 +81,7 @@ const BADGE_THEMES: Record<string, BadgeTheme> = {
     strapColor: '#6d28d9',
     accentHex: '#6d28d9',
     softBg: 'rgba(124, 58, 237, 0.1)',
-    dropPx: 22,
+    dropPx: 2,
     tiltDeg: -2.0,
     phase: 3.3,
     Icon: Gamepad2,
@@ -89,8 +91,8 @@ const BADGE_THEMES: Record<string, BadgeTheme> = {
     strapColor: '#ea580c',
     accentHex: '#d97706',
     softBg: 'rgba(245, 158, 11, 0.12)',
-    dropPx: 5,
-    tiltDeg: 1.4,
+    dropPx: 18,
+    tiltDeg: 1.5,
     phase: 4.1,
     Icon: ShieldAlert,
   },
@@ -99,8 +101,8 @@ const BADGE_THEMES: Record<string, BadgeTheme> = {
     strapColor: '#047857',
     accentHex: '#047857',
     softBg: 'rgba(5, 150, 105, 0.1)',
-    dropPx: 16,
-    tiltDeg: -1.5,
+    dropPx: 6,
+    tiltDeg: -1.3,
     phase: 4.8,
     Icon: Sprout,
   },
@@ -109,7 +111,7 @@ const BADGE_THEMES: Record<string, BadgeTheme> = {
     strapColor: '#be185d',
     accentHex: '#be185d',
     softBg: 'rgba(219, 39, 119, 0.1)',
-    dropPx: 9,
+    dropPx: 16,
     tiltDeg: 1.9,
     phase: 5.5,
     Icon: Lock,
@@ -119,8 +121,8 @@ const BADGE_THEMES: Record<string, BadgeTheme> = {
     strapColor: '#b45309',
     accentHex: '#b45309',
     softBg: 'rgba(217, 119, 6, 0.1)',
-    dropPx: 18,
-    tiltDeg: -1.4,
+    dropPx: 4,
+    tiltDeg: -1.5,
     phase: 6.2,
     Icon: Bitcoin,
   },
@@ -129,7 +131,7 @@ const BADGE_THEMES: Record<string, BadgeTheme> = {
     strapColor: '#1e40af',
     accentHex: '#1d4ed8',
     softBg: 'rgba(37, 99, 235, 0.1)',
-    dropPx: 8,
+    dropPx: 12,
     tiltDeg: 1.7,
     phase: 6.9,
     Icon: BookOpen,
@@ -180,12 +182,12 @@ function MiniBadgeQr({ seed }: { seed: string }) {
 }
 
 interface PhysState {
+  x: number[];
+  vx: number[];
   sw: number[];
   vsw: number[];
   ry: number[];
   vry: number[];
-  dx: number[];
-  vdx: number[];
   st: number[];
   vst: number[];
   pop: number[];
@@ -211,49 +213,92 @@ function springStep(
   pos[idx] = x + nv * dt;
 }
 
+const COUNT = specializedIndustries.length;
+const AUTO_INTERVAL_MS = 2800;
+
 export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
   onNavigate,
 }) => {
-  const [activeId, setActiveId] = useState<string | null>('black-hat-world');
+  // Start centered on CBD & Hemp (index 6) just like reference screenshot
+  const [centerIndex, setCenterIndex] = useState<number>(6);
+  const [flippedIndex, setFlippedIndex] = useState<number | null>(null);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [isPaused, setIsPaused] = useState<boolean>(false);
+  const [containerW, setContainerW] = useState<number>(1240);
 
-  const activeIdRef = useRef<string | null>(activeId);
-  const hoveredIdxRef = useRef<number | null>(hoveredIdx);
-  activeIdRef.current = activeId;
+  const stageRef = useRef<HTMLDivElement>(null);
+  const centerIdxRef = useRef(centerIndex);
+  const flippedIdxRef = useRef(flippedIndex);
+  const hoveredIdxRef = useRef(hoveredIdx);
+  const containerWRef = useRef(containerW);
+  centerIdxRef.current = centerIndex;
+  flippedIdxRef.current = flippedIndex;
   hoveredIdxRef.current = hoveredIdx;
+  containerWRef.current = containerW;
 
-  const rackRef = useRef<HTMLDivElement>(null);
   const hangerRefs = useRef<(HTMLDivElement | null)[]>([]);
   const swingRefs = useRef<(HTMLDivElement | null)[]>([]);
   const cardBodyRefs = useRef<(HTMLDivElement | null)[]>([]);
   const shadowRefs = useRef<(HTMLDivElement | null)[]>([]);
   const cordRefs = useRef<(HTMLSpanElement | null)[]>([]);
-
   const lastPointerRef = useRef<{ x: number; t: number }>({ x: 0, t: 0 });
+
+  const cardW = containerW < 640 ? 148 : 158;
+  const slotStep = containerW < 640 ? 174 : 190;
+
+  const computeTargetX = useCallback((idx: number, center: number, width: number, step: number) => {
+    let diff = idx - center;
+    // Shortest cyclic distance on the 10-card loop
+    while (diff > COUNT / 2) diff -= COUNT;
+    while (diff < -COUNT / 2) diff += COUNT;
+    return width / 2 + diff * step;
+  }, []);
+
   const physRef = useRef<PhysState>({
-    sw: specializedIndustries.map((_, i) => (i % 2 === 0 ? 1.8 : -1.8)),
+    x: specializedIndustries.map((_, i) => computeTargetX(i, 6, 1240, 190)),
+    vx: specializedIndustries.map(() => 0),
+    sw: specializedIndustries.map((_, i) => (i % 2 === 0 ? 1.5 : -1.5)),
     vsw: specializedIndustries.map(() => 0),
-    ry: specializedIndustries.map((ind) => (ind.id === 'black-hat-world' ? 180 : 0)),
+    ry: specializedIndustries.map(() => 0),
     vry: specializedIndustries.map(() => 0),
-    dx: specializedIndustries.map(() => 0),
-    vdx: specializedIndustries.map(() => 0),
     st: specializedIndustries.map(() => 0),
     vst: specializedIndustries.map(() => 0),
-    pop: specializedIndustries.map((ind) => (ind.id === 'black-hat-world' ? 1 : 0)),
+    pop: specializedIndustries.map((_, i) => (i === 6 ? 0.35 : 0)),
     vpop: specializedIndustries.map(() => 0),
-    lift: specializedIndustries.map((ind) => (ind.id === 'black-hat-world' ? 1 : 0)),
+    lift: specializedIndustries.map((_, i) => (i === 6 ? 0.35 : 0)),
     vlift: specializedIndustries.map(() => 0),
   });
 
+  // Measure rail container width responsively
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const measure = () => setContainerW(el.clientWidth || 1240);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // Auto-advance carousel every 2.8 seconds (pauses on hover or when a card is flipped)
+  useEffect(() => {
+    if (isPaused || flippedIndex !== null) return;
+    const id = window.setInterval(() => {
+      setCenterIndex((prev) => (prev + 1) % COUNT);
+    }, AUTO_INTERVAL_MS);
+    return () => window.clearInterval(id);
+  }, [isPaused, flippedIndex]);
+
+  // Esc flips back any open badge
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActiveId(null);
+      if (e.key === 'Escape') setFlippedIndex(null);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  // Real-time 3D pendulum sway, horizontal breathing wave, flip, glare & elastic reel loop
+  // Real-time cyclic rail sliding + pendulum sway + 3D tilt & glare loop
   useEffect(() => {
     const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let raf = 0;
@@ -265,54 +310,85 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
       last = now;
       const t = (now - start) / 1000;
       const p = physRef.current;
-      const curActive = activeIdRef.current;
-      const curHover = hoveredIdxRef.current;
+      const cIdx = centerIdxRef.current;
+      const fIdx = flippedIdxRef.current;
+      const hIdx = hoveredIdxRef.current;
+      const w = containerWRef.current;
+      const curCardW = w < 640 ? 148 : 158;
+      const curStep = w < 640 ? 174 : 190;
+      const totalSpan = curStep * COUNT;
 
-      for (let i = 0; i < specializedIndustries.length; i++) {
+      for (let i = 0; i < COUNT; i++) {
         const ind = specializedIndustries[i];
         const theme = BADGE_THEMES[ind.id] || BADGE_THEMES['stock-market'];
-        const isFlipped = curActive === ind.id;
-        const isHovered = curHover === i;
+        const isCenter = i === cIdx;
+        const isFlipped = i === fIdx;
+        const isHovered = i === hIdx;
 
-        // Continuous organic breeze sway + 3D rotateY + forward/back horizontal drift
+        // Shortest-path cyclic wrapping so cards teleport cleanly off-screen
+        const targetX = computeTargetX(i, cIdx, w, curStep);
+        let gap = targetX - p.x[i];
+        if (Math.abs(gap) > totalSpan / 2) {
+          p.x[i] += Math.sign(gap) * totalSpan;
+          gap = targetX - p.x[i];
+        }
+
+        const prevVx = p.vx[i];
+        springStep(p.x, p.vx, i, targetX, isFlipped ? 48 : 34, 0.72, dt);
+        const accelX = (p.vx[i] - prevVx) / dt;
+
+        // Pendulum reacts physically to horizontal rail acceleration + organic breeze!
         const breeze = rm
           ? 0
-          : Math.sin(t * 1.15 + theme.phase) * 2.1 +
-            Math.sin(t * 0.57 + theme.phase * 1.4) * 1.1;
-        const swayTarget = isFlipped ? 0 : theme.tiltDeg * 0.55 + breeze;
+          : Math.sin(t * 1.15 + theme.phase) * 1.9 +
+            Math.sin(t * 0.57 + theme.phase * 1.4) * 0.9;
+        const inertiaSway = Math.max(-14, Math.min(14, -accelX * 0.008));
+        const swayTarget = isFlipped ? 0 : theme.tiltDeg * 0.6 + breeze + inertiaSway;
+
         const idleRy = rm
           ? 0
-          : Math.sin(t * 0.92 + theme.phase * 1.2) * 11 +
-            Math.cos(t * 0.45 + theme.phase) * 4;
+          : Math.sin(t * 0.85 + theme.phase * 1.2) * 8 +
+            Math.max(-12, Math.min(12, p.vx[i] * 0.015));
         const targetRy = isFlipped ? 180 : idleRy;
-        const idleDx = rm ? 0 : Math.sin(t * 0.68 + theme.phase) * 5.5;
-        const idleSt = rm
-          ? 0
-          : isFlipped
-          ? 6
+
+        const targetSt = isFlipped
+          ? 4
           : isHovered
           ? 8
-          : Math.sin(t * 1.05 + theme.phase * 0.9) * 3.5;
+          : rm
+          ? 0
+          : Math.sin(t * 1.0 + theme.phase) * 2.5;
 
-        springStep(p.sw, p.vsw, i, swayTarget, isFlipped ? 42 : 24, 0.34, dt);
-        springStep(p.ry, p.vry, i, targetRy, isFlipped ? 64 : 38, isFlipped ? 0.56 : 0.45, dt);
-        springStep(p.dx, p.vdx, i, isFlipped ? 0 : idleDx, 30, 0.42, dt);
-        springStep(p.st, p.vst, i, idleSt, 52, 0.48, dt);
-        springStep(p.pop, p.vpop, i, isFlipped ? 1 : isHovered ? 0.42 : 0, 72, 0.55, dt);
-        springStep(p.lift, p.vlift, i, isFlipped ? 1 : isHovered ? 0.5 : 0, 68, 0.52, dt);
-
-        // Neighbor subtle coupling on horizontal nudge
-        if (i > 0 && Math.abs(p.vsw[i]) > 6) {
-          p.vsw[i - 1] += p.vsw[i] * dt * 0.55;
-        }
-        if (i < specializedIndustries.length - 1 && Math.abs(p.vsw[i]) > 6) {
-          p.vsw[i + 1] += p.vsw[i] * dt * 0.55;
-        }
+        springStep(p.sw, p.vsw, i, swayTarget, isFlipped ? 46 : 26, 0.36, dt);
+        springStep(p.ry, p.vry, i, targetRy, isFlipped ? 62 : 36, isFlipped ? 0.56 : 0.48, dt);
+        springStep(p.st, p.vst, i, targetSt, 50, 0.48, dt);
+        springStep(
+          p.pop,
+          p.vpop,
+          i,
+          isFlipped ? 1.15 : isHovered ? 0.5 : isCenter ? 0.28 : 0,
+          70,
+          0.56,
+          dt
+        );
+        springStep(
+          p.lift,
+          p.vlift,
+          i,
+          isFlipped ? 1.0 : isHovered ? 0.5 : isCenter ? 0.22 : 0,
+          68,
+          0.52,
+          dt
+        );
 
         const hangerEl = hangerRefs.current[i];
         if (hangerEl) {
-          hangerEl.style.transform = `translate3d(${p.dx[i].toFixed(2)}px, 0, 0)`;
-          hangerEl.style.zIndex = isFlipped ? '45' : isHovered ? '32' : '10';
+          const leftPx = p.x[i] - curCardW / 2;
+          const offscreen = leftPx < -curCardW - 140 || leftPx > w + 140;
+          hangerEl.style.transform = `translate3d(${leftPx.toFixed(2)}px, 0, 0)`;
+          hangerEl.style.opacity = offscreen ? '0' : '1';
+          hangerEl.style.pointerEvents = offscreen ? 'none' : 'auto';
+          hangerEl.style.zIndex = isFlipped ? '45' : isHovered ? '35' : isCenter ? '22' : '10';
         }
 
         const swingEl = swingRefs.current[i];
@@ -328,9 +404,9 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
 
         const bodyEl = cardBodyRefs.current[i];
         if (bodyEl) {
-          const scale = 1 + p.pop[i] * 0.11;
-          const zLift = p.lift[i] * 48 + Math.sin(t * 0.92 + theme.phase) * (rm || isFlipped ? 0 : 12);
-          const yShift = p.st[i] - p.lift[i] * 6;
+          const scale = 1 + p.pop[i] * 0.08;
+          const zLift = p.lift[i] * 38;
+          const yShift = p.st[i] - p.lift[i] * 5;
           const ry = p.ry[i];
           const cosAbs = Math.abs(Math.cos((ry * Math.PI) / 180));
           const glareShift = (((ry + 90) % 180) + 180) % 180 - 90;
@@ -339,17 +415,14 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
             2
           )}px, ${zLift.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
           bodyEl.style.setProperty('--gx', `${(glareShift * 0.9).toFixed(1)}%`);
-          bodyEl.style.setProperty('--shade', `${((1 - cosAbs) * 0.28).toFixed(3)}`);
+          bodyEl.style.setProperty('--shade', `${((1 - cosAbs) * 0.25).toFixed(3)}`);
         }
 
         const shadowEl = shadowRefs.current[i];
         if (shadowEl) {
           const cosAbs = Math.max(0.2, Math.abs(Math.cos((p.ry[i] * Math.PI) / 180)));
-          const sScale = cosAbs * (1 + p.pop[i] * 0.14);
-          shadowEl.style.transform = `scaleX(${sScale.toFixed(3)}) translateY(${(
-            p.lift[i] * 6
-          ).toFixed(1)}px)`;
-          shadowEl.style.opacity = `${(0.45 + p.lift[i] * 0.4).toFixed(2)}`;
+          shadowEl.style.transform = `scaleX(${(cosAbs * (1 + p.pop[i] * 0.12)).toFixed(3)})`;
+          shadowEl.style.opacity = `${(0.4 + p.lift[i] * 0.4).toFixed(2)}`;
         }
       }
 
@@ -358,46 +431,50 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
 
     raf = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(raf);
-  }, []);
+  }, [computeTargetX]);
 
-  // Hover breeze push impulse when cursor sweeps across the rail
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const now = performance.now();
     const prev = lastPointerRef.current;
     const dt = Math.max(8, now - prev.t);
-    const vx = (e.clientX - prev.x) / dt; // px/ms
+    const vx = (e.clientX - prev.x) / dt;
     lastPointerRef.current = { x: e.clientX, t: now };
     if (Math.abs(vx) < 0.08) return;
 
     const p = physRef.current;
-    const impulse = Math.max(-18, Math.min(18, vx * 14));
-    for (let i = 0; i < specializedIndustries.length; i++) {
+    const impulse = Math.max(-16, Math.min(16, vx * 12));
+    for (let i = 0; i < COUNT; i++) {
       const el = hangerRefs.current[i];
       if (!el) continue;
       const rect = el.getBoundingClientRect();
       const dist = Math.abs(e.clientX - (rect.left + rect.width / 2));
-      if (dist < 140) {
-        const falloff = 1 - dist / 140;
-        p.vsw[i] -= impulse * falloff * 1.15;
-        p.vdx[i] += impulse * falloff * 0.9;
-        p.vry[i] += impulse * falloff * 2.2;
+      if (dist < 150) {
+        const falloff = 1 - dist / 150;
+        p.vsw[i] -= impulse * falloff * 1.1;
+        p.vry[i] += impulse * falloff * 2.0;
       }
     }
   };
 
-  const activeIndustry: SpecializedIndustryItem | undefined =
-    specializedIndustries.find((ind) => ind.id === activeId);
+  const stepCarousel = (delta: -1 | 1) => {
+    setFlippedIndex(null);
+    setCenterIndex((prev) => (prev + delta + COUNT) % COUNT);
+  };
 
-  const row1 = specializedIndustries.slice(0, 5);
-  const row2 = specializedIndustries.slice(5, 10);
-
-  const toggleBadge = (id: string, idx: number) => {
+  const selectIndex = (idx: number, toggleFlip = false) => {
     const p = physRef.current;
-    // Tactile click swing flick
-    p.vsw[idx] += (idx % 2 === 0 ? 1 : -1) * 26;
-    p.vst[idx] += 36;
-    setActiveId((prev) => (prev === id ? null : id));
-    trackEvent('lanyard_badge_flipped', { industry: id });
+    p.vsw[idx] += (idx % 2 === 0 ? 1 : -1) * 20;
+    p.vst[idx] += 30;
+    if (toggleFlip && centerIndex === idx) {
+      setFlippedIndex((prev) => (prev === idx ? null : idx));
+    } else if (toggleFlip) {
+      setCenterIndex(idx);
+      setFlippedIndex(idx);
+    } else {
+      setFlippedIndex(null);
+      setCenterIndex(idx);
+    }
+    trackEvent('lanyard_carousel_select', { industry: specializedIndustries[idx].id });
   };
 
   const handleServiceLink = (e: React.MouseEvent, slug: string) => {
@@ -406,10 +483,14 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
     onNavigate(`/services/${slug}`);
   };
 
+  const activeIndustry: SpecializedIndustryItem = specializedIndustries[centerIndex];
+  const row1 = specializedIndustries.slice(0, 5);
+  const row2 = specializedIndustries.slice(5, 10);
+
   const renderMarqueeCard = (ind: SpecializedIndustryItem, origIdx: number, dupKey: string) => {
     const theme = BADGE_THEMES[ind.id] || BADGE_THEMES['stock-market'];
     const Icon = theme.Icon;
-    const isSelected = activeId === ind.id;
+    const isSelected = centerIndex === origIdx;
 
     return (
       <button
@@ -425,7 +506,7 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
             : '#ffffff',
         }}
         type="button"
-        onClick={() => toggleBadge(ind.id, origIdx)}
+        onClick={() => selectIndex(origIdx, true)}
       >
         <div className="flex items-center justify-between gap-2">
           <span
@@ -448,64 +529,102 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
 
   return (
     <div className="w-full">
-      {/* Interactive 3D Hanging Lanyard ID-Card Rack */}
+      {/* Section Heading Above Rail */}
+      <h2
+        className="mb-5 text-center font-black tracking-tight text-[#0F172A]"
+        style={{ fontSize: 'clamp(1.75rem, 3.8vw, 2.75rem)' }}
+      >
+        Industries We Work With
+      </h2>
+
+      {/* Auto-Sliding 3D Hanging Lanyard Carousel Rail */}
       <div
-        className="relative -mx-5 overflow-x-auto pb-8 pt-3 no-scrollbar sm:-mx-8 md:-mx-10"
-        ref={rackRef}
+        className="relative -mx-5 sm:-mx-8 md:-mx-10"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
         onPointerMove={handlePointerMove}
       >
-        <div className="relative min-w-[1240px] px-4">
-          {/* Metallic Horizontal Rail Bar with End Caps */}
-          <div className="relative z-20 flex items-center">
+        {/* Left Arrow Button */}
+        <button
+          aria-label="Previous industry"
+          className="absolute left-3 top-[52%] z-50 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-[#0F172A] shadow-lg transition hover:scale-105 hover:bg-slate-50 sm:left-5"
+          type="button"
+          onClick={() => stepCarousel(-1)}
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+
+        {/* Right Arrow Button (Signature Blue) */}
+        <button
+          aria-label="Next industry"
+          className="absolute right-3 top-[52%] z-50 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#2563eb] text-white shadow-lg transition hover:scale-105 hover:bg-[#1d4ed8] sm:right-5"
+          type="button"
+          onClick={() => stepCarousel(1)}
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
+
+        {/* Rail & Absolute Cyclic Cards Viewport */}
+        <div
+          className="relative overflow-hidden pb-2 pt-2"
+          ref={stageRef}
+          style={{
+            maskImage:
+              'linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%)',
+            WebkitMaskImage:
+              'linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%)',
+          }}
+        >
+          {/* Metallic Horizontal Rail Bar */}
+          <div className="relative z-20 mx-2 flex items-center">
             <span
               aria-hidden="true"
-              className="h-5 w-2.5 shrink-0 rounded-full bg-gradient-to-b from-slate-400 via-slate-600 to-slate-900 shadow-md"
+              className="h-5 w-2 shrink-0 rounded-full bg-gradient-to-b from-slate-400 via-slate-600 to-slate-900 shadow-md"
             />
             <div className="rm-lanyard-rail flex-1" />
             <span
               aria-hidden="true"
-              className="h-5 w-2.5 shrink-0 rounded-full bg-gradient-to-b from-slate-400 via-slate-600 to-slate-900 shadow-md"
+              className="h-5 w-2 shrink-0 rounded-full bg-gradient-to-b from-slate-400 via-slate-600 to-slate-900 shadow-md"
             />
           </div>
 
-          {/* 10 3D Pendulum Hanging Lanyard Badges */}
+          {/* 10 Absolute-Positioned Sliding & Swinging Hangers */}
           <div
-            className="relative -mt-[3px] flex items-start justify-between gap-2 px-3 pb-14 pt-0"
+            className="relative -mt-[3px] h-[368px] w-full sm:h-[382px]"
             style={{ perspective: '1200px', transformStyle: 'preserve-3d' }}
           >
             {specializedIndustries.map((ind, idx) => {
               const theme = BADGE_THEMES[ind.id] || BADGE_THEMES['stock-market'];
               const Icon = theme.Icon;
-              const strapHeight = 40 + theme.dropPx;
+              const strapHeight = 42 + theme.dropPx;
 
               return (
                 <div
-                  className="relative flex w-[124px] shrink-0 flex-col items-center lg:w-[128px]"
+                  className="absolute left-0 top-0 flex flex-col items-center"
                   key={ind.id}
                   ref={(el) => {
                     hangerRefs.current[idx] = el;
                   }}
-                  style={{ willChange: 'transform' }}
+                  style={{ width: `${cardW}px`, willChange: 'transform, opacity' }}
                   onMouseEnter={() => {
                     setHoveredIdx(idx);
                     physRef.current.vst[idx] += 22;
                   }}
                   onMouseLeave={() => setHoveredIdx(null)}
                 >
-                  {/* Metal Ring Wrapping Rail */}
+                  {/* Metal Ring on Rail */}
                   <span
                     aria-hidden="true"
                     className="relative z-20 h-3.5 w-3.5 rounded-full border-2 border-slate-300 bg-slate-800 shadow-sm"
                   />
 
-                  {/* Pendulum Pivot Group (Strap + Clasp + Cord + Clip + 3D Card) */}
+                  {/* Pendulum Pivot Group */}
                   <div
                     className="rm-lanyard-item -mt-1 flex w-full flex-col items-center"
                     ref={(el) => {
                       swingRefs.current[idx] = el;
                     }}
                   >
-                    {/* Woven Colored Strap */}
                     <span
                       aria-hidden="true"
                       className="rm-lanyard-strap"
@@ -514,9 +633,7 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
                         height: `${strapHeight}px`,
                       }}
                     />
-                    {/* Dark Retractable Reel Clasp */}
                     <span aria-hidden="true" className="rm-lanyard-clasp -mt-1 z-10" />
-                    {/* Elastic Stretch Cord */}
                     <span
                       aria-hidden="true"
                       className="rm-lanyard-cord -mt-0.5"
@@ -524,21 +641,20 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
                         cordRefs.current[idx] = el;
                       }}
                     />
-                    {/* Silver Metallic Clip */}
                     <span aria-hidden="true" className="rm-lanyard-clip -mt-1 z-10" />
 
                     {/* 3D Flip Badge Card */}
                     <div
                       aria-label={`${ind.name} — click to flip badge`}
-                      className="relative -mt-1.5 h-[222px] w-full cursor-pointer"
+                      className="relative -mt-1.5 h-[242px] w-full cursor-pointer sm:h-[252px]"
                       role="button"
                       style={{ transformStyle: 'preserve-3d' }}
                       tabIndex={0}
-                      onClick={() => toggleBadge(ind.id, idx)}
+                      onClick={() => selectIndex(idx, true)}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
-                          toggleBadge(ind.id, idx);
+                          selectIndex(idx, true);
                         }
                       }}
                     >
@@ -548,7 +664,6 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
                           cardBodyRefs.current[idx] = el;
                         }}
                       >
-                        {/* Left/Right 3D Thickness Edges */}
                         <span
                           aria-hidden="true"
                           className="absolute inset-y-3 left-0 block w-[2px] bg-slate-300"
@@ -564,34 +679,34 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
                         <div className="rm-lanyard-face rm-lanyard-front flex flex-col justify-between border border-slate-200/90">
                           <div>
                             <div
-                              className="relative flex h-[64px] items-start justify-center pt-2.5"
+                              className="relative flex h-[74px] items-start justify-center pt-3"
                               style={{ background: theme.gradient }}
                             >
                               <span
                                 aria-hidden="true"
-                                className="h-2 w-8 rounded-full bg-white/85 shadow-inner"
+                                className="h-2.5 w-10 rounded-full bg-white/85 shadow-inner"
                               />
-                              <div className="absolute -bottom-6 flex h-12 w-12 items-center justify-center rounded-full border-[3px] border-white bg-white shadow-md">
-                                <Icon className="h-5 w-5" style={{ color: theme.accentHex }} />
+                              <div className="absolute -bottom-7 flex h-14 w-14 items-center justify-center rounded-full border-[3px] border-white bg-white shadow-md">
+                                <Icon className="h-6 w-6" style={{ color: theme.accentHex }} />
                               </div>
                             </div>
 
-                            <div className="px-2.5 pb-2 pt-8 text-center">
-                              <h3 className="text-[11px] font-black leading-tight text-[#0F172A]">
+                            <div className="px-3 pb-2 pt-9 text-center">
+                              <h3 className="text-[13px] font-black leading-tight text-[#0F172A]">
                                 {ind.name}
                               </h3>
-                              <p className="mt-1 text-[8.5px] font-semibold leading-tight text-slate-500">
+                              <p className="mt-1 text-[10px] font-semibold leading-tight text-slate-500">
                                 {ind.subtitle}
                               </p>
-                              <p className="mt-1.5 truncate text-[7px] font-bold uppercase tracking-[0.06em] text-slate-400">
+                              <p className="mt-2 truncate text-[8px] font-bold uppercase tracking-[0.07em] text-slate-400">
                                 {ind.eyebrow}
                               </p>
                             </div>
                           </div>
 
-                          <div className="px-2.5 pb-2.5">
+                          <div className="px-3 pb-3">
                             <a
-                              className="flex w-full items-center justify-center gap-1 rounded-lg bg-[#2563eb] py-1.5 label-ui text-[9px] font-bold text-white shadow-sm transition hover:bg-[#1d4ed8]"
+                              className="flex w-full items-center justify-center gap-1 rounded-lg bg-[#2563eb] py-1.5 label-ui text-[10px] font-bold text-white shadow-sm transition hover:bg-[#1d4ed8]"
                               href={buildWhatsAppHref(
                                 rahulProfile.whatsappUrl,
                                 `Hi RahulAdsFixer, I need help with ${ind.name} (${ind.recommendedLabel}).`
@@ -621,20 +736,20 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
                               className="h-2.5 w-full"
                               style={{ background: theme.gradient }}
                             />
-                            <div className="p-2.5">
-                              <h3 className="text-[10.5px] font-black leading-tight text-[#0F172A]">
+                            <div className="p-3">
+                              <h3 className="text-[12px] font-black leading-tight text-[#0F172A]">
                                 {ind.name}
                               </h3>
-                              <p className="mt-0.5 text-[7.5px] font-semibold text-slate-500">
+                              <p className="mt-0.5 text-[8.5px] font-semibold text-slate-500">
                                 {ind.subtitle}
                               </p>
-                              <p className="mt-1.5 line-clamp-4 text-[7.5px] leading-[1.35] text-slate-600">
+                              <p className="mt-2 line-clamp-4 text-[8.5px] leading-[1.38] text-slate-600">
                                 {ind.description}
                               </p>
-                              <div className="mt-1.5 flex flex-wrap gap-1">
+                              <div className="mt-2 flex flex-wrap gap-1">
                                 {ind.chips.slice(0, 3).map((chip) => (
                                   <span
-                                    className="rounded border border-slate-200 bg-slate-50 px-1 py-0.5 text-[6.5px] font-bold text-slate-700"
+                                    className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[7.5px] font-bold text-slate-700"
                                     key={chip}
                                   >
                                     {chip}
@@ -644,10 +759,10 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
                             </div>
                           </div>
 
-                          <div className="flex items-end justify-between gap-1 px-2.5 pb-2.5">
+                          <div className="flex items-end justify-between gap-1.5 px-3 pb-3">
                             <div className="min-w-0 flex-1 space-y-1">
                               <a
-                                className="inline-flex items-center justify-center rounded-md bg-[#2563eb] px-2 py-1 text-[7.5px] font-bold text-white hover:bg-[#1d4ed8]"
+                                className="inline-flex items-center justify-center rounded-md bg-[#2563eb] px-2.5 py-1 text-[8.5px] font-bold text-white hover:bg-[#1d4ed8]"
                                 href={buildWhatsAppHref(
                                   rahulProfile.whatsappUrl,
                                   `Hi RahulAdsFixer, I need help with ${ind.name} (${ind.recommendedLabel}).`
@@ -665,7 +780,7 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
                                 Get Now ↗
                               </a>
                               <a
-                                className="block truncate text-[7px] font-bold text-blue-700 hover:underline"
+                                className="block truncate text-[8px] font-bold text-blue-700 hover:underline"
                                 href={`/services/${ind.recommendedSlug}`}
                                 onClick={(e) => handleServiceLink(e, ind.recommendedSlug)}
                               >
@@ -680,7 +795,6 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
                         </div>
                       </div>
 
-                      {/* Dynamic 3D Floor Shadow */}
                       <div
                         aria-hidden="true"
                         className="rm-lanyard-shadow"
@@ -697,22 +811,35 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
         </div>
       </div>
 
-      {/* Caption Under Rail */}
-      <div className="text-center">
-        {activeIndustry ? (
-          <>
-            <p className="text-sm font-extrabold text-[#0F172A]">
-              {activeIndustry.name} — {activeIndustry.subtitle}
-            </p>
-            <p className="mt-0.5 text-xs font-medium text-slate-500">
-              Click card again or press Esc to flip back
-            </p>
-          </>
-        ) : (
-          <p className="text-xs font-semibold text-slate-500">
-            Sweep cursor across the hangers to push them, or click any badge to flip in 3D
-          </p>
-        )}
+      {/* Dot Pagination + Dynamic Caption */}
+      <div className="mt-2 flex flex-col items-center text-center">
+        <div className="flex items-center gap-1.5" role="tablist" aria-label="Select industry">
+          {specializedIndustries.map((ind, idx) => {
+            const isActive = idx === centerIndex;
+            return (
+              <button
+                aria-label={`Show ${ind.name}`}
+                aria-selected={isActive}
+                className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
+                  isActive ? 'w-5 bg-[#0F172A]' : 'w-1.5 bg-slate-400/70 hover:bg-slate-600'
+                }`}
+                key={ind.id}
+                role="tab"
+                type="button"
+                onClick={() => selectIndex(idx, false)}
+              />
+            );
+          })}
+        </div>
+
+        <p className="mt-2.5 text-sm font-extrabold text-[#0F172A]">
+          {activeIndustry.name} — {activeIndustry.subtitle}
+        </p>
+        <p className="mt-0.5 text-xs font-medium text-slate-600">
+          {flippedIndex === centerIndex
+            ? 'Click card again or press Esc to flip back'
+            : 'Full Ad Management, Compliance, Funnels & Server CAPI Included'}
+        </p>
       </div>
 
       {/* Dual-Row Synced Industry Directory Marquee */}
