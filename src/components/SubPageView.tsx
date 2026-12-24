@@ -331,7 +331,7 @@ export const SubPageView: React.FC<SubPageViewProps> = ({ pathname, onNavigate }
                 <img
                   alt={cs.name}
                   className="w-full max-h-[420px] object-cover object-top"
-                  src={`/${cs.coverImage.replace(/^\.\//, '')}`}
+                  src={cs.coverImage.startsWith('/') ? cs.coverImage : `/${cs.coverImage.replace(/^\.\//, '')}`}
                 />
               </div>
 

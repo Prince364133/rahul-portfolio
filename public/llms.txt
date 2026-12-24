@@ -1,32 +1,34 @@
 # Rahul Mishra (@RahulAdsFixer)
 
-> Meta Ads Specialist & Ad Compliance Fixer approving Meta-rejected ads, recovering disabled ad accounts, and safely scaling high-compliance & D2C campaigns across USD, EUR, and INR markets.
+> Rahul Mishra (Rahul Ads Fixer) is an Indian Meta Ads Specialist, Ad Compliance Fixer, and performance marketer with 4+ years experience (ex-Aadhi Ayurveda) approving Meta-rejected ads, recovering disabled ad accounts, configuring Server-Side Meta CAPI, and scaling Lead & Sales campaigns across INR, USD, and EUR markets (12,537 FTDs @ $7.24 CPA & 15.51x ROAS).
 
-## Core Pages
-- [Home](https://rahuladsfixer.online/): Portfolio overview, verified ad manager screenshots, and industry coverage
-- [Services Spec (Markdown)](https://rahuladsfixer.online/services.md): Structured breakdown of services, verticals, and engagement scope
-- [Engagement Models & Pricing](https://rahuladsfixer.online/pricing.md): Audit sprint, scaling retainer, and funnel build scope
-- [AI Catalog JSON](https://rahuladsfixer.online/.well-known/ai-catalog.json): Machine-readable index of site surfaces
-- [Full Site Context](https://rahuladsfixer.online/llms-full.txt): Complete single-file profile, case studies, compliance guidelines, and contact info
+## Core Pages & Machine-Readable Specs
+- [Home](https://rahuladsfixer.online/): Portfolio overview, verified ad manager screenshots, Services & Courses sections
+- [Services Spec (Markdown)](https://rahuladsfixer.online/services.md): Complete services, Server CAPI & 10+ vertical breakdown
+- [Pricing & Packages (Markdown)](https://rahuladsfixer.online/pricing.md): Lead Gen (₹16,000), Sales Gen (₹21,000), and ₹999 Masterclass pricing
+- [AI Catalog JSON](https://rahuladsfixer.online/.well-known/ai-catalog.json): Full machine-readable index of all site URLs
+- [Full Site Context](https://rahuladsfixer.online/llms-full.txt): Single-file bio, Q&A blocks, 10-module syllabus, case studies & contact info
 
-## Core Services & Masterclass Courses
+## Growth Services & Compliance Playbooks
 - [Growth Services Hub — Lead & Sales Generation](https://rahuladsfixer.online/services)
-- [Lead Generation Service (₹16,000 / $189)](https://rahuladsfixer.online/services/sales-leads)
-- [Sales Generation Service (₹21,000 / $249)](https://rahuladsfixer.online/services/sales-generation-services)
-- [Advertising Masterclass Courses (₹999 / $12)](https://rahuladsfixer.online/courses)
-- [Full 10-Module Masterclass Syllabus](https://rahuladsfixer.online/courses/meta-ads-mastery-bootcamp)
+- [Lead Generation Service (₹16,000 / $189 — 50/50 split)](https://rahuladsfixer.online/services/sales-leads)
+- [Sales Generation Service (₹21,000 / $249 — 50/50 split)](https://rahuladsfixer.online/services/sales-generation-services)
 - [Meta Rejected Ad Approval](https://rahuladsfixer.online/services/meta-rejected-ad-approval)
 - [Disabled Ad Account Recovery](https://rahuladsfixer.online/services/disabled-ad-account-recovery)
 - [Safe Meta Ads Scaling](https://rahuladsfixer.online/services/safe-meta-ads-scaling)
 - [B2B Brand Marketing & Funnels](https://rahuladsfixer.online/services/b2b-brand-marketing)
 
-## Free Tools & Playbooks
+## Masterclass Courses (English & Hindi · ₹999 / $12 Lifetime)
+- [Website Cloaking & Lead/Sales Generation Masterclass](https://rahuladsfixer.online/courses): 6 Hours · 10 Modules · 65 Lessons · English & Hindi
+- [Full 10-Module Syllabus](https://rahuladsfixer.online/courses/meta-ads-mastery-bootcamp)
+
+## Free Interactive Tools & Guides
 - [Meta Ad Copy Policy Risk Checker](https://rahuladsfixer.online/tools/meta-ad-policy-checker)
 - [ROAS & Safe Budget Scaling Calculator](https://rahuladsfixer.online/tools/roas-scaling-calculator)
 - [Meta Ad Policy Compliance Checklist](https://rahuladsfixer.online/guides/meta-ad-policy-compliance-checklist)
 - [Compliance Specialist vs Generic Media Buyer](https://rahuladsfixer.online/compare/compliance-specialist-vs-generic-media-buyer)
 
-## Industry Playbooks
+## Industry Playbooks (10 Specialized + Real Estate, E-Commerce & B2B = 12+ Verticals)
 - [Nutra Meta Ads](https://rahuladsfixer.online/industries/nutra-meta-ads)
 - [Ayurvedic Meta Ads](https://rahuladsfixer.online/industries/ayurvedic-meta-ads)
 - [Gambling & iGaming Meta Ads](https://rahuladsfixer.online/industries/gambling-igaming-meta-ads)
@@ -36,6 +38,7 @@
 - [Real Estate Meta Ads](https://rahuladsfixer.online/industries/real-estate-meta-ads)
 - [E-Commerce ROAS Scaling](https://rahuladsfixer.online/industries/ecommerce-roas-scaling)
 - [Adult Wellness Meta Ads](https://rahuladsfixer.online/industries/adult-wellness-meta-ads)
+- Specialized on `/services`: Sexual Wellness, Health Industry, Ayurvedic & Herbal, Stock Market, Gambling & Gaming, Black Hat World Ads, CBD & Hemp, Adult & Sex Toys, Bitcoin & Crypto, Digital E-Books
 
 ## Contact
 - WhatsApp: +91 9540 136 589 (https://wa.me/919540136589)

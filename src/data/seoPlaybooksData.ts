@@ -140,7 +140,7 @@ export const servicePlaybooks: ServicePlaybookPage[] = [
         a: 'Yes. I manage and troubleshoot USD, EUR, and INR Meta ad accounts across US, European, and Indian agencies and brands.',
       },
     ],
-    relatedCaseStudyId: 'twelve-campaigns-2083',
+    relatedCaseStudyId: 'international-cpl',
   },
   {
     slug: 'safe-meta-ads-scaling',
@@ -403,7 +403,7 @@ export const industryPlaybooks: IndustryPlaybookPage[] = [
         a: 'Eligibility depends on jurisdiction, ingestible vs. legal topical classification, and exact Meta policy rules; every campaign starts with a landing-page and creative audit.',
       },
     ],
-    relatedCaseStudyId: 'twelve-campaigns-2083',
+    relatedCaseStudyId: 'international-cpl',
   },
   {
     slug: 'crypto-stock-market-meta-ads',
@@ -593,7 +593,7 @@ export const industryPlaybooks: IndustryPlaybookPage[] = [
         a: 'Brands must comply strictly with Meta Adult Products and Health policies (non-explicit wellness/lifestyle framing rather than explicit product sales). Every funnel is audited case-by-case before launch.',
       },
     ],
-    relatedCaseStudyId: 'twelve-campaigns-2083',
+    relatedCaseStudyId: 'international-cpl',
   },
 ];
 

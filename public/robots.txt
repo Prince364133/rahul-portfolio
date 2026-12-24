@@ -1,4 +1,63 @@
+# Rahul Mishra (@RahulAdsFixer) — https://rahuladsfixer.online
+# Allow search engines, image/favicon crawlers, social previews, and AI search/citation bots
+
 User-agent: *
 Allow: /
 
+# Search Engines & Favicon Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# AI Search Discovery & User-Triggered Retrieval
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: meta-webindexer
+Allow: /
+
+User-agent: meta-externalfetcher
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+# AI Model Citation Recall
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
 Sitemap: https://rahuladsfixer.online/sitemap.xml
+# AI Context Index: https://rahuladsfixer.online/llms.txt
+# Full Context: https://rahuladsfixer.online/llms-full.txt

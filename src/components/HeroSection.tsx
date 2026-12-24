@@ -280,8 +280,7 @@ export const HeroSection: React.FC = () => {
               className="hero-heading mt-2 font-black uppercase leading-[0.95] tracking-tight md:mt-3"
               style={{ fontSize: 'clamp(1.85rem, 3.6vw, 3.45rem)' }}
             >
-              <span className="md:hidden">{rahulProfile.titleLine1}</span>
-              <span className="hidden md:inline">{rahulProfile.fullName}</span>
+              {rahulProfile.fullName}
               <br />
               <span style={{ color: '#38BDF8', WebkitTextFillColor: '#38BDF8' }}>
                 {rahulProfile.brandHandle}

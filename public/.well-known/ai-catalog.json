@@ -1,7 +1,15 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "site": "https://rahuladsfixer.online",
   "name": "Rahul Mishra (@RahulAdsFixer)",
+  "alternateNames": ["RahulAdsFixer", "Rahul Ads Fixer"],
+  "languages": ["en", "hi"],
+  "currencies": ["INR", "USD", "EUR"],
+  "contact": {
+    "whatsapp": "https://wa.me/919540136589",
+    "telephone": "+91 9540 136 589",
+    "email": "rahulmishra9540136589@gmail.com"
+  },
   "resources": [
     { "type": "llms", "url": "https://rahuladsfixer.online/llms.txt" },
     { "type": "llms-full", "url": "https://rahuladsfixer.online/llms-full.txt" },
@@ -9,10 +17,26 @@
     { "type": "pricing", "url": "https://rahuladsfixer.online/pricing.md" },
     { "type": "sitemap", "url": "https://rahuladsfixer.online/sitemap.xml" },
     { "type": "service", "name": "Growth Services Hub", "url": "https://rahuladsfixer.online/services" },
-    { "type": "service", "name": "Lead Generation Service", "url": "https://rahuladsfixer.online/services/sales-leads" },
-    { "type": "service", "name": "Sales Generation Service", "url": "https://rahuladsfixer.online/services/sales-generation-services" },
+    { "type": "service", "name": "Lead Generation Service (₹16,000 / $189)", "url": "https://rahuladsfixer.online/services/sales-leads" },
+    { "type": "service", "name": "Sales Generation Service (₹21,000 / $249)", "url": "https://rahuladsfixer.online/services/sales-generation-services" },
+    { "type": "service", "name": "Meta Rejected Ad Approval", "url": "https://rahuladsfixer.online/services/meta-rejected-ad-approval" },
+    { "type": "service", "name": "Disabled Ad Account Recovery", "url": "https://rahuladsfixer.online/services/disabled-ad-account-recovery" },
+    { "type": "service", "name": "Safe Meta Ads Scaling", "url": "https://rahuladsfixer.online/services/safe-meta-ads-scaling" },
+    { "type": "service", "name": "B2B Brand Marketing", "url": "https://rahuladsfixer.online/services/b2b-brand-marketing" },
     { "type": "course", "name": "Advertising Masterclass (₹999 English & Hindi)", "url": "https://rahuladsfixer.online/courses" },
+    { "type": "course", "name": "Full 10-Module Masterclass Syllabus", "url": "https://rahuladsfixer.online/courses/meta-ads-mastery-bootcamp" },
     { "type": "tool", "name": "Meta Ad Copy Policy Risk Checker", "url": "https://rahuladsfixer.online/tools/meta-ad-policy-checker" },
-    { "type": "tool", "name": "ROAS & Safe Budget Scaling Calculator", "url": "https://rahuladsfixer.online/tools/roas-scaling-calculator" }
+    { "type": "tool", "name": "ROAS & Safe Budget Scaling Calculator", "url": "https://rahuladsfixer.online/tools/roas-scaling-calculator" },
+    { "type": "guide", "name": "Meta Ad Policy Compliance Checklist", "url": "https://rahuladsfixer.online/guides/meta-ad-policy-compliance-checklist" },
+    { "type": "comparison", "name": "Compliance Specialist vs Generic Media Buyer", "url": "https://rahuladsfixer.online/compare/compliance-specialist-vs-generic-media-buyer" },
+    { "type": "industry", "name": "Nutra Meta Ads", "url": "https://rahuladsfixer.online/industries/nutra-meta-ads" },
+    { "type": "industry", "name": "Ayurvedic Meta Ads", "url": "https://rahuladsfixer.online/industries/ayurvedic-meta-ads" },
+    { "type": "industry", "name": "Gambling & iGaming Meta Ads", "url": "https://rahuladsfixer.online/industries/gambling-igaming-meta-ads" },
+    { "type": "industry", "name": "CBD & Hemp Meta Ads", "url": "https://rahuladsfixer.online/industries/cbd-hemp-meta-ads" },
+    { "type": "industry", "name": "Crypto & Stock Market Meta Ads", "url": "https://rahuladsfixer.online/industries/crypto-stock-market-meta-ads" },
+    { "type": "industry", "name": "Medical & Healthcare Meta Ads", "url": "https://rahuladsfixer.online/industries/medical-healthcare-meta-ads" },
+    { "type": "industry", "name": "Real Estate Meta Ads", "url": "https://rahuladsfixer.online/industries/real-estate-meta-ads" },
+    { "type": "industry", "name": "E-Commerce ROAS Scaling", "url": "https://rahuladsfixer.online/industries/ecommerce-roas-scaling" },
+    { "type": "industry", "name": "Adult Wellness Meta Ads", "url": "https://rahuladsfixer.online/industries/adult-wellness-meta-ads" }
   ]
 }
