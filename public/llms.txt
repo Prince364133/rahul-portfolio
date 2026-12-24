@@ -10,6 +10,7 @@
 - [Full Site Context](https://rahuladsfixer.online/llms-full.txt): Single-file bio, Q&A blocks, 10-module syllabus, case studies & contact info
 
 ## Growth Services & Compliance Playbooks
+- [Meta Ads Specialist India — Rahul Mishra](https://rahuladsfixer.online/services/meta-ads-specialist-india)
 - [Growth Services Hub — Lead & Sales Generation](https://rahuladsfixer.online/services)
 - [Lead Generation Service (₹16,000 / $189 — 50/50 split)](https://rahuladsfixer.online/services/sales-leads)
 - [Sales Generation Service (₹21,000 / $249 — 50/50 split)](https://rahuladsfixer.online/services/sales-generation-services)
@@ -43,6 +44,15 @@
 - [Adult Wellness Meta Ads](https://rahuladsfixer.online/industries/adult-wellness-meta-ads)
 - Specialized on `/services`: Sexual Wellness, Health Industry, Ayurvedic & Herbal, Stock Market, Gambling & Gaming, Black Hat World Ads, CBD & Hemp, Adult & Sex Toys, Bitcoin & Crypto, Digital E-Books
 
-## Contact
+## Blog & Technical Guides
+- [Meta Ads Blog Hub](https://rahuladsfixer.online/blog)
+- [Why Facebook & Meta Ads Get Rejected in 2026](https://rahuladsfixer.online/blog/why-facebook-ads-get-rejected)
+- [How to Recover a Disabled Meta Ad Account](https://rahuladsfixer.online/blog/how-to-recover-disabled-meta-ad-account)
+- [Meta Pixel Purchase Event Not Firing? Fixes](https://rahuladsfixer.online/blog/meta-pixel-purchase-event-not-firing)
+- [Meta Conversions API (CAPI) Setup Guide](https://rahuladsfixer.online/blog/meta-conversions-api-setup-guide)
+- [Meta Ads Course in Hindi & English Roadmap](https://rahuladsfixer.online/blog/meta-ads-course-in-hindi-guide)
+
+## Policies & Contact
+- [Privacy Policy](https://rahuladsfixer.online/privacy) | [Terms & Conditions](https://rahuladsfixer.online/terms) | [Refund Policy](https://rahuladsfixer.online/refund-policy)
 - WhatsApp: +91 9540 136 589 (https://wa.me/919540136589)
 - Email: rahulmishra9540136589@gmail.com

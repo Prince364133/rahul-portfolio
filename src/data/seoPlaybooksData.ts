@@ -33,6 +33,47 @@ export const SITE_URL = 'https://rahuladsfixer.online';
 
 export const servicePlaybooks: ServicePlaybookPage[] = [
   {
+    slug: 'meta-ads-specialist-india',
+    titleTag: 'Meta Ads Specialist India | Rahul Mishra (RahulAdsFixer)',
+    metaDescription:
+      'Hire Rahul Mishra (RahulAdsFixer), a Meta Ads specialist in India for Lead Gen (₹16K), Sales Gen (₹21K), rejected ad fixes & Server CAPI tracking.',
+    h1: 'Meta Ads Specialist in India for Indian & Global Brands',
+    eyebrow: 'India · US · UK · Europe · Global',
+    heroSub:
+      'I help Indian D2C brands, B2B companies, and international advertisers across the US, UK, and Europe launch compliant Meta Ads, fix rejected creatives, recover disabled Business Managers, deploy Server-Side CAPI, and scale budgets profitably across INR, USD, and EUR accounts.',
+    proofBadge: '4+ Yrs · 12,537 FTDs · 15.51x Peak ROAS',
+    problemTitle: 'Why Most Meta Ads Freelancers Stall at Scale',
+    problemPoints: [
+      'Relying on basic Ads Manager clicks without Server-Side Meta CAPI drops 30–50% of UPI and iOS Purchase conversions.',
+      'Copy-pasting generic hooks triggers personal-attribute rejections and Business Manager restrictions in sensitive verticals.',
+      'Doubling daily spend abruptly resets learning and inflates CPA instead of pacing budgets horizontally and vertically.',
+    ],
+    solutionSteps: [
+      { step: '01', title: '48-Hour Forensic Account Audit', detail: 'Review Account Quality, Events Manager EMQ scores, pixel dedup, creative fatigue, and funnel leaks.' },
+      { step: '02', title: 'Compliance & Tracking Engineering', detail: 'Deploy first-party Cloudflare CNAME, dual Browser + Server CAPI (event_id), and payment/CRM webhooks.' },
+      { step: '03', title: 'Creative & Offer Execution', detail: 'Write English & Hinglish direct-response hooks, static concepts, and fast mobile-first CRO landing pages.' },
+      { step: '04', title: 'Disciplined Multi-Market Scaling', detail: 'Scale winning campaigns cleanly across India (INR), US (USD), and Europe (EUR) with transparent reporting.' },
+    ],
+    deliverables: [
+      'Lead Generation package: ₹16,000 / $189 (50/50 milestone split)',
+      'Sales Generation package: ₹21,000 / $249 (50/50 milestone split)',
+      'Server-Side Meta CAPI & Razorpay/Stripe/Shopify S2S webhook setup included',
+      '48-hour Business Manager & ad policy forensic audit',
+      'Direct access to Rahul Mishra (@RahulAdsFixer) with 100% client account ownership',
+    ],
+    faqs: [
+      {
+        q: 'Do you work with international clients outside India?',
+        a: 'Yes — campaigns have been managed across US (USD), European (EUR), and Indian (INR) ad accounts, including $90,739.28 in US spend and €2.00–€2.33 CPL European lead funnels.',
+      },
+      {
+        q: 'How are management fees structured?',
+        a: 'Both Lead Generation (₹16,000 / $189) and Sales Generation (₹21,000 / $249) use a transparent 50/50 milestone split: 50% before starting and 50% after 15 days (direct ad spend is billed to your own card).',
+      },
+    ],
+    relatedCaseStudyId: 'roas-ecommerce',
+  },
+  {
     slug: 'server-capi-setup',
     titleTag: 'Server CAPI Setup Service India (Meta) | RahulAdsFixer',
     metaDescription:

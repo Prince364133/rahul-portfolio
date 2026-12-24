@@ -226,8 +226,18 @@ export const SeoDirectoryBand: React.FC<SeoDirectoryBandProps> = ({ onNavigate }
                   </a>
                 </li>
               ))}
-              <li className="pt-2 border-t border-white/10 text-xs text-[#94A3B8]">
+              <li className="pt-2 border-t border-white/10">
+                <a
+                  className="font-semibold text-[#BAE6FF] hover:text-[#38BDF8]"
+                  href="/blog"
+                  onClick={(e) => handleNav(e, '/blog')}
+                >
+                  Meta Ads Blog &amp; Technical Guides →
+                </a>
+              </li>
+              <li className="text-xs text-[#94A3B8]">
                 <a className="hover:text-[#38BDF8]" href="/llms.txt">llms.txt</a> ·{' '}
+                <a className="hover:text-[#38BDF8]" href="/llms-full.txt">llms-full.txt</a> ·{' '}
                 <a className="hover:text-[#38BDF8]" href="/services.md">services.md</a> ·{' '}
                 <a className="hover:text-[#38BDF8]" href="/pricing.md">pricing.md</a> ·{' '}
                 <a className="hover:text-[#38BDF8]" href="/sitemap.xml">sitemap.xml</a>

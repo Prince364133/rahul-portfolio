@@ -182,6 +182,16 @@ export const ConnectFooter: React.FC = () => {
         <p className="mt-10 text-center label-ui text-[0.62rem] uppercase tracking-[0.08em] text-[#CBD5E1]">
           {rahulProfile.fullName} (@{rahulProfile.brandHandle}) © 2026 · {rahulProfile.email}
         </p>
+        <nav
+          aria-label="Legal and resource links"
+          className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-medium text-[#94A3B8]"
+        >
+          <a className="hover:text-[#38BDF8]" href="/blog">Blog &amp; Guides</a>
+          <a className="hover:text-[#38BDF8]" href="/services/meta-ads-specialist-india">Meta Ads Specialist India</a>
+          <a className="hover:text-[#38BDF8]" href="/privacy">Privacy Policy</a>
+          <a className="hover:text-[#38BDF8]" href="/terms">Terms &amp; Conditions</a>
+          <a className="hover:text-[#38BDF8]" href="/refund-policy">Refund Policy</a>
+        </nav>
       </div>
     </section>
   );

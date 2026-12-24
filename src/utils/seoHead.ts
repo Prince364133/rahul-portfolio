@@ -7,6 +7,7 @@ import {
   servicePlaybooks,
 } from '../data/seoPlaybooksData';
 import { masterclassCourse, servicePackages } from '../data/growthServicesAndCoursesData';
+import { seoArticles } from '../data/seoArticlesData';
 
 export interface ResolvedSeoMeta {
   title: string;
@@ -318,6 +319,103 @@ export function resolveRouteMeta(pathname: string): ResolvedSeoMeta {
                   { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
                   { '@type': 'ListItem', position: 2, name: 'Courses', item: `${SITE_URL}/courses` },
                 ],
+          },
+        ],
+      },
+    };
+  }
+
+  if (clean === '/blog') {
+    return {
+      title: 'Meta Ads Blog & Technical Guides | RahulAdsFixer',
+      description:
+        'Evidence-backed guides by Rahul Mishra (@RahulAdsFixer) on rejected Meta ad fixes, disabled ad account recovery, Server-Side CAPI & Hindi Meta Ads training.',
+      canonical: `${SITE_URL}/blog`,
+      ogImage: DEFAULT_OG_IMAGE,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          personEntity,
+          websiteEntity,
+          {
+            '@type': 'Blog',
+            name: 'RahulAdsFixer Meta Ads Blog',
+            url: `${SITE_URL}/blog`,
+            author: { '@id': `${SITE_URL}/#person` },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
+            ],
+          },
+        ],
+      },
+    };
+  }
+
+  if (clean.startsWith('/blog/')) {
+    const slug = clean.replace('/blog/', '');
+    const art = seoArticles.find((a) => a.slug === slug);
+    if (art) {
+      return {
+        title: art.titleTag,
+        description: art.metaDescription,
+        canonical: `${SITE_URL}/blog/${art.slug}`,
+        ogType: 'article',
+        ogImage: DEFAULT_OG_IMAGE,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            personEntity,
+            websiteEntity,
+            {
+              '@type': 'Article',
+              headline: art.h1,
+              description: art.metaDescription,
+              image: DEFAULT_OG_IMAGE,
+              author: { '@id': `${SITE_URL}/#person` },
+              publisher: { '@id': `${SITE_URL}/#person` },
+              mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/blog/${art.slug}` },
+              datePublished: art.publishedDate,
+              dateModified: art.updatedDate,
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+                { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
+                { '@type': 'ListItem', position: 3, name: art.h1, item: `${SITE_URL}/blog/${art.slug}` },
+              ],
+            },
+          ],
+        },
+      };
+    }
+  }
+
+  if (clean === '/privacy' || clean === '/terms' || clean === '/refund-policy') {
+    const label =
+      clean === '/privacy'
+        ? 'Privacy Policy'
+        : clean === '/terms'
+        ? 'Terms & Conditions'
+        : 'Refund & Cancellation Policy';
+    return {
+      title: `${label} | RahulAdsFixer`,
+      description: `${label} for Rahul Mishra (@RahulAdsFixer) — https://rahuladsfixer.online.`,
+      canonical: `${SITE_URL}${clean}`,
+      ogImage: DEFAULT_OG_IMAGE,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          personEntity,
+          websiteEntity,
+          {
+            '@type': 'WebPage',
+            name: label,
+            url: `${SITE_URL}${clean}`,
           },
         ],
       },

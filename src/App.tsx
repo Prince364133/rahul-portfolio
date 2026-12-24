@@ -14,6 +14,8 @@ import { SubPageView } from './components/SubPageView';
 import { ToolsView } from './components/ToolsView';
 import { ServicesPage, ServicePackageDetailView } from './components/ServicesPage';
 import { CoursesPage, CourseDetailView } from './components/CoursesPage';
+import { ArticlesView } from './components/ArticlesView';
+import { LegalPageView } from './components/LegalPages';
 import { servicePackages } from './data/growthServicesAndCoursesData';
 import { applyDocumentSeo } from './utils/seoHead';
 import { captureUtmParams, trackEvent } from './utils/analytics';
@@ -57,6 +59,11 @@ export const App: React.FC = () => {
   const isServicesHub = pathname === '/services';
   const isCoursesHub = pathname === '/courses';
   const isCourseDetail = pathname === '/courses/meta-ads-mastery-bootcamp';
+  const isBlogHub = pathname === '/blog';
+  const blogSlug = pathname.startsWith('/blog/') ? pathname.replace('/blog/', '') : null;
+  const isPrivacy = pathname === '/privacy';
+  const isTerms = pathname === '/terms';
+  const isRefund = pathname === '/refund-policy';
   const matchedServicePkg = servicePackages.find((p) => pathname === `/services/${p.slug}`) ?? null;
   const isCustomPage =
     isPolicyTool ||
@@ -64,6 +71,11 @@ export const App: React.FC = () => {
     isServicesHub ||
     isCoursesHub ||
     isCourseDetail ||
+    isBlogHub ||
+    Boolean(blogSlug) ||
+    isPrivacy ||
+    isTerms ||
+    isRefund ||
     Boolean(matchedServicePkg);
   const subPage = !isCustomPage && pathname !== '/' ? (
     <SubPageView pathname={pathname} onNavigate={navigate} />
@@ -85,6 +97,11 @@ export const App: React.FC = () => {
         )}
         {isCoursesHub && <CoursesPage onNavigate={navigate} />}
         {isCourseDetail && <CourseDetailView onNavigate={navigate} />}
+        {isBlogHub && <ArticlesView onNavigate={navigate} />}
+        {blogSlug && <ArticlesView slug={blogSlug} onNavigate={navigate} />}
+        {isPrivacy && <LegalPageView type="privacy" onNavigate={navigate} />}
+        {isTerms && <LegalPageView type="terms" onNavigate={navigate} />}
+        {isRefund && <LegalPageView type="refund-policy" onNavigate={navigate} />}
         {!isCustomPage && subPage}
         {!isCustomPage && !subPage && (
           <>

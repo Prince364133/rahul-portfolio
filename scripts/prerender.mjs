@@ -74,6 +74,7 @@ async function run() {
     specializedIndustries,
     servicesClientTestimonials,
   } = await viteServer.ssrLoadModule('/src/data/growthServicesAndCoursesData.ts');
+  const { seoArticles } = await viteServer.ssrLoadModule('/src/data/seoArticlesData.ts');
   const { resolveRouteMeta } = await viteServer.ssrLoadModule('/src/utils/seoHead.ts');
   await viteServer.close();
 
@@ -279,6 +280,39 @@ async function run() {
           <p>${escapeHtml(comparisonVsPage.tldr)}</p>
           <table>${comparisonVsPage.rows.map((r) => `<tr><th>${escapeHtml(r.dimension)}</th><td>${escapeHtml(r.generic)}</td><td>${escapeHtml(r.fixer)}</td></tr>`).join('')}</table>
         </article>${sharedFooter}`,
+    },
+    {
+      path: '/blog',
+      markdown: `# Meta Ads Blog & Technical Guides — Rahul Mishra (@RahulAdsFixer)\n\n${seoArticles.map((a) => `- [${a.h1}](${SITE_URL}/blog/${a.slug}) — ${a.directAnswer}`).join('\n')}\n`,
+      bodyHtml: `${sharedHeader}
+        <main style="${wrapStyle}">
+          <h1>Meta Ads Blog &amp; Technical Guides — Rahul Mishra (@RahulAdsFixer)</h1>
+          <ul>${seoArticles.map((a) => `<li><a href="/blog/${a.slug}" style="${linkStyle}"><strong>${escapeHtml(a.h1)}</strong></a> — ${escapeHtml(a.directAnswer)}</li>`).join('')}</ul>
+        </main>${sharedFooter}`,
+    },
+    ...seoArticles.map((a) => ({
+      path: `/blog/${a.slug}`,
+      markdown: `# ${a.h1}\n\n${a.directAnswer}\n\n${a.sections.map((s) => `## ${s.heading}\n${s.paragraphs.join('\n')}${s.bullets ? '\n' + s.bullets.map((b) => `- ${b}`).join('\n') : ''}`).join('\n\n')}\n`,
+      bodyHtml: `${sharedHeader}
+        <article style="${wrapStyle}">
+          <nav aria-label="Breadcrumb"><a href="/" style="${linkStyle}">Home</a> / <a href="/blog" style="${linkStyle}">Blog</a> / <span>${escapeHtml(a.category)}</span></nav>
+          <h1>${escapeHtml(a.h1)}</h1>
+          <p><em>By Rahul Mishra (@RahulAdsFixer) · Updated ${escapeHtml(a.updatedDate)} · ${escapeHtml(a.readTime)}</em></p>
+          <p><strong>Quick Answer:</strong> ${escapeHtml(a.directAnswer)}</p>
+          ${a.sections.map((s) => `<section><h2>${escapeHtml(s.heading)}</h2>${s.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}${s.bullets ? `<ul>${s.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>` : ''}</section>`).join('')}
+        </article>${sharedFooter}`,
+    })),
+    {
+      path: '/privacy',
+      bodyHtml: `${sharedHeader}<main style="${wrapStyle}"><h1>Privacy Policy — Rahul Mishra (@RahulAdsFixer)</h1><p>We collect only voluntary contact details for Meta Ads consulting, 180pay checkout, and Masterclass enrollment. We never sell personal data. Contact: rahulmishra9540136589@gmail.com.</p></main>${sharedFooter}`,
+    },
+    {
+      path: '/terms',
+      bodyHtml: `${sharedHeader}<main style="${wrapStyle}"><h1>Terms &amp; Conditions — Rahul Mishra (@RahulAdsFixer)</h1><p>Clients retain 100% ownership of ad accounts and pixels. Direct ad spend is billed to the client card. Lead Generation (₹16,000/$189) and Sales Generation (₹21,000/$249) follow a 50/50 split. No external consultant guarantees platform review outcomes or fixed ROAS.</p></main>${sharedFooter}`,
+    },
+    {
+      path: '/refund-policy',
+      bodyHtml: `${sharedHeader}<main style="${wrapStyle}"><h1>Refund &amp; Cancellation Policy — Rahul Mishra (@RahulAdsFixer)</h1><p>The ₹999 ($12) Masterclass includes a 7-day refund window if under 20% of modules are consumed. Service onboarding milestones cover active Week 1 engineering labor once work begins.</p></main>${sharedFooter}`,
     },
     {
       path: '/tools/meta-ad-policy-checker',
