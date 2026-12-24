@@ -25,9 +25,9 @@ import {
   serviceExecutionPillars,
   servicePackages,
   servicesClientTestimonials,
-  specializedIndustries,
   supportedAdPlatforms,
 } from '../data/growthServicesAndCoursesData';
+import { IndustryLanyardRack } from './IndustryLanyardRack';
 import { buildWhatsAppHref, trackEvent } from '../utils/analytics';
 
 interface ServicesPageProps {
@@ -114,28 +114,19 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
         </div>
       </header>
 
-      {/* Light Surface Band: 2 Service Packages + 10 Specialized Industries */}
+      {/* Light Surface Band: Hanging Lanyard Rack + Dual-Row Marquee + 2 Service Packages */}
       <section
-        className="rounded-t-[40px] px-5 py-16 text-[#0F172A] sm:rounded-t-[50px] sm:px-8 sm:py-20 md:rounded-t-[60px] md:px-10"
+        className="rounded-t-[40px] px-5 py-14 text-[#0F172A] sm:rounded-t-[50px] sm:px-8 sm:py-16 md:rounded-t-[60px] md:px-10"
         id="packages"
         style={{ background: 'var(--surface)' }}
       >
-        <div className="mx-auto max-w-[1120px] space-y-16">
-          {/* 2 Service Packages */}
-          <div>
-            <div className="text-center">
-              <p className="handwriting text-xl text-[rgba(5,8,16,0.62)] sm:text-2xl">
-                2 Service Packs · 50% Upfront · 50% After 15 Days
-              </p>
-              <h2
-                className="hero-heading--on-surface mt-1 font-black uppercase leading-none tracking-tight"
-                style={{ fontSize: 'clamp(2rem, 5.4vw, 4rem)' }}
-              >
-                All-Inclusive Growth Packs
-              </h2>
-            </div>
+        <div className="mx-auto max-w-[1280px] space-y-12">
+          {/* Interactive Hanging Lanyard ID-Card Rack + Synced Dual-Row Industry Marquee */}
+          <IndustryLanyardRack onNavigate={onNavigate} />
 
-            <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {/* 2 Service Packages (Directly Below Marquee, Matching Reference Layout) */}
+          <div className="mx-auto max-w-[1180px]">
+            <div className="mt-2 grid grid-cols-1 gap-6 lg:grid-cols-2">
               {servicePackages.map((pkg) => {
                 const view = pkgView[pkg.slug] ?? 'overview';
                 return (
@@ -257,70 +248,6 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
                   </article>
                 );
               })}
-            </div>
-          </div>
-
-          {/* All 10 Specialized Industries */}
-          <div>
-            <div className="text-center">
-              <p className="handwriting text-xl text-[rgba(5,8,16,0.62)] sm:text-2xl">
-                Strict &amp; High-Growth Verticals
-              </p>
-              <h2 className="hero-heading--on-surface mt-1 text-2xl font-black uppercase tracking-tight sm:text-4xl">
-                All 10 Specialized Industries We Work With
-              </h2>
-            </div>
-
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {specializedIndustries.map((ind) => (
-                <article
-                  className="flex flex-col justify-between rounded-[22px] border border-slate-200/90 bg-white p-5 shadow-[0_14px_34px_rgba(15,23,42,0.07)] transition-transform hover:-translate-y-0.5"
-                  key={ind.id}
-                >
-                  <div>
-                    <span className="label-ui text-[9px] font-bold uppercase tracking-[0.14em] text-blue-700">
-                      {ind.eyebrow}
-                    </span>
-                    <h3 className="mt-1.5 text-lg font-extrabold text-[#0F172A]">
-                      {ind.name}
-                    </h3>
-                    <p className="text-xs font-semibold text-slate-500">{ind.subtitle}</p>
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-                      {ind.description}
-                    </p>
-                    <div className="mt-3 flex flex-wrap gap-1.5">
-                      {ind.chips.map((c) => (
-                        <span
-                          className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[10px] font-bold text-slate-700"
-                          key={c}
-                        >
-                          {c}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3.5">
-                    <a
-                      className="text-xs font-extrabold text-blue-700 hover:underline"
-                      href={`/services/${ind.recommendedSlug}`}
-                      onClick={(e) => handleNav(e, `/services/${ind.recommendedSlug}`)}
-                    >
-                      {ind.recommendedLabel}
-                    </a>
-                    <a
-                      className="rounded-full bg-[#0B1220] px-3.5 py-1.5 label-ui text-[10px] uppercase tracking-[0.08em] text-white hover:bg-blue-700"
-                      href={buildWhatsAppHref(
-                        rahulProfile.whatsappUrl,
-                        `Hi RahulAdsFixer, I need help running Meta/Google Ads for ${ind.name} (${ind.recommendedLabel}).`
-                      )}
-                      rel="noreferrer noopener"
-                      target="_blank"
-                    >
-                      Get Now ↗
-                    </a>
-                  </div>
-                </article>
-              ))}
             </div>
           </div>
         </div>

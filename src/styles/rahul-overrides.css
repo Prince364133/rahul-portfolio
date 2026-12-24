@@ -152,3 +152,94 @@ html {
   border: 1px solid rgba(186, 230, 255, 0.22);
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75), 0 0 60px rgba(56, 189, 248, 0.14);
 }
+
+/* Hanging Lanyard ID-Card Rack (Services Page) */
+.rm-lanyard-rail {
+  height: 7px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #94a3b8 0%, #475569 52%, #1e293b 100%);
+  box-shadow: 0 3px 10px rgba(5, 8, 16, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.rm-lanyard-item {
+  transform-origin: 50% 0%;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.1s;
+}
+
+.rm-lanyard-item:hover:not(.is-flipped) {
+  transform: rotate(0deg) translateY(4px) scale(1.03) !important;
+  z-index: 30;
+}
+
+.rm-lanyard-item.is-flipped {
+  transform: rotate(0deg) translateY(10px) scale(1.1) !important;
+  z-index: 40;
+}
+
+.rm-lanyard-strap {
+  width: 13px;
+  height: 54px;
+  border-radius: 2px;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.16) 0px,
+    rgba(255, 255, 255, 0.16) 2px,
+    transparent 2px,
+    transparent 5px
+  );
+  box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.18), 0 4px 10px rgba(15, 23, 42, 0.18);
+}
+
+.rm-lanyard-clasp {
+  width: 18px;
+  height: 22px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #334155 0%, #0f172a 100%);
+  box-shadow: 0 3px 6px rgba(15, 23, 42, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+.rm-lanyard-clip {
+  width: 44px;
+  height: 15px;
+  border-radius: 4px 4px 6px 6px;
+  background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 55%, #64748b 100%);
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.rm-lanyard-scene {
+  perspective: 1100px;
+}
+
+.rm-lanyard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rm-lanyard-item.is-flipped .rm-lanyard-inner {
+  transform: rotateY(180deg);
+}
+
+.rm-lanyard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.rm-lanyard-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rm-lanyard-item,
+  .rm-lanyard-inner {
+    transition: none;
+  }
+}
