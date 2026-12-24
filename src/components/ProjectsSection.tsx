@@ -349,6 +349,14 @@ export const ProjectsSection: React.FC = () => {
                     </li>
                   ))}
                 </ul>
+                <div className="pt-4">
+                  <a
+                    className="inline-flex items-center gap-2 rounded-full bg-[#38BDF8] px-5 py-2.5 label-ui text-xs uppercase tracking-[0.08em] text-[#050810] transition hover:bg-[#7DD3FC]"
+                    href={`/case-studies/${selectedStudy.id}`}
+                  >
+                    Read Full Case Study &amp; Metrics →
+                  </a>
+                </div>
               </div>
             </div>
           </div>

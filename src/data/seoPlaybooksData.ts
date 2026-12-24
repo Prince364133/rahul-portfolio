@@ -33,6 +33,67 @@ export const SITE_URL = 'https://rahuladsfixer.online';
 
 export const servicePlaybooks: ServicePlaybookPage[] = [
   {
+    slug: 'server-capi-setup',
+    titleTag: 'Server CAPI Setup Service India (Meta) | RahulAdsFixer',
+    metaDescription:
+      'Server-side Meta CAPI setup service in India with event_id deduplication, EMQ 9.0+, Cloudflare CNAME & Razorpay/Shopify S2S Purchase webhooks.',
+    h1: 'Server-Side Meta CAPI Setup & Tracking Engineering',
+    eyebrow: 'Technical Tracking · EMQ 9.0+ · S2S Webhooks',
+    heroSub:
+      'Browser pixels lose 30–50% of conversions to iOS privacy, ad blockers, and UPI closed-tab redirects. I engineer first-party Cloudflare CNAME routing, dual Browser + Server CAPI deduplication (event_id), and Razorpay/Stripe/Shopify S2S Purchase webhooks so every lead and sale trains Meta accurately.',
+    proofBadge: 'EMQ 9.0+ & UPI Closed-Tab Recovery',
+    problemTitle: 'Why Your Meta Pixel Is Dropping Conversions',
+    problemPoints: [
+      'Safari ITP, iOS ATT, and ad blockers erase client-side _fbp/_fbc cookies before checkout completes.',
+      'Indian UPI / Razorpay / Cashfree redirect flows lose Purchase events when buyers close the tab right after paying.',
+      'Missing event_id deduplication either double-counts sales or drops Event Match Quality (EMQ) below 6.0, inflating CPA.',
+    ],
+    solutionSteps: [
+      {
+        step: '01',
+        title: 'Events Manager & Funnel Tracking Audit',
+        detail:
+          'Inspect existing pixel fires, EMQ scores, duplicate events, and checkout drop-offs within 48 hours.',
+      },
+      {
+        step: '02',
+        title: 'First-Party CNAME & Cookie Persistence',
+        detail:
+          'Deploy first-party Cloudflare CNAME tracking endpoints and persist _fbp, _fbc, and _td_eid identifiers server-side.',
+      },
+      {
+        step: '03',
+        title: 'Dual Deduplication & SHA-256 PII Hashing',
+        detail:
+          'Send matched event_id across Browser Pixel and Server CAPI with hashed email, phone, IP, and user-agent for EMQ 9.0+.',
+      },
+      {
+        step: '04',
+        title: 'Payment Webhook & Test Event Code QA',
+        detail:
+          'Connect Razorpay, Cashfree, Stripe, or Shopify S2S webhooks and verify live green Deduplicated status in Meta Test Events.',
+      },
+    ],
+    deliverables: [
+      'Dual Browser Pixel + Server-Side Meta CAPI with event_id deduplication',
+      'First-party Cloudflare CNAME routing & _fbp / _fbc / _td_eid enrichment',
+      'Razorpay / Cashfree / Stripe / Shopify S2S Purchase webhook integration',
+      'CRM / WhatsApp / 180 Forms Lead & Schedule CAPI event forwarding',
+      'Live Meta Events Manager Test Event Code verification report',
+    ],
+    faqs: [
+      {
+        q: 'Is Server-Side Meta CAPI included in your Lead & Sales Generation packages?',
+        a: 'Yes! Full Server-Side Meta CAPI setup, event_id deduplication, and payment/CRM webhook sync are included inside both Lead Generation (₹16,000 / $189) and Sales Generation (₹21,000 / $249) at zero extra setup fee.',
+      },
+      {
+        q: 'Does Server CAPI recover dropped UPI / Razorpay purchases?',
+        a: 'Yes. Because webhooks fire directly from the payment gateway server to Meta CAPI after payment confirmation, closed mobile tabs still record verified Purchase events.',
+      },
+    ],
+    relatedCaseStudyId: 'roas-ecommerce',
+  },
+  {
     slug: 'meta-rejected-ad-approval',
     titleTag: 'Meta Rejected Ad Approval Service | RahulAdsFixer',
     metaDescription:
@@ -245,6 +306,92 @@ export const servicePlaybooks: ServicePlaybookPage[] = [
 ];
 
 export const industryPlaybooks: IndustryPlaybookPage[] = [
+  {
+    slug: 'digital-ebooks-meta-ads',
+    name: 'Digital E-Books',
+    titleTag: 'Digital E-Books Meta Ads & CAPI Scaling | RahulAdsFixer',
+    metaDescription:
+      'Scale digital e-books & info-products with Meta Ads, instant Razorpay/Stripe Purchase CAPI, UPI closed-tab recovery & direct-response creative hooks.',
+    h1: 'Digital E-Books & Info-Product Meta Ads Scaling',
+    heroSummary:
+      'Selling ₹99–₹999 e-books and guides on Meta breaks when UPI redirects drop Purchase attribution or hype claims trigger policy flags. I pair direct-response creatives with Razorpay/Stripe S2S Purchase CAPI so every order feeds Advantage+ and scales profitably.',
+    badgeText: 'Info Products · Instant Checkout',
+    policyTriggers: [
+      {
+        trigger: 'Unrealistic "Guaranteed Income" or "Instant Fix" headline claims',
+        safeFix: 'Lead with specific frameworks, page counts, templates, and realistic skill outcomes backed by reader takeaways.',
+      },
+      {
+        trigger: 'Lost Purchase events on UPI / Razorpay mobile browser redirects',
+        safeFix: 'Fire server-to-server Purchase webhooks straight into Meta CAPI with event_id deduplication.',
+      },
+    ],
+    funnelBlueprint: [
+      'Hook-driven static & reel creatives testing problem-solution angles in English & Hinglish',
+      'Ultra-fast mobile checkout landing page with transparent table of contents & refund clarity',
+      'Razorpay / Stripe / Cashfree S2S Purchase webhook feeding Server CAPI for 100% order recovery',
+      'Horizontal CBO scaling with automated order-bump & upsell revenue lifts',
+    ],
+    benchmarkProof: [
+      { label: 'Tracked E-Com Scale', value: '$345,156 Rev' },
+      { label: 'Peak ROAS', value: '15.51x ROAS' },
+      { label: 'Payment Tracking', value: 'S2S UPI CAPI' },
+    ],
+    faqs: [
+      {
+        q: 'Which package fits digital e-book sellers best?',
+        a: 'Sales Generation (₹21,000 / $249 — 50% upfront, 50% after 15 days) includes full Meta & Google Ads scaling, Razorpay/Stripe S2S Purchase webhooks, CRO checkout pages, and Hinglish creative packs.',
+      },
+      {
+        q: 'Can you help reduce dropped UPI Purchase tracking on Meta?',
+        a: 'Yes — server-side webhook attribution ensures even buyers who close the browser immediately after paying via UPI still register as verified Meta Purchase events.',
+      },
+    ],
+    relatedCaseStudyId: 'roas-ecommerce',
+  },
+  {
+    slug: 'black-hat-world-meta-ads',
+    name: 'High-Scrutiny Niches',
+    titleTag: 'High-Scrutiny & Edge Shield Meta Ads | RahulAdsFixer',
+    metaDescription:
+      'Hardened edge bot shielding, clean review-path architecture, creative rotation & policy-safe recovery for strict & high-scrutiny Meta Ads verticals.',
+    h1: 'High-Scrutiny & Edge Shield Meta Ads Architecture',
+    heroSummary:
+      'High-scrutiny advertisers face aggressive bot scrapers, spy tools, and repeated automated false-positive rejections. I deploy technical Cloudflare CNAME edge bot filtering, HTTP 200 routing hygiene, clean landing disclosures, and disciplined creative rotation to protect Business Managers.',
+    badgeText: 'Edge Shield · Bot Filtering',
+    policyTriggers: [
+      {
+        trigger: 'Datacenter scrapers and spy tools draining budget and cloning winning funnels',
+        safeFix: 'Apply IPv4/IPv6 CIDR and ASN bot filtering at the edge while keeping real human mobile visitors fast.',
+      },
+      {
+        trigger: 'Redirect chains and domain mismatch flags inside automated crawler checks',
+        safeFix: 'Serve clean HTTP 200 first-party CNAME domains with transparent disclosures and policy-aligned copy.',
+      },
+    ],
+    funnelBlueprint: [
+      '48-hour Business Manager, domain, and Account Quality forensic review',
+      'First-party Cloudflare CNAME edge routing & bot/scraper filtering setup',
+      'Policy-aligned creative rotation matrix avoiding repetitive trigger phrases',
+      'Server-Side CAPI event sanitization & steady horizontal scaling across approved ad IDs',
+    ],
+    benchmarkProof: [
+      { label: 'US Strict-Niche Spend', value: '$90,739.28' },
+      { label: 'Verified Conversions', value: '12,537 FTDs' },
+      { label: 'Average CPA', value: '$7.24 CPA' },
+    ],
+    faqs: [
+      {
+        q: 'Do you teach deceptive bait-and-switch cloaking?',
+        a: 'No. Both our services and ₹999 Masterclass Module 04 focus on technical bot/spy-tool defense, HTTP 200 Cloudflare CNAME architecture, and policy-aligned compliance frameworks—never deceptive bait-and-switch.',
+      },
+      {
+        q: 'Which service covers high-scrutiny vertical scaling?',
+        a: 'Sales Generation (₹21,000 / $249 — 50/50 split) covers full-funnel scaling, edge shielding, Server-Side CAPI, and ongoing policy health protection.',
+      },
+    ],
+    relatedCaseStudyId: 'us-first-deposit',
+  },
   {
     slug: 'nutra-meta-ads',
     name: 'Nutra & Supplements',

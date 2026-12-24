@@ -129,7 +129,7 @@ export const SeoDirectoryBand: React.FC<SeoDirectoryBandProps> = ({ onNavigate }
                   href="/services/sales-leads"
                   onClick={(e) => handleNav(e, '/services/sales-leads')}
                 >
-                  Lead Generation (₹16,000 / $189) →
+                  Lead Generation Meta Ads Service India (₹16,000) →
                 </a>
               </li>
               <li>
@@ -138,7 +138,7 @@ export const SeoDirectoryBand: React.FC<SeoDirectoryBandProps> = ({ onNavigate }
                   href="/services/sales-generation-services"
                   onClick={(e) => handleNav(e, '/services/sales-generation-services')}
                 >
-                  Sales Generation (₹21,000 / $249) →
+                  Sales Generation &amp; Server CAPI Service (₹21,000) →
                 </a>
               </li>
               <li>
@@ -147,7 +147,7 @@ export const SeoDirectoryBand: React.FC<SeoDirectoryBandProps> = ({ onNavigate }
                   href="/courses"
                   onClick={(e) => handleNav(e, '/courses')}
                 >
-                  Masterclass Courses (₹999 / $12) →
+                  Meta Ads Course in Hindi &amp; English (₹999) →
                 </a>
               </li>
               <li>
@@ -156,7 +156,7 @@ export const SeoDirectoryBand: React.FC<SeoDirectoryBandProps> = ({ onNavigate }
                   href="/courses/meta-ads-mastery-bootcamp"
                   onClick={(e) => handleNav(e, '/courses/meta-ads-mastery-bootcamp')}
                 >
-                  Full 10-Module Syllabus →
+                  Facebook Ads Mastery Bootcamp (10 Modules) →
                 </a>
               </li>
               {servicePlaybooks.map((s) => (

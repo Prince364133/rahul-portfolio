@@ -2,6 +2,21 @@ import React, { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Briefcase, GraduationCap, ShieldCheck } from 'lucide-react';
 import { rahulProfile } from '../data/rahulData';
 
+const industrySlugMap: Record<string, string> = {
+  'Nutra & Supplements': '/industries/nutra-meta-ads',
+  'Ayurvedic & Herbal': '/industries/ayurvedic-meta-ads',
+  'Medical & Healthcare': '/industries/medical-healthcare-meta-ads',
+  'Gambling & iGaming': '/industries/gambling-igaming-meta-ads',
+  'Stock Market & Trading': '/industries/crypto-stock-market-meta-ads',
+  'CBD & Hemp Wellness': '/industries/cbd-hemp-meta-ads',
+  'Adult & Wellness Toys': '/industries/adult-wellness-meta-ads',
+  'Bitcoin & Crypto': '/industries/crypto-stock-market-meta-ads',
+  'Blackhat World Niches': '/industries/black-hat-world-meta-ads',
+  'E-Commerce Products': '/industries/ecommerce-roas-scaling',
+  'Real Estate': '/industries/real-estate-meta-ads',
+  'Health & Fitness': '/industries/medical-healthcare-meta-ads',
+};
+
 export const AboutSection: React.FC = () => {
   const secRef = useRef<HTMLElement>(null);
   const [activeExpIdx, setActiveExpIdx] = useState(0);
@@ -165,8 +180,9 @@ export const AboutSection: React.FC = () => {
                   key={`ind1-${dup}`}
                 >
                   {row1Industries.map((ind) => (
-                    <div
-                      className="flex items-center gap-3 rounded-full border border-slate-200/90 bg-white px-5 py-3 shadow-sm"
+                    <a
+                      className="flex items-center gap-3 rounded-full border border-slate-200/90 bg-white px-5 py-3 shadow-sm transition hover:border-blue-400"
+                      href={industrySlugMap[ind.name] || '/services'}
                       key={`${dup}-${ind.name}`}
                     >
                       <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
@@ -176,7 +192,7 @@ export const AboutSection: React.FC = () => {
                       <span className="whitespace-nowrap rounded-full border border-blue-200/80 bg-blue-50 px-2.5 py-0.5 label-ui text-[10px] font-bold uppercase tracking-[0.08em] text-blue-700">
                         {ind.tag}
                       </span>
-                    </div>
+                    </a>
                   ))}
                 </div>
               ))}
@@ -191,8 +207,9 @@ export const AboutSection: React.FC = () => {
                   key={`ind2-${dup}`}
                 >
                   {row2Industries.map((ind) => (
-                    <div
-                      className="flex items-center gap-3 rounded-full border border-slate-200/90 bg-white px-5 py-3 shadow-sm"
+                    <a
+                      className="flex items-center gap-3 rounded-full border border-slate-200/90 bg-white px-5 py-3 shadow-sm transition hover:border-blue-400"
+                      href={industrySlugMap[ind.name] || '/services'}
                       key={`${dup}-${ind.name}`}
                     >
                       <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-600" />
@@ -202,7 +219,7 @@ export const AboutSection: React.FC = () => {
                       <span className="whitespace-nowrap rounded-full border border-indigo-200/80 bg-indigo-50 px-2.5 py-0.5 label-ui text-[10px] font-bold uppercase tracking-[0.08em] text-indigo-700">
                         {ind.tag}
                       </span>
-                    </div>
+                    </a>
                   ))}
                 </div>
               ))}
