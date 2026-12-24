@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build && node scripts/prerender.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "seo:daily": "node scripts/daily-seo-check.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.460.0",

@@ -1,0 +1,23 @@
+name: Daily SEO Health & Keyword Rotation
+
+on:
+  schedule:
+    # Runs daily at 09:00 AM IST (03:30 UTC)
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+jobs:
+  seo-daily-check:
+    runs-on: ubuntu-latest
+    name: Verify Live SEO, Favicons, AI Files & Redirects
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run Daily SEO Check
+        run: node scripts/daily-seo-check.mjs
