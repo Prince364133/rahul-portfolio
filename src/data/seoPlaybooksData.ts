@@ -33,6 +33,82 @@ export const SITE_URL = 'https://rahuladsfixer.online';
 
 export const servicePlaybooks: ServicePlaybookPage[] = [
   {
+    slug: 'seo-services',
+    titleTag: 'Regulated-Industry SEO Services | RahulAdsFixer',
+    metaDescription:
+      'Technical SEO, content clusters & organic lead generation for Ayurvedic, CBD/hemp, financial & healthcare brands. White-hat only.',
+    h1: 'SEO Services for Regulated & High-Scrutiny Industries',
+    eyebrow: 'White-Hat Technical SEO · Content Clusters · AEO/GEO',
+    heroSub:
+      'Where paid ads are restricted, expensive, or volatile, organic search builds durable acquisition. I architect technical SEO, prerendered pages, content clusters, structured data, and ethical authority strategies for Ayurvedic, lawful CBD/hemp, SEBI-conscious financial, healthcare, and D2C brands.',
+    proofBadge: 'White-Hat Technical SEO · AEO & GEO Ready',
+    problemTitle: 'Why Regulated Brands Lose Organic Traffic',
+    problemPoints: [
+      'Thin product or service pages fail to address compliance questions, buyer objections, or technical search intent.',
+      'JavaScript-heavy storefronts hide critical copy from Googlebot and AI answer engines (ChatGPT, Perplexity, Gemini).',
+      'Missing internal links, duplicate URLs, and weak E-E-A-T trust signals hold pages back from competitive commercial queries.',
+    ],
+    solutionSteps: [
+      { step: '01', title: 'Technical Crawl & Indexability Audit', detail: 'Check status codes, canonicals, sitemaps, robots.txt, redirects, mobile UX, and structured data.' },
+      { step: '02', title: 'Buyer-Intent Keyword & Architecture Map', detail: 'Align commercial, problem-solving, and educational keywords to clean, non-cannibalizing URLs.' },
+      { step: '03', title: 'Compliance-First Content & On-Page SEO', detail: 'Build original, source-backed service pages and guides free of unsupported medical or financial claims.' },
+      { step: '04', title: 'Ethical Authority & Conversion Optimization', detail: 'Earn genuine brand mentions, directory citations, and editorial links while improving lead capture.' },
+    ],
+    deliverables: [
+      'Complete technical SEO audit with prioritized Critical/High/Medium fixes',
+      'Keyword-to-URL mapping across India, USA, UK & global English markets',
+      'Prerendered HTML, canonical, sitemap, robots.txt & JSON-LD schema setup',
+      '90-day industry content roadmap and ethical backlink/PR opportunity list',
+    ],
+    faqs: [
+      {
+        q: 'Do you guarantee #1 Google rankings?',
+        a: 'No ethical SEO specialist guarantees #1 rankings. We build verifiable technical health, original helpful content, and legitimate authority to compete sustainably.',
+      },
+      {
+        q: 'Is SEO a good fit for CBD/hemp brands where paid ads are restricted?',
+        a: 'Yes — in jurisdictions where lawful hemp/CBD businesses operate, technical SEO, educational content, CRO, and compliant email marketing are primary organic growth channels.',
+      },
+    ],
+    relatedCaseStudyId: 'roas-ecommerce',
+  },
+  {
+    slug: 'advertising-policy-audit',
+    titleTag: 'Advertising Policy & Landing Page Audit | RahulAdsFixer',
+    metaDescription:
+      'Pre-launch Meta Ads policy, creative & landing page compliance audit for Ayurvedic, wellness, healthcare & fintech brands. Zero cloaking.',
+    h1: 'Advertising Policy & Landing Page Compliance Audit',
+    eyebrow: 'Pre-Launch Compliance · Ad Copy OCR · Landing Hygiene',
+    heroSub:
+      'Before spending budget or submitting another appeal, pinpoint exactly which ad copy phrases, visual text overlays, tracking scripts, or destination page elements trigger automated policy flags. Designed for Ayurvedic, supplement, healthcare, wellness, and registered financial brands.',
+    proofBadge: '48-Hour Forensic Audit · 100% Policy-Aligned',
+    problemTitle: 'Common Triggers Caught in Our Audit',
+    problemPoints: [
+      'Implied personal attributes ("Are you struggling with...") in headlines, captions, or video subtitles.',
+      'Unsupported medical cure assertions, unrealistic ROI promises, or missing statutory disclaimers.',
+      'Missing Privacy Policy, Terms, Refund Policy, or mismatch between ad copy promise and landing page DOM.',
+    ],
+    solutionSteps: [
+      { step: '01', title: 'Ad Copy & Creative OCR Review', detail: 'Line-by-line review of primary text, headlines, image text overlays, and video hooks.' },
+      { step: '02', title: 'Landing Page & Legal Hygiene Check', detail: 'Audit disclosures, footer policies, speed, pop-ups, and claim compliance against platform standards.' },
+      { step: '03', title: 'Account Quality & Tracking Check', detail: 'Inspect domain verification, pixel/CAPI event parameters, and Business Manager hygiene.' },
+      { step: '04', title: 'Actionable Rewrite & Remediation Sheet', detail: 'Deliver compliant alternative copy angles and a prioritized fix checklist before relaunch.' },
+    ],
+    deliverables: [
+      'Annotated policy risk report covering ads, creatives & destination URLs',
+      'Compliant rewrite suggestions preserving buyer intent without misleading claims',
+      'Privacy, Terms, Refund & industry disclaimer checklist',
+      '100% policy-aligned framework — never cloaking or circumvention hacks',
+    ],
+    faqs: [
+      {
+        q: 'Does a policy audit guarantee ad approval or account reinstatement?',
+        a: 'No external consultant controls Meta or Google automated review systems. The audit removes known policy triggers and strengthens compliance hygiene.',
+      },
+    ],
+    relatedCaseStudyId: 'us-first-deposit',
+  },
+  {
     slug: 'meta-ads-consultant-usa',
     titleTag: 'Meta Ads Consultant USA (USD) | RahulAdsFixer',
     metaDescription:
@@ -560,29 +636,76 @@ export const industryPlaybooks: IndustryPlaybookPage[] = [
     relatedCaseStudyId: 'roas-ecommerce',
   },
   {
-    slug: 'ayurvedic-meta-ads',
-    name: 'Ayurvedic & Herbal',
-    titleTag: 'Ayurvedic Meta Ads Compliance & Growth | RahulAdsFixer',
+    slug: 'stock-market-marketing',
+    name: 'Stock Market & Financial Services',
+    titleTag: 'Stock Market & Financial SEO & Marketing | RahulAdsFixer',
     metaDescription:
-      'Proven Ayurvedic & herbal Meta Ads specialist (ex-Aadhi Ayurveda). Fix rejected herbal ads and scale D2C wellness brands safely.',
-    h1: 'Ayurvedic & Herbal Product Meta Ads Approval & Growth',
+      'Compliance-conscious SEO, website optimization & lead generation for SEBI-registered advisers, brokers, research analysts & fintech education.',
+    h1: 'Stock Market & Financial Services SEO, Compliance & Lead Generation',
     heroSummary:
-      'With direct hands-on experience leading digital marketing for Aadhi Ayurveda and D2C herbal brands, I translate traditional wellness benefits into Meta-compliant video hooks, trustworthy landing pages, and profitable acquisition campaigns.',
-    badgeText: 'Proven @ Aadhi Ayurveda',
+      'Dedicated digital marketing and technical SEO for legitimate, registered financial businesses — including SEBI-registered investment advisers, research analysts, stockbroking firms, fintech companies, and financial education providers. Built strictly around transparent disclosures and zero return guarantees.',
+    badgeText: 'SEBI-Conscious · Zero Return Promises',
     policyTriggers: [
       {
-        trigger: '"Cures diabetes / arthritis / disease" medical cure assertions',
-        safeFix: 'Educational wellness support framing grounded in traditional Ayurvedic formulation, herbs, and daily vitality.',
+        trigger: '"Guaranteed profit", "sure-shot tips", or unrealistic trading ROI claims',
+        safeFix: 'Educational, risk-disclosed positioning emphasizing methodology, research credentials, and transparent registration details.',
       },
       {
-        trigger: '"You" + chronic condition targeting in ad headlines',
-        safeFix: 'First-person customer routine stories and ingredient origin breakdowns.',
+        trigger: 'Missing regulatory disclosures or unregistered promotional claims',
+        safeFix: 'Prominent SEBI registration/disclaimer placement, privacy hygiene, and compliance review before launching campaigns.',
       },
     ],
     funnelBlueprint: [
-      'Regional & bilingual video/UGC hooks tailored for high trust (Hindi/English)',
-      'WhatsApp consultation or COD-ready landing page with transparent herb profiles',
-      'Retargeting sequences pairing social proof with formulation credibility',
+      'Technical SEO & educational content clusters targeting investors actively researching advisory and brokerage services',
+      'Compliance-reviewed webinar, consultation, or research-report lead capture pages with qualification fields',
+      'Server-side conversion tracking and CRM attribution so marketing measures qualified enquiries, not vanity clicks',
+    ],
+    benchmarkProof: [
+      { label: 'Approach', value: 'Compliance-First SEO & Lead Gen' },
+      { label: 'Tracking', value: 'Server CAPI + CRM Attribution' },
+      { label: 'Policy Rule', value: 'Zero Return Guarantees' },
+    ],
+    faqs: [
+      {
+        q: 'Who is eligible for financial and stock market marketing services?',
+        a: 'We work with legitimate, appropriately registered businesses (e.g., SEBI-registered advisers/analysts in India, brokers, fintech firms, and legal financial education providers). All claims must meet applicable regulatory rules.',
+      },
+      {
+        q: 'Do you promise guaranteed leads or trading returns?',
+        a: 'Never. We focus on compliant organic visibility, conversion-ready websites, transparent tracking, and ethical lead generation — financial content is never presented as investment advice.',
+      },
+    ],
+    relatedCaseStudyId: 'intl-website-leads',
+  },
+  {
+    slug: 'ayurvedic-meta-ads',
+    name: 'Ayurvedic & Herbal',
+    titleTag: 'Ayurvedic Digital Marketing, Meta Ads & SEO | RahulAdsFixer',
+    metaDescription:
+      'Ayurvedic & herbal D2C marketing (ex-Aadhi Ayurveda): policy compliance audits, Meta Ads, technical SEO, CRO & Server CAPI. No cure claims.',
+    h1: 'Ayurvedic & Herbal Digital Marketing, Meta Ads & SEO Services',
+    heroSummary:
+      'With hands-on experience leading digital marketing for Aadhi Ayurveda and D2C herbal brands, I help Ayurvedic manufacturers, wellness brands, clinics, and e-commerce stores build policy-aligned Meta Ads, organic SEO authority, conversion-ready landing pages, and Server-Side CAPI tracking — without unsupported medical or disease-cure claims.',
+    badgeText: 'Proven @ Aadhi Ayurveda · Compliance-First',
+    policyTriggers: [
+      {
+        trigger: '"Cures diabetes / arthritis / disease" medical cure assertions',
+        safeFix: 'Educational wellness support framing grounded in traditional Ayurvedic ingredients, routines, and ASCI/AYUSH-conscious disclaimers.',
+      },
+      {
+        trigger: '"You" + chronic condition targeting in ad headlines or OCR text overlays',
+        safeFix: 'Third-person mechanism explainers, formulation origin storytelling, and bilingual (Hindi/English) customer education.',
+      },
+      {
+        trigger: 'Thin product pages missing ingredient transparency, reviews, or legal footers',
+        safeFix: 'Detailed herb/ingredient education, FAQ schema, Privacy/Terms/Refund links, and fast mobile checkout CRO.',
+      },
+    ],
+    funnelBlueprint: [
+      'Pre-launch advertising account, creative OCR & ASCI/AYUSH-conscious landing page compliance audit',
+      'Bilingual (English/Hindi) educational video & UGC hooks focusing on heritage, ingredients, and daily wellness rituals',
+      'Technical SEO & content clusters for Ayurvedic D2C stores and clinics so organic traffic compounds alongside paid ads',
+      'Server-Side Meta CAPI + Razorpay/Shopify/UPI closed-tab Purchase webhooks and WhatsApp consultation automation',
     ],
     benchmarkProof: [
       { label: 'Domain Background', value: 'Aadhi Ayurveda Lead' },
@@ -591,8 +714,16 @@ export const industryPlaybooks: IndustryPlaybookPage[] = [
     ],
     faqs: [
       {
-        q: 'How do Ayurvedic brands sell effectively on Meta without cure claims?',
-        a: 'By anchoring creatives in heritage formulation storytelling, customer satisfaction routines, and fast WhatsApp advisory funnels.',
+        q: 'Can Ayurvedic brands advertise on Meta without disease-cure claims?',
+        a: 'Yes — positioning products around traditional herbal ingredients, wellness routines, formulation quality, and clear disclaimers aligns far better with Meta Advertising Standards and builds long-term brand trust.',
+      },
+      {
+        q: 'Do you also offer SEO for Ayurvedic product manufacturers and clinics?',
+        a: 'Yes — technical SEO, ingredient-led content clusters, local/e-commerce schema, and landing page optimization help Ayurvedic brands capture high-intent organic buyers consistently.',
+      },
+      {
+        q: 'Is any marketing copy presented as medical advice?',
+        a: 'No. Medical and wellness product claims should always be reviewed by qualified regulatory/medical advisors before publication.',
       },
     ],
     relatedCaseStudyId: 'split-test-leads',
@@ -638,37 +769,46 @@ export const industryPlaybooks: IndustryPlaybookPage[] = [
   {
     slug: 'cbd-hemp-meta-ads',
     name: 'CBD & Hemp Wellness',
-    titleTag: 'CBD & Hemp Meta Ads Approval | RahulAdsFixer',
+    titleTag: 'CBD & Hemp SEO & Digital Marketing | RahulAdsFixer',
     metaDescription:
-      'Navigate Meta restricted-substances policies for hemp & topical CBD wellness products with compliant funnels, safe copy & brand-led scaling.',
-    h1: 'CBD & Hemp Wellness Meta Ads Compliance & Scaling',
+      'Lawful CBD & hemp SEO, organic content marketing, e-commerce CRO & compliance audits where permitted. Zero cloaking or false ad claims.',
+    h1: 'CBD & Hemp SEO, Content Marketing & Compliance Strategy',
     heroSummary:
-      'Hemp seed, topicals, and wellness SKUs face immediate false-positive blocks when copy resembles restricted ingestibles. I structure compliant brand messaging, clean landing destinations, and safe scaling tiers.',
-    badgeText: 'Restricted Category Approvals',
+      'Paid advertising eligibility for CBD and hemp products varies strictly by country, product type (hemp seed vs topical vs ingestible), and platform policy. For legally operating hemp and compliant CBD brands, I focus on durable lawful channels: technical SEO, educational content clusters, e-commerce CRO, email retention where lawful, digital PR, and compliance-focused website audits.',
+    badgeText: 'SEO-First · Lawful Markets Only · Zero Cloaking',
     policyTriggers: [
       {
-        trigger: 'Prohibited cannabinoid phrasing & ingestible drug claims on landing pages',
-        safeFix: 'Allowed topical/hemp-derived positioning with compliant product taxonomy and transparent COA documentation.',
+        trigger: 'Assuming CBD ads can run on Meta or Google in every country',
+        safeFix: 'Verify jurisdiction-specific legality and platform eligibility first; rely on organic SEO, educational content, and CRO where ads are restricted.',
       },
       {
-        trigger: 'Botanical imagery triggering automated substance classifiers',
-        safeFix: 'Clean studio packaging, lifestyle relief rituals, and editorial wellness creatives.',
+        trigger: 'Prohibited cannabinoid or unverified medical claims on landing pages',
+        safeFix: 'Compliant product taxonomy, transparent third-party COA documentation, and editorial wellness positioning without disease-treatment promises.',
+      },
+      {
+        trigger: 'Cloaking, hidden redirects, or misleading bridge pages',
+        safeFix: 'Strictly avoided — every tactic protects long-term domain authority, brand trust, and search engine compliance.',
       },
     ],
     funnelBlueprint: [
-      'Content-first educational funnel building retargeting pools cleanly',
-      'Policy-reviewed landing page architecture avoiding restricted keywords',
-      'Multi-creative testing matrix protecting account trust score',
+      'Jurisdiction-aware website, product-taxonomy & compliance content audit',
+      'Technical CBD/hemp e-commerce SEO (prerendered pages, clean schema, internal links, site speed)',
+      'Educational content marketing answering real buyer questions with verified references',
+      'Conversion rate optimization (CRO), transparent COA trust blocks & lawful email retention flows',
     ],
     benchmarkProof: [
-      { label: 'Creative Testing', value: '823 Leads @ $0.54' },
-      { label: 'Multi-Market', value: 'USD & EUR Ready' },
-      { label: 'Approach', value: 'Zero Cloaking' },
+      { label: 'Channel Strategy', value: 'SEO, Content, CRO & Digital PR' },
+      { label: 'Compliance Stance', value: 'Zero Cloaking · Lawful Markets' },
+      { label: 'Markets', value: 'India, US, UK, EU (Jurisdiction-Checked)' },
     ],
     faqs: [
       {
-        q: 'Which hemp and CBD products are eligible under Meta policy frameworks?',
-        a: 'Eligibility depends on jurisdiction, ingestible vs. legal topical classification, and exact Meta policy rules; every campaign starts with a landing-page and creative audit.',
+        q: 'Can CBD brands advertise on Meta or Google in every country?',
+        a: 'No. Advertising eligibility depends heavily on national law, product category (e.g., hemp seed/topical vs ingestible CBD), and current Meta/Google certification policies. Never assume universal eligibility.',
+      },
+      {
+        q: 'What is the safest long-term growth channel for lawful hemp and CBD brands?',
+        a: 'Technical SEO, helpful educational content, fast e-commerce UX/CRO, transparent lab/COA documentation, digital PR, and lawful email marketing build durable traffic without risking ad account bans.',
       },
     ],
     relatedCaseStudyId: 'international-cpl',
@@ -714,37 +854,46 @@ export const industryPlaybooks: IndustryPlaybookPage[] = [
   {
     slug: 'medical-healthcare-meta-ads',
     name: 'Medical & Healthcare',
-    titleTag: 'Medical & Clinic Meta Ads Specialist | RahulAdsFixer',
+    titleTag: 'Healthcare & Clinic SEO & Meta Ads | RahulAdsFixer',
     metaDescription:
-      'Compliant Meta Ads for clinics, doctors, diagnostics & health brands. Avoid personal-attribute bans and generate steady patient leads.',
-    h1: 'Medical, Clinic & Healthcare Meta Ads Compliance & Lead Gen',
+      'Compliant digital marketing, technical SEO & patient lead generation for clinics, doctors & diagnostics. Zero personal-attribute violations.',
+    h1: 'Medical, Clinic & Healthcare SEO, Compliance & Lead Generation',
     heroSummary:
-      'Healthcare marketers cannot afford personal-health violations or low-quality inquiries. I craft respectful, policy-safe patient education creatives and direct booking / WhatsApp qualification flows.',
-    badgeText: 'Patient Trust & Booking Funnels',
+      'Healthcare organizations need trustworthy patient acquisition without personal-attribute policy violations, misleading efficacy claims, or weak organic visibility. I combine compliant Meta/Google lead funnels, local & technical SEO, doctor-led educational content, and privacy-conscious WhatsApp/booking desk tracking.',
+    badgeText: 'Patient Trust · SEO & Policy-Safe Funnels',
     policyTriggers: [
       {
         trigger: '"Do you suffer from [condition]?" personal-attribute rule violation',
-        safeFix: 'Third-person service explanations, doctor credentials, and diagnostic clarity ("Learn how X works").',
+        safeFix: 'Objective third-person explanations of clinical services, diagnostic processes, and qualified practitioner credentials.',
       },
       {
-        trigger: 'Graphic medical imagery rejected by adult/shock filters',
-        safeFix: 'Clean clinic walkthroughs, specialist Q&A reels, and patient comfort storytelling.',
+        trigger: 'Graphic medical imagery or guaranteed-cure wording',
+        safeFix: 'Clean clinic walkthroughs, specialist Q&A education, and clear non-medical-advice marketing disclaimers.',
+      },
+      {
+        trigger: 'Poor local/organic visibility for treatment & specialist searches',
+        safeFix: 'Structured service pages, FAQ clarity, mobile-first speed, and compliant local SEO.',
       },
     ],
     funnelBlueprint: [
-      'Doctor-led video explainers establishing authority in local/regional geo radii',
-      'WhatsApp appointment desk or HIPAA/privacy-conscious lead capture form',
-      'Remarketing testimonials & FAQ trust builders',
+      'Compliance-reviewed clinic website, service pages & technical SEO architecture',
+      'Practitioner-led educational video & FAQ content establishing genuine E-E-A-T authority',
+      'Privacy-conscious WhatsApp appointment desk or multi-step consultation booking forms',
+      'Accurate server-side conversion tracking measuring booked appointments cleanly',
     ],
     benchmarkProof: [
       { label: 'EU Market CPL', value: '€2.00 Avg' },
-      { label: 'Form Lead Cost', value: '$0.05 – $0.54' },
-      { label: 'Automation', value: 'WhatsApp Desk' },
+      { label: 'Lead Channels', value: 'SEO + WhatsApp Booking' },
+      { label: 'Disclaimer', value: 'Not Medical Advice' },
     ],
     faqs: [
       {
         q: 'How can medical clinics avoid Meta personal-attribute disapprovals?',
-        a: 'Never imply you know a viewer has a condition ("Are you diabetic?"). Instead, describe the clinic treatment, consultation process, and doctor expertise objectively.',
+        a: 'Never imply you know a viewer has a condition ("Are you diabetic?"). Describe clinic treatments, consultation steps, and doctor expertise objectively.',
+      },
+      {
+        q: 'Should clinical content be reviewed before publishing?',
+        a: 'Yes — all medical and health marketing content should be reviewed by qualified healthcare professionals before going live.',
       },
     ],
     relatedCaseStudyId: 'european-leads',
