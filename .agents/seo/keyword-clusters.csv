@@ -1,30 +1,55 @@
 Keyword,Country,Language,Monthly_Search_Volume,Keyword_Difficulty,Search_Intent,CPC,Competition,Target_URL,Priority
-"Meta Ads specialist India",IN,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/services/meta-ads-specialist-india,P0
-"Facebook Ads expert India",IN,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/services/meta-ads-specialist-india,P0
 "Rahul Mishra Meta Ads",IN,en,"N/A — connect GSC/Keyword Planner","N/A","Navigational","N/A","N/A",/,P0
 "RahulAdsFixer",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Navigational","N/A","N/A",/,P0
+"Rahul Ads Fixer",IN,en,"N/A — connect GSC/Keyword Planner","N/A","Navigational","N/A","N/A",/,P0
+"Meta Ads specialist India",IN,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/services/meta-ads-specialist-india,P0
+"Facebook Ads expert India",IN,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/services/meta-ads-specialist-india,P0
+"performance marketer India",IN,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/services/meta-ads-specialist-india,P1
+"Meta Ads consultant USA",US,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/services/meta-ads-consultant-usa,P0
+"Facebook Ads expert USA",US,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/services/meta-ads-consultant-usa,P1
+"Meta Ads consultant UK",GB,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/services/meta-ads-consultant-uk,P0
+"Meta Ads consultant Europe GDPR CAPI",EU,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/services/meta-ads-consultant-uk,P1
 "Facebook Ads agency India",IN,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/services,P1
 "Meta Ads management services",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Transactional","N/A","N/A",/services,P0
+"Meta and Google Ads management India",IN,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/services,P1
+"Instagram Ads management India",IN,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/services,P1
 "disabled Meta ad account recovery",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Transactional","N/A","N/A",/services/disabled-ad-account-recovery,P0
-"how to recover a disabled Meta ad account",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Informational","N/A","N/A",/blog/how-to-recover-disabled-meta-ad-account,P0
+"disabled Business Manager recovery",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Transactional","N/A","N/A",/services/disabled-ad-account-recovery,P0
 "Facebook ad account disabled fix India",IN,en,"N/A — connect GSC/Keyword Planner","N/A","Transactional","N/A","N/A",/services/disabled-ad-account-recovery,P0
+"how to recover a disabled Meta ad account",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Informational","N/A","N/A",/blog/how-to-recover-disabled-meta-ad-account,P0
 "Meta rejected ads approval service",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Transactional","N/A","N/A",/services/meta-rejected-ad-approval,P0
+"Facebook rejected ads fix",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Transactional","N/A","N/A",/services/meta-rejected-ad-approval,P0
 "why Facebook ads get rejected",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Informational","N/A","N/A",/blog/why-facebook-ads-get-rejected,P0
 "Meta ad policy compliance checklist",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Informational","N/A","N/A",/guides/meta-ad-policy-compliance-checklist,P1
+"safe Meta Ads scaling without bans",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/services/safe-meta-ads-scaling,P0
+"Advantage+ CBO ABO Meta Ads scaling",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/services/safe-meta-ads-scaling,P1
+"edge bot filtering Meta Ads",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/industries/black-hat-world-meta-ads,P1
+"click fraud shielding Facebook Ads",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/industries/black-hat-world-meta-ads,P1
 "Meta Pixel purchase event not firing",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Informational","N/A","N/A",/blog/meta-pixel-purchase-event-not-firing,P0
 "Meta Conversions API setup guide",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Informational","N/A","N/A",/blog/meta-conversions-api-setup-guide,P0
 "Server CAPI setup service India",IN,en,"N/A — connect GSC/Keyword Planner","N/A","Transactional","N/A","N/A",/services/server-capi-setup,P0
+"Meta CAPI event_id deduplication setup",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/services/server-capi-setup,P1
+"Event Match Quality EMQ 9 optimization",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/services/server-capi-setup,P1
 "Razorpay UPI closed tab CAPI tracking",IN,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/services/server-capi-setup,P1
+"Stripe Shopify Meta CAPI tracking",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Informational","N/A","N/A",/blog/meta-ads-tracking-stripe-and-shopify,P0
+"Cashfree Meta Pixel purchase webhook",IN,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/services/server-capi-setup,P2
 "Lead Generation Meta Ads service India",IN,en,"N/A — connect GSC/Keyword Planner","N/A","Transactional","N/A","N/A",/services/sales-leads,P0
+"WhatsApp lead automation Meta Ads CRM",IN,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/services/sales-leads,P1
 "Sales Generation Meta Ads service",IN,en,"N/A — connect GSC/Keyword Planner","N/A","Transactional","N/A","N/A",/services/sales-generation-services,P0
+"Hinglish UGC ad scripts Meta Ads",IN,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/services/sales-generation-services,P1
+"mobile CRO landing page design India",IN,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/services/sales-leads,P1
+"Facebook Ads lead generation strategy",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Informational","N/A","N/A",/blog/facebook-ads-lead-generation-strategy,P0
+"Google Ads vs Meta Ads for businesses",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Informational","N/A","N/A",/blog/google-ads-vs-meta-ads-for-businesses,P1
 "ecommerce D2C Meta Ads ROAS scaling",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/industries/ecommerce-roas-scaling,P1
-"how to improve Meta Ads ROAS",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Informational","N/A","N/A",/tools/roas-scaling-calculator,P1
+"how to improve Meta Ads ROAS",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Informational","N/A","N/A",/blog/how-to-improve-meta-ads-roas,P0
 "Meta Ads course in Hindi",IN,hi/en,"N/A — connect GSC/Keyword Planner","N/A","Transactional","N/A","N/A",/courses,P0
 "Facebook Ads course Hindi 999",IN,hi/en,"N/A — connect GSC/Keyword Planner","N/A","Transactional","N/A","N/A",/courses/meta-ads-mastery-bootcamp,P0
+"website cloaking course Hindi",IN,hi/en,"N/A — connect GSC/Keyword Planner","N/A","Transactional","N/A","N/A",/courses,P1
 "Meta Ads course in Hindi guide",IN,hi/en,"N/A — connect GSC/Keyword Planner","N/A","Informational","N/A","N/A",/blog/meta-ads-course-in-hindi-guide,P1
-"Meta and Google Ads management India",IN,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/services,P1
 "Ayurvedic Meta Ads compliance India",IN,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/industries/ayurvedic-meta-ads,P1
 "Nutra Meta Ads approval",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/industries/nutra-meta-ads,P1
+"Sexual wellness Meta Ads compliant",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/industries/adult-wellness-meta-ads,P1
+"Adult toys D2C Meta Ads compliance",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/industries/adult-wellness-meta-ads,P2
 "Medical clinic Meta Ads India",IN,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/industries/medical-healthcare-meta-ads,P1
 "Real Estate Meta Ads lead generation",IN,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/industries/real-estate-meta-ads,P1
 "B2B branding and Meta lead generation",Global,en,"N/A — connect GSC/Keyword Planner","N/A","Commercial","N/A","N/A",/services/b2b-brand-marketing,P1

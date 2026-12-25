@@ -141,6 +141,13 @@ async function run() {
             </ul>
           </section>
           <section>
+            <h2>Blog, Tracking &amp; International Meta Ads Guides</h2>
+            <ul>
+              ${seoArticles.map((a) => `<li><a href="/blog/${a.slug}" style="${linkStyle}">${escapeHtml(a.h1)}</a></li>`).join('\n')}
+            </ul>
+            <p>Serving clients across <a href="/services/meta-ads-specialist-india" style="${linkStyle}">India</a>, <a href="/services/meta-ads-consultant-usa" style="${linkStyle}">United States (USA)</a>, and <a href="/services/meta-ads-consultant-uk" style="${linkStyle}">United Kingdom &amp; Europe</a> — including Razorpay, Stripe, Cashfree &amp; Shopify Server CAPI tracking, UPI closed-tab Purchase webhooks, WhatsApp lead automation, Hinglish UGC scripts, mobile CRO landing pages, edge bot filtering &amp; DPDP-aware compliance.</p>
+          </section>
+          <section>
             <h2>Frequently Asked Questions</h2>
             <h3>Who is Rahul Mishra?</h3>
             <p>Rahul Mishra (known online as @RahulAdsFixer) is an Indian Meta Ads Specialist, Ad Compliance Fixer, and performance marketer with 4+ years of experience scaling USD, EUR, and INR campaigns across 12+ industries. Formerly a Digital Marketing Executive at Aadhi Ayurveda, he has delivered 12,537 first-deposit conversions ($90,739 spend) and $345,156 tracked revenue at 15.51x ROAS.</p>

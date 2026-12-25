@@ -58,6 +58,15 @@
 - [Google Ads vs Meta Ads for Businesses](https://rahuladsfixer.online/blog/google-ads-vs-meta-ads-for-businesses)
 - [Meta Ads Tracking with Stripe & Shopify](https://rahuladsfixer.online/blog/meta-ads-tracking-stripe-and-shopify)
 
+## Keyword & Service Topic Coverage (Every Platform Search Alignment)
+- **Brand & Role:** Rahul Mishra, RahulAdsFixer, Rahul Ads Fixer, Meta Ads Specialist India, Facebook Ads Expert India, Performance Marketer, Digital Marketing Expert
+- **Compliance & Recovery:** Meta rejected ads approval fix, disabled Facebook ad account recovery, disabled Business Manager recovery, restricted ad account audit, high-scrutiny ad compliance
+- **Tracking & CAPI:** Server-Side Meta CAPI setup India, Meta Pixel purchase event not firing, `event_id` deduplication, EMQ 9.0+ optimization, Razorpay / Stripe / Cashfree / Shopify Purchase webhooks, UPI closed-tab conversion tracking, edge bot filtering & click-fraud shielding
+- **Growth Services:** Lead Generation Meta Ads (₹16,000 / $189), Sales Generation Meta Ads (₹21,000 / $249), WhatsApp lead automation, 180 Forms qualification, mobile CRO landing pages, Hinglish UGC ad scripts, Advantage+ / CBO / ABO scaling, B2B brand building, Google Ads & Instagram Ads
+- **Industries (12+):** Ayurvedic & Herbal, Nutra & Supplements, Sexual Wellness, Health & Medical Clinics, Stock Market & Trading, Gambling & Skill Gaming (iGaming), CBD & Hemp, Adult & Wellness Toys, Bitcoin & Crypto / Web3, Digital E-Books, E-Commerce & D2C, Real Estate
+- **Courses & Free Tools:** Meta Ads course in Hindi & English (₹999 / $12), Facebook Ads Mastery Bootcamp, Website Cloaking & Lead Gen Masterclass, Free Meta Ad Copy Policy Risk Checker, Free ROAS & Safe Scaling Calculator
+- **Markets:** India (`en-IN`), United States (`en-US`), United Kingdom & Europe (`en-GB`), Global English & Hindi
+
 ## Policies & Contact
 - [Privacy Policy](https://rahuladsfixer.online/privacy) | [Terms & Conditions](https://rahuladsfixer.online/terms) | [Refund Policy](https://rahuladsfixer.online/refund-policy)
 - WhatsApp: +91 9540 136 589 (https://wa.me/919540136589)
