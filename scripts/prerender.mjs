@@ -93,9 +93,9 @@ async function run() {
         <main style="${wrapStyle}">
           <section>
             <img src="/media/rahul-avatar-600.jpg" alt="Rahul Mishra (RahulAdsFixer) — Meta Ads Specialist" width="140" height="140" style="border-radius:9999px" />
-            <h1>Rahul Mishra (RahulAdsFixer) — Meta Ads Specialist &amp; Disabled Ad Account Recovery</h1>
+            <h1>RahulAdsFixer — Meta Ads Management, Account Recovery, Server CAPI &amp; Regulated-Industry SEO</h1>
             <p>${escapeHtml(rahulProfile.heroSummary)}</p>
-            <p><strong>Rahul Mishra</strong> (known online as <strong>RahulAdsFixer</strong> / <strong>Rahul Ads Fixer</strong>) is an Indian Meta Ads Specialist, Ad Compliance Fixer, and performance marketer with 4+ years of experience (ex-Aadhi Ayurveda) managing USD, EUR, and INR campaigns across 12+ industries.</p>
+            <p><strong>RahulAdsFixer</strong> (founded by <strong>Rahul Mishra</strong>) is a commercial Meta Ads compliance, Server-Side CAPI tracking, and regulated-industry SEO consultancy serving businesses in India, the United States, the United Kingdom, and Europe across 12+ industries.</p>
             <ul>
               ${rahulProfile.aboutStats.map((s) => `<li><strong>${escapeHtml(s.value)}</strong> — ${escapeHtml(s.label)}: ${escapeHtml(s.sub)}</li>`).join('\n')}
             </ul>

@@ -92,29 +92,32 @@ const personEntity = {
 const websiteEntity = {
   '@type': 'WebSite',
   '@id': `${SITE_URL}/#website`,
-  name: 'Rahul Mishra · RahulAdsFixer',
-  alternateName: ['RahulAdsFixer', 'Rahul Mishra'],
+  name: 'RahulAdsFixer',
+  alternateName: ['Rahul Ads Fixer', 'Rahul Mishra · RahulAdsFixer'],
   url: `${SITE_URL}/`,
   inLanguage: 'en',
-  publisher: { '@id': `${SITE_URL}/#person` },
+  publisher: { '@id': `${SITE_URL}/#service` },
 };
 
 const areaServedEntities = [
   { '@type': 'Country', name: 'India' },
   { '@type': 'Country', name: 'United States' },
+  { '@type': 'Country', name: 'United Kingdom' },
   { '@type': 'Place', name: 'Europe' },
 ];
 
 const professionalServiceEntity = {
   '@type': 'ProfessionalService',
   '@id': `${SITE_URL}/#service`,
-  name: 'RahulAdsFixer — Meta Ads Compliance & Performance Scaling',
+  name: 'RahulAdsFixer — Meta Ads Compliance, Recovery & SEO Consultancy',
+  alternateName: ['Rahul Ads Fixer', 'RahulAdsFixer Agency'],
   url: SITE_URL,
   image: DEFAULT_OG_IMAGE,
   priceRange: '₹999 - ₹21,000 / $12 - $249',
   telephone: rahulProfile.phone,
   email: rahulProfile.email,
   areaServed: areaServedEntities,
+  founder: { '@id': `${SITE_URL}/#person` },
   provider: { '@id': `${SITE_URL}/#person` },
 };
 
@@ -123,27 +126,27 @@ export function resolveRouteMeta(pathname: string): ResolvedSeoMeta {
 
   if (clean === '/') {
     return {
-      title: 'Rahul Mishra (RahulAdsFixer) | Meta Ads & Digital Marketing',
+      title: 'RahulAdsFixer — Meta Ads Agency, Compliance & SEO Services',
       description:
-        'Rahul Mishra (RahulAdsFixer): Meta Ads Specialist fixing rejected ads, disabled ad accounts, Server CAPI & D2C ROAS scaling (15.51x) in IN, US & EU.',
+        'RahulAdsFixer by Rahul Mishra: Meta Ads management, rejected ad fixes, disabled account recovery, Server CAPI & regulated-industry SEO in IN, US & EU.',
       canonical: `${SITE_URL}/`,
-      ogType: 'profile',
+      ogType: 'website',
       ogImage: DEFAULT_OG_IMAGE,
       jsonLd: {
         '@context': 'https://schema.org',
         '@graph': [
-          personEntity,
           websiteEntity,
           professionalServiceEntity,
+          personEntity,
           {
-            '@type': 'ProfilePage',
-            '@id': `${SITE_URL}/#profilepage`,
+            '@type': 'WebPage',
+            '@id': `${SITE_URL}/#webpage`,
             url: `${SITE_URL}/`,
-            name: 'Rahul Mishra (RahulAdsFixer) | Meta Ads & Digital Marketing',
+            name: 'RahulAdsFixer — Meta Ads Agency, Compliance & SEO Services',
             isPartOf: { '@id': `${SITE_URL}/#website` },
-            mainEntity: { '@id': `${SITE_URL}/#person` },
-            dateCreated: '2026-12-21T00:00:00Z',
-            dateModified: '2026-12-24T00:00:00Z',
+            about: { '@id': `${SITE_URL}/#service` },
+            datePublished: '2026-12-21T00:00:00Z',
+            dateModified: '2026-12-25T00:00:00Z',
           },
         ],
       },
@@ -742,7 +745,7 @@ export function applyDocumentSeo(pathname: string): void {
   };
 
   setMeta('meta[name="description"]', 'name', 'description', meta.description);
-  setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'Rahul Mishra · RahulAdsFixer');
+  setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'RahulAdsFixer · Meta Ads & SEO Consultancy');
   setMeta('meta[property="og:title"]', 'property', 'og:title', meta.title);
   setMeta('meta[property="og:description"]', 'property', 'og:description', meta.description);
   setMeta('meta[property="og:url"]', 'property', 'og:url', meta.canonical);

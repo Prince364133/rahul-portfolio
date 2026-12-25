@@ -1,9 +1,9 @@
-# Rahul Mishra (@RahulAdsFixer)
+# RahulAdsFixer — Meta Ads Compliance, Server CAPI & SEO Consultancy
 
-> Rahul Mishra (Rahul Ads Fixer) is an Indian Meta Ads Specialist, Ad Compliance Fixer, and performance marketer with 4+ years experience (ex-Aadhi Ayurveda) approving Meta-rejected ads, recovering disabled ad accounts, configuring Server-Side Meta CAPI, and scaling Lead & Sales campaigns across INR, USD, and EUR markets (12,537 FTDs @ $7.24 CPA & 15.51x ROAS).
+> RahulAdsFixer (founded by Rahul Mishra) is a commercial Meta Ads management, ad compliance, disabled account recovery, Server-Side CAPI tracking, and regulated-industry SEO consultancy serving India, the United States, the United Kingdom, and Europe (12,537 FTDs @ $7.24 CPA & 15.51x peak ROAS).
 
 ## Core Pages & Machine-Readable Specs
-- [Home](https://rahuladsfixer.online/): Portfolio overview, verified ad manager screenshots, Services & Courses sections
+- [Home](https://rahuladsfixer.online/): Commercial service hub, verified ad manager proofs, Services, Industries & Masterclass Courses
 - [Services Spec (Markdown)](https://rahuladsfixer.online/services.md): Complete services, Server CAPI & 10+ vertical breakdown
 - [Pricing & Packages (Markdown)](https://rahuladsfixer.online/pricing.md): Lead Gen (₹16,000), Sales Gen (₹21,000), and ₹999 Masterclass pricing
 - [AI Catalog JSON](https://rahuladsfixer.online/.well-known/ai-catalog.json): Full machine-readable index of all site URLs
