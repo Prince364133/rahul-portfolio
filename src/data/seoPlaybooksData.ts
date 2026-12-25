@@ -36,7 +36,7 @@ export const servicePlaybooks: ServicePlaybookPage[] = [
     slug: 'meta-ads-consultant-usa',
     titleTag: 'Meta Ads Consultant USA (USD) | RahulAdsFixer',
     metaDescription:
-      'Hire Rahul Mishra (RahulAdsFixer) for US Meta Ads scaling, disabled ad account recovery & Server CAPI. Proven $90,739 US spend (12,537 FTDs @ $7.24 CPA).',
+      'US Meta Ads consultant Rahul Mishra (RahulAdsFixer) for disabled ad recovery, Server CAPI & scaling. Proven $90,739 spend (12,537 FTDs @ $7.24 CPA).',
     h1: 'Meta Ads Consultant for US Businesses & D2C Brands',
     eyebrow: 'United States · USD Billing · Remote Senior Consultant',
     heroSub:

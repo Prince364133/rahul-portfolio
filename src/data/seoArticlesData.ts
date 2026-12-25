@@ -22,7 +22,7 @@ export const seoArticles: SeoArticle[] = [
     primaryKeyword: 'why Facebook ads get rejected',
     titleTag: 'Why Facebook Ads Get Rejected (2026 Fixes) | RahulAdsFixer',
     metaDescription:
-      'Discover why Meta & Facebook ads get rejected in 2026—personal attributes, health/finance claims & landing mismatches—and how to fix triggers cleanly.',
+      'Why Facebook & Meta ads get rejected in 2026: personal attributes, health/finance claims & landing mismatches—plus safe fixes.',
     h1: 'Why Facebook & Meta Ads Get Rejected in 2026 (And How to Fix Every Trigger)',
     publishedDate: '2026-12-24',
     updatedDate: '2026-12-24',

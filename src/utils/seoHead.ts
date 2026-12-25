@@ -125,7 +125,7 @@ export function resolveRouteMeta(pathname: string): ResolvedSeoMeta {
     return {
       title: 'Rahul Mishra (RahulAdsFixer) | Meta Ads & Digital Marketing',
       description:
-        'Rahul Mishra (Rahul Ads Fixer) fixes rejected Meta ads, recovers disabled ad accounts, and scales Server CAPI & D2C campaigns (15.51x ROAS) in IN, US & EU.',
+        'Rahul Mishra (RahulAdsFixer): Meta Ads Specialist fixing rejected ads, disabled ad accounts, Server CAPI & D2C ROAS scaling (15.51x) in IN, US & EU.',
       canonical: `${SITE_URL}/`,
       ogType: 'profile',
       ogImage: DEFAULT_OG_IMAGE,
@@ -154,7 +154,7 @@ export function resolveRouteMeta(pathname: string): ResolvedSeoMeta {
     return {
       title: 'Meta Ads Lead & Sales Services India | RahulAdsFixer',
       description:
-        'Lead Generation (₹16K) & Sales Generation (₹21K) Meta Ads services in India. Includes Server CAPI setup, CRO funnels, Hinglish ads & compliance audits.',
+        'Lead Gen (₹16K) & Sales Gen (₹21K) Meta Ads services in India with Server CAPI, CRO funnels, Hinglish creatives & compliance audits.',
       canonical: `${SITE_URL}/services`,
       ogImage: `${SITE_URL}/media/proof/roas-345k-dashboard.webp`,
       jsonLd: {
@@ -275,7 +275,7 @@ export function resolveRouteMeta(pathname: string): ResolvedSeoMeta {
         : 'Meta Ads Course in Hindi & English (₹999) | RahulAdsFixer',
       description: isDetail
         ? 'Full 10-module syllabus for our ₹999 Meta Ads course in Hindi & English: ad approvals, Server CAPI, lead generation & safe scaling.'
-        : '6-hour Meta Ads course in Hindi & English (₹999): Website cloaking, ad approvals, Server CAPI, Lead & Sales Generation across 10 modules. Lifetime access.',
+        : '6-hour Meta Ads course in Hindi & English (₹999): ad approvals, Server CAPI, Lead & Sales Generation across 10 modules. Lifetime access.',
       canonical: `${SITE_URL}${clean}`,
       ogImage: DEFAULT_OG_IMAGE,
       jsonLd: {
@@ -349,7 +349,7 @@ export function resolveRouteMeta(pathname: string): ResolvedSeoMeta {
     return {
       title: 'Meta Ads Blog & Technical Guides | RahulAdsFixer',
       description:
-        'Evidence-backed guides by Rahul Mishra (@RahulAdsFixer) on rejected Meta ad fixes, disabled ad account recovery, Server-Side CAPI & Hindi Meta Ads training.',
+        'Meta Ads guides by Rahul Mishra (@RahulAdsFixer) on rejected ad fixes, disabled account recovery, Server CAPI & Hindi Meta Ads.',
       canonical: `${SITE_URL}/blog`,
       ogImage: DEFAULT_OG_IMAGE,
       jsonLd: {
