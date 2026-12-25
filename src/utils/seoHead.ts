@@ -216,7 +216,7 @@ export function resolveRouteMeta(pathname: string): ResolvedSeoMeta {
         : 'Sales Generation Meta Ads Service (₹21,000) | RahulAdsFixer',
       description: isLead
         ? 'Done-for-you Lead Generation Meta Ads service India (₹16,000/$189). Includes Server CAPI setup, 180 Forms, CRO lead pages & WhatsApp CRM sync.'
-        : 'All-in-one Sales Generation Meta Ads & Server CAPI setup service (₹21,000/$249). Razorpay & Shopify Purchase webhooks, CRO storefronts & Hinglish UGC ads.',
+        : 'Sales Generation Meta Ads & Server CAPI setup (₹21,000/$249). Razorpay & Shopify Purchase webhooks, CRO storefronts & Hinglish UGC ads.',
       canonical: `${SITE_URL}/services/${matchedPkg.slug}`,
       ogImage: isLead
         ? `${SITE_URL}/media/proof/eu-leads-256.webp`
@@ -274,7 +274,7 @@ export function resolveRouteMeta(pathname: string): ResolvedSeoMeta {
         ? 'Facebook Ads Mastery Bootcamp India (₹999) | RahulAdsFixer'
         : 'Meta Ads Course in Hindi & English (₹999) | RahulAdsFixer',
       description: isDetail
-        ? 'Full 10-module syllabus for our ₹999 website cloaking & lead generation course in Hindi & English. Master ad approvals, Server CAPI & Facebook Ads scaling.'
+        ? 'Full 10-module syllabus for our ₹999 Meta Ads course in Hindi & English: ad approvals, Server CAPI, lead generation & safe scaling.'
         : '6-hour Meta Ads course in Hindi & English (₹999): Website cloaking, ad approvals, Server CAPI, Lead & Sales Generation across 10 modules. Lifetime access.',
       canonical: `${SITE_URL}${clean}`,
       ogImage: DEFAULT_OG_IMAGE,
