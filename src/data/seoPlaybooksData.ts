@@ -234,7 +234,7 @@ export const servicePlaybooks: ServicePlaybookPage[] = [
     titleTag: 'Server CAPI Setup Service India (Meta) | RahulAdsFixer',
     metaDescription:
       'Server-side Meta CAPI setup service in India with event_id deduplication, EMQ 9.0+, Cloudflare CNAME & Razorpay/Shopify S2S Purchase webhooks.',
-    h1: 'Server-Side Meta CAPI Setup & Tracking Engineering',
+    h1: 'Meta Pixel & Server-Side CAPI Setup Service',
     eyebrow: 'Technical Tracking · EMQ 9.0+ · S2S Webhooks',
     heroSub:
       'Browser pixels lose 30–50% of conversions to iOS privacy, ad blockers, and UPI closed-tab redirects. I engineer first-party Cloudflare CNAME routing, dual Browser + Server CAPI deduplication (event_id), and Razorpay/Stripe/Shopify S2S Purchase webhooks so every lead and sale trains Meta accurately.',
@@ -295,7 +295,7 @@ export const servicePlaybooks: ServicePlaybookPage[] = [
     titleTag: 'Meta Rejected Ad Approval Service | RahulAdsFixer',
     metaDescription:
       'Get Meta-rejected Facebook & Instagram ads approved without losing conversion intent. Compliant copy, creatives & landing bridges by RahulAdsFixer.',
-    h1: 'Meta Rejected Ad Approval & Compliance Fixing',
+    h1: 'Facebook & Meta Rejected Ads Approval Service',
     eyebrow: 'Service 01 · RahulAdsFixer Specialty',
     heroSub:
       'When automated Meta policy bots reject winning ads or throttle reach, generic copy edits fail. I audit ad text, creative frames, domain trust, and landing page compliance so rejected ads pass review cleanly.',
@@ -355,7 +355,7 @@ export const servicePlaybooks: ServicePlaybookPage[] = [
     titleTag: 'Disabled Meta Ad Account Recovery | RahulAdsFixer',
     metaDescription:
       'Recover restricted Meta Business Managers and disabled Facebook ad accounts with structured audits, asset cleanup, and compliant appeal workflows.',
-    h1: 'Disabled Meta Ad Account & Business Manager Recovery',
+    h1: 'Disabled Facebook & Meta Ad Account Recovery Service',
     eyebrow: 'Service 02 · Account Restoration',
     heroSub:
       'Recovering a disabled ad account takes more than clicking "Request Review." I clean violating assets, fix BM verification gaps, and structure resilient ad-account setups so campaigns resume safely.',
@@ -455,7 +455,7 @@ export const servicePlaybooks: ServicePlaybookPage[] = [
     titleTag: 'B2B Branding & Performance Marketing | RahulAdsFixer',
     metaDescription:
       'End-to-end B2B company branding, high-converting landing pages, Meta lead funnels & WhatsApp automation to turn ad clicks into booked calls.',
-    h1: 'B2B Brand Building, Funnels & WhatsApp Automation',
+    h1: 'B2B Lead Generation, Branding & WhatsApp Automation',
     eyebrow: 'Service 04 · Brand & Lead Infrastructure',
     heroSub:
       'Ads only scale when the brand and landing funnel convert. I combine B2B positioning, custom conversion web pages, AI creative production, and automated WhatsApp follow-ups.',
