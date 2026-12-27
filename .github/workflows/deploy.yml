@@ -40,3 +40,15 @@ jobs:
           wranglerVersion: '4.176.1'
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Sync 180pay Secrets to Cloudflare Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PAY_180_CLIENT_ID: ${{ secrets.PAY_180_CLIENT_ID }}
+          PAY_180_CLIENT_SECRET: ${{ secrets.PAY_180_CLIENT_SECRET }}
+          PAY_180_WEBHOOK_SECRET: ${{ secrets.PAY_180_WEBHOOK_SECRET }}
+        run: |
+          printf '%s' "$PAY_180_CLIENT_ID" | npx wrangler@4.176.1 secret put PAY_180_CLIENT_ID
+          printf '%s' "$PAY_180_CLIENT_SECRET" | npx wrangler@4.176.1 secret put PAY_180_CLIENT_SECRET
+          printf '%s' "$PAY_180_WEBHOOK_SECRET" | npx wrangler@4.176.1 secret put PAY_180_WEBHOOK_SECRET

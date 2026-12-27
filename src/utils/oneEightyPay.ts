@@ -4,7 +4,6 @@ export interface OneEightyPayOptions {
   currency?: 'INR' | 'USD';
   planCode: string;
   description?: string;
-  sessionId?: string;
   customerName?: string;
   customerEmail?: string;
   customerPhone?: string;
@@ -59,21 +58,55 @@ export function load180PaySdk(): Promise<Window['OneEighty'] | null> {
   return sdkPromise;
 }
 
-/**
- * Note: Do NOT create checkout sessions through 180trafficdirector.pro here —
- * that routes transactions into 180trafficdirector's project instead of Rahul's
- * 180pay app (180_client_24ace606cb5befa84a57f1fd55dd7e8c).
- */
-export async function launch180PayPopup(opts: OneEightyPayOptions): Promise<void> {
-  const sdk = await load180PaySdk();
-  const metadata = {
-    source: 'rahuladsfixer.online',
-    planCode: opts.planCode,
-    customerName: opts.customerName || '',
-    customerEmail: opts.customerEmail || '',
-    customerPhone: opts.customerPhone || '',
-    notes: opts.notes || '',
+async function createVerifiedServerSession(opts: OneEightyPayOptions): Promise<{
+  sessionId: string;
+  checkoutUrl: string;
+}> {
+  const res = await fetch('/api/pay/checkout/sessions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      amount: Math.round(opts.amount),
+      currency: opts.currency || 'INR',
+      title: opts.title,
+      description: opts.description || 'RahulAdsFixer',
+      planCode: opts.planCode,
+      customerName: opts.customerName || '',
+      customerEmail: opts.customerEmail || '',
+      customerPhone: opts.customerPhone || '',
+      notes: opts.notes || '',
+      returnUrl: window.location.href,
+      cancelUrl: window.location.href,
+    }),
+  });
+
+  const data = (await res.json().catch(() => ({}))) as {
+    success?: boolean;
+    sessionId?: string;
+    checkoutUrl?: string;
+    error?: string;
   };
+
+  if (!res.ok || !data.success || !data.sessionId) {
+    throw new Error(
+      data.error || 'Could not create a verified 180pay payment session. Please try again.'
+    );
+  }
+
+  return {
+    sessionId: data.sessionId,
+    checkoutUrl:
+      data.checkoutUrl ||
+      `${PAY_SERVER_URL}/checkout/${encodeURIComponent(data.sessionId)}`,
+  };
+}
+
+export async function launch180PayPopup(opts: OneEightyPayOptions): Promise<void> {
+  // Always create a REAL server-side session signed by our Cloudflare Worker secrets
+  const [{ sessionId, checkoutUrl }, sdk] = await Promise.all([
+    createVerifiedServerSession(opts),
+    load180PaySdk(),
+  ]);
 
   if (sdk?.pay?.checkout) {
     try {
@@ -84,8 +117,8 @@ export async function launch180PayPopup(opts: OneEightyPayOptions): Promise<void
 
     await sdk.pay.checkout({
       environment: 'production',
-      sessionId: opts.sessionId, // omit to let SDK generate a fresh cs_* production session
-      amount: opts.amount,
+      sessionId,
+      amount: Math.round(opts.amount),
       currency: opts.currency || 'INR',
       title: opts.title,
       planCode: opts.planCode,
@@ -98,7 +131,6 @@ export async function launch180PayPopup(opts: OneEightyPayOptions): Promise<void
       customerName: opts.customerName,
       customerEmail: opts.customerEmail,
       customerPhone: opts.customerPhone,
-      metadata,
       uxMode: 'popup',
       onSuccess: opts.onSuccess,
       onError: opts.onError,
@@ -107,33 +139,7 @@ export async function launch180PayPopup(opts: OneEightyPayOptions): Promise<void
     return;
   }
 
-  // Fallback popup URL if SDK CDN is unreachable
-  const fallbackSession =
-    opts.sessionId || `cs_raf_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
-  const params = new URLSearchParams({
-    amount: String(opts.amount),
-    currency: (opts.currency || 'INR').toUpperCase(),
-    plan: opts.planCode,
-    title: opts.title,
-    client_id: CLIENT_ID,
-    clientId: CLIENT_ID,
-    app: 'pay',
-    appName: 'RahulAdsFixer',
-    env: 'production',
-    ux_mode: 'popup',
-    returnUrl: window.location.href,
-    cancelUrl: window.location.href,
-    metadata: JSON.stringify(metadata),
-  });
-  if (opts.customerEmail) {
-    params.set('customerEmail', opts.customerEmail);
-    params.set('customer_email', opts.customerEmail);
-  }
-  if (opts.customerPhone) {
-    params.set('customerPhone', opts.customerPhone);
-  }
-  const popupUrl = `${PAY_SERVER_URL}/checkout/${encodeURIComponent(fallbackSession)}?${params.toString()}`;
-  const popup = window.open(popupUrl, '180pay_checkout', 'width=520,height=720');
+  const popup = window.open(checkoutUrl, '180pay_checkout', 'width=520,height=720');
   if (!popup) {
     throw new Error('Popup blocked by browser. Please allow popups and retry.');
   }
