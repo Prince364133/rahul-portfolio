@@ -136,11 +136,13 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
               <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
                 {rahulProfile.aboutStats.map((st) => (
                   <div
-                    className="rounded-xl border border-[#38BDF8]/25 bg-[#090E1A] px-3 py-3 text-center sm:px-4"
+                    className="min-w-0 overflow-hidden rounded-xl border border-[#38BDF8]/25 bg-[#090E1A] px-2.5 py-3 text-center"
                     key={st.label}
                   >
-                    <p className="text-lg font-black text-[#38BDF8] sm:text-2xl">{st.value}</p>
-                    <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-[#CBD5E1]">
+                    <p className="whitespace-nowrap text-base font-black tracking-tight text-[#38BDF8] tabular-nums sm:text-lg lg:text-[1.15rem]">
+                      {st.value}
+                    </p>
+                    <p className="mt-0.5 truncate text-[10px] font-semibold uppercase tracking-[0.05em] text-[#CBD5E1]">
                       {st.label}
                     </p>
                   </div>

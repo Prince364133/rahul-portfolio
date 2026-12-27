@@ -135,23 +135,23 @@ export const AboutSection: React.FC = () => {
             const valColor = ['text-blue-700', 'text-emerald-700', 'text-slate-900', 'text-indigo-700'][idx % 4];
             return (
               <div
-                className="rounded-[24px] border border-slate-200/90 bg-white px-6 py-7 text-center transition-transform duration-300 hover:-translate-y-1 sm:px-5 sm:py-8"
+                className="flex min-w-0 flex-col items-center justify-center overflow-hidden rounded-[24px] border border-slate-200/90 bg-white px-4 py-6 text-center transition-transform duration-300 hover:-translate-y-1 sm:px-5 sm:py-7"
                 key={stat.label}
                 style={{
                   boxShadow:
                     '0 18px 42px rgba(15, 23, 42, 0.08), 0 1px 0 rgba(255, 255, 255, 0.9) inset',
                 }}
               >
-                <p className="label-ui text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400 sm:text-[11px]">
+                <p className="label-ui text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">
                   {stat.label}
                 </p>
                 <p
-                  className={`mt-2.5 font-black leading-none ${valColor}`}
-                  style={{ fontSize: 'clamp(2.25rem, 4vw, 3.25rem)' }}
+                  className={`mt-2 whitespace-nowrap font-black leading-tight tracking-tight tabular-nums ${valColor}`}
+                  style={{ fontSize: 'clamp(1.6rem, 2.3vw, 2.15rem)' }}
                 >
-                  <span className="tabular-nums">{stat.value}</span>
+                  {stat.value}
                 </p>
-                <p className="mt-2.5 text-sm font-medium text-slate-600 sm:text-[15px]">
+                <p className="mt-2 text-xs font-medium leading-snug text-slate-600 sm:text-[13px]">
                   {stat.sub}
                 </p>
               </div>

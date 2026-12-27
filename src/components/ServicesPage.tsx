@@ -468,14 +468,19 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
                 const c = ['text-blue-600', 'text-emerald-700', 'text-slate-900', 'text-indigo-700'][idx % 4];
                 return (
                   <div
-                    className="rounded-[24px] border border-slate-200 bg-white px-6 py-7 text-center shadow-[0_14px_34px_rgba(15,23,42,0.07)]"
+                    className="flex min-w-0 flex-col items-center justify-center overflow-hidden rounded-[24px] border border-slate-200 bg-white px-4 py-6 text-center shadow-[0_14px_34px_rgba(15,23,42,0.07)]"
                     key={st.label}
                   >
-                    <p className="label-ui text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">
+                    <p className="label-ui text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
                       {st.label}
                     </p>
-                    <p className={`mt-2 text-4xl font-black ${c}`}>{st.value}</p>
-                    <p className="mt-2 text-xs font-medium text-slate-600">{st.sub}</p>
+                    <p
+                      className={`mt-2 whitespace-nowrap font-black leading-tight tracking-tight tabular-nums ${c}`}
+                      style={{ fontSize: 'clamp(1.5rem, 2.2vw, 2.05rem)' }}
+                    >
+                      {st.value}
+                    </p>
+                    <p className="mt-2 text-xs font-medium leading-snug text-slate-600">{st.sub}</p>
                   </div>
                 );
               })}
