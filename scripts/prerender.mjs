@@ -436,6 +436,21 @@ async function run() {
   fs.writeFileSync(path.join(distDir, '404.html'), html404, 'utf8');
 
   // Prerender /thank-you (noindex so it stays out of Google Search)
+  const metaPixelHeadScript = `  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1504928951021857');
+  fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->`;
+  const metaPixelNoscript = `<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1504928951021857&ev=PageView&noscript=1" alt="" /></noscript>`;
   const thankYouDir = path.join(distDir, 'thank-you');
   fs.mkdirSync(thankYouDir, { recursive: true });
   const thankYouHtml = baseHtml
@@ -443,7 +458,9 @@ async function run() {
     .replace(
       /<meta\s+name="robots"[\s\S]*?\/>/i,
       '<meta name="robots" content="noindex, nofollow" />'
-    );
+    )
+    .replace('</head>', `${metaPixelHeadScript}\n  </head>`)
+    .replace('<body>', `<body>\n    ${metaPixelNoscript}`);
   fs.writeFileSync(path.join(thankYouDir, 'index.html'), thankYouHtml, 'utf8');
 
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>

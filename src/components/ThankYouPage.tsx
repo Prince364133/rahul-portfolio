@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ArrowLeft, CheckCircle2, MessageCircle, ShieldCheck } from 'lucide-react';
 import { rahulProfile } from '../data/rahulData';
 import { buildWhatsAppHref, trackEvent } from '../utils/analytics';
@@ -7,7 +7,52 @@ interface ThankYouPageProps {
   onNavigate: (path: string) => void;
 }
 
+const META_PIXEL_ID = '1504928951021857';
+
+declare global {
+  interface Window {
+    fbq?: ((...args: unknown[]) => void) & {
+      callMethod?: (...args: unknown[]) => void;
+      queue?: unknown[];
+      loaded?: boolean;
+      version?: string;
+      push?: (...args: unknown[]) => void;
+    };
+    _fbq?: unknown;
+  }
+}
+
 export const ThankYouPage: React.FC<ThankYouPageProps> = ({ onNavigate }) => {
+  // Ensure Meta Pixel fires even on SPA client-side navigation without duplicating full-page load
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.fbq) return;
+    const n = function (...args: unknown[]) {
+      if (n.callMethod) {
+        n.callMethod(...args);
+      } else {
+        n.queue.push(args);
+      }
+    } as NonNullable<Window['fbq']> & { queue: unknown[] };
+    n.push = n;
+    n.loaded = true;
+    n.version = '2.0';
+    n.queue = [];
+    window.fbq = n;
+    if (!window._fbq) window._fbq = n;
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    const firstScript = document.getElementsByTagName('script')[0];
+    if (firstScript?.parentNode) {
+      firstScript.parentNode.insertBefore(script, firstScript);
+    } else {
+      document.head.appendChild(script);
+    }
+
+    window.fbq('init', META_PIXEL_ID);
+    window.fbq('track', 'PageView');
+  }, []);
   const params =
     typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : new URLSearchParams();
   let savedOrder: Record<string, string> = {};
