@@ -8,6 +8,7 @@ export interface OneEightyPayOptions {
   customerEmail?: string;
   customerPhone?: string;
   notes?: string;
+  returnUrl?: string;
   onSuccess?: (payload: Record<string, unknown>) => void;
   onError?: (err: Error) => void;
   onCancel?: () => void;
@@ -75,7 +76,7 @@ async function createVerifiedServerSession(opts: OneEightyPayOptions): Promise<{
       customerEmail: opts.customerEmail || '',
       customerPhone: opts.customerPhone || '',
       notes: opts.notes || '',
-      returnUrl: window.location.href,
+      returnUrl: opts.returnUrl || window.location.href,
       cancelUrl: window.location.href,
     }),
   });
@@ -124,7 +125,7 @@ export async function launch180PayPopup(opts: OneEightyPayOptions): Promise<void
       planCode: opts.planCode,
       description: opts.description,
       payServerUrl: PAY_SERVER_URL,
-      returnUrl: window.location.href,
+      returnUrl: opts.returnUrl || window.location.href,
       cancelUrl: window.location.href,
       clientId: CLIENT_ID,
       appName: 'RahulAdsFixer',

@@ -435,6 +435,17 @@ async function run() {
 `;
   fs.writeFileSync(path.join(distDir, '404.html'), html404, 'utf8');
 
+  // Prerender /thank-you (noindex so it stays out of Google Search)
+  const thankYouDir = path.join(distDir, 'thank-you');
+  fs.mkdirSync(thankYouDir, { recursive: true });
+  const thankYouHtml = baseHtml
+    .replace(/<title>[\s\S]*?<\/title>/i, '<title>Thank You — Payment Confirmed | RahulAdsFixer</title>')
+    .replace(
+      /<meta\s+name="robots"[\s\S]*?\/>/i,
+      '<meta name="robots" content="noindex, nofollow" />'
+    );
+  fs.writeFileSync(path.join(thankYouDir, 'index.html'), thankYouHtml, 'utf8');
+
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">

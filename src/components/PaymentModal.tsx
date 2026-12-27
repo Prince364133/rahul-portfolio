@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, CreditCard, ShieldCheck, X } from 'lucide-react';
-import { rahulProfile } from '../data/rahulData';
-import { buildWhatsAppHref, trackEvent } from '../utils/analytics';
+import { trackEvent } from '../utils/analytics';
 import { launch180PayPopup } from '../utils/oneEightyPay';
 
 export interface PaymentSelection {
@@ -47,7 +46,20 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ selection, onClose }
   const baseAmount = currency === 'INR' ? selection.amountInr : selection.amountUsd;
   const displayAmount = hasSplit && payMode === 'deposit' ? Math.round(baseAmount / 2) : baseAmount;
   const symbol = currency === 'INR' ? '₹' : '$';
-  const waSuccessMessage = `Hi RahulAdsFixer, I have successfully completed payment for "${selection.title}" (${symbol}${displayAmount} ${currency}${hasSplit && payMode === 'deposit' ? ' — 50% start deposit' : ''}).\nName: ${name.trim() || '-'}\nEmail: ${email.trim() || '-'}\nPhone: ${phone.trim() || '-'}\nNote: ${notes.trim() || '-'}`;
+  const thankYouParams = new URLSearchParams({
+    plan: selection.title,
+    amount: String(displayAmount),
+    currency,
+    name: name.trim(),
+    email: email.trim(),
+    phone: phone.trim(),
+    notes: notes.trim(),
+  });
+  const buildThankYouPath = (sessionId?: string) => {
+    const p = new URLSearchParams(thankYouParams);
+    if (sessionId) p.set('session', sessionId);
+    return `/thank-you?${p.toString()}`;
+  };
 
   const handle180Pay = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -78,18 +90,25 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ selection, onClose }
         customerEmail: email.trim(),
         customerPhone: phone.trim(),
         notes: notes.trim(),
-        onSuccess: () => {
-          const waHref = buildWhatsAppHref(rahulProfile.whatsappUrl, waSuccessMessage);
-          setSuccessWaUrl(waHref);
-          setStatusMsg('Payment successful via 180pay! Redirecting you to WhatsApp...');
+        returnUrl: `${window.location.origin}${buildThankYouPath()}`,
+        onSuccess: (payload) => {
+          const sid =
+            typeof payload?.sessionId === 'string'
+              ? payload.sessionId
+              : typeof payload?.session_id === 'string'
+              ? payload.session_id
+              : undefined;
+          const nextUrl = buildThankYouPath(sid);
+          setSuccessWaUrl(nextUrl);
+          setStatusMsg('Payment successful via 180pay! Taking you to your confirmation page...');
           trackEvent('180pay_checkout_success', {
             plan: selection.slug,
             amount: displayAmount,
             currency,
           });
           window.setTimeout(() => {
-            window.location.href = waHref;
-          }, 900);
+            window.location.href = nextUrl;
+          }, 600);
         },
         onError: (err) => {
           setErrorMsg(
@@ -275,9 +294,8 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ selection, onClose }
                   <a
                     className="font-bold underline hover:text-white"
                     href={successWaUrl}
-                    rel="noreferrer noopener"
                   >
-                    Open WhatsApp now →
+                    Go to Thank You page →
                   </a>
                 )}
               </span>

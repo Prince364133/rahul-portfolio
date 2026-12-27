@@ -16,6 +16,7 @@ import { ServicesPage, ServicePackageDetailView } from './components/ServicesPag
 import { CoursesPage, CourseDetailView } from './components/CoursesPage';
 import { ArticlesView } from './components/ArticlesView';
 import { LegalPageView } from './components/LegalPages';
+import { ThankYouPage } from './components/ThankYouPage';
 import { servicePackages } from './data/growthServicesAndCoursesData';
 import { applyDocumentSeo } from './utils/seoHead';
 import { captureUtmParams, trackEvent } from './utils/analytics';
@@ -116,6 +117,7 @@ export const App: React.FC = () => {
   const isPrivacy = pathname === '/privacy';
   const isTerms = pathname === '/terms';
   const isRefund = pathname === '/refund-policy';
+  const isThankYou = pathname === '/thank-you';
   const matchedServicePkg = servicePackages.find((p) => pathname === `/services/${p.slug}`) ?? null;
   const isCustomPage =
     isPolicyTool ||
@@ -128,6 +130,7 @@ export const App: React.FC = () => {
     isPrivacy ||
     isTerms ||
     isRefund ||
+    isThankYou ||
     Boolean(matchedServicePkg);
   const subPage = !isCustomPage && pathname !== '/' ? (
     <SubPageView pathname={pathname} onNavigate={navigate} />
@@ -154,6 +157,7 @@ export const App: React.FC = () => {
         {isPrivacy && <LegalPageView type="privacy" onNavigate={navigate} />}
         {isTerms && <LegalPageView type="terms" onNavigate={navigate} />}
         {isRefund && <LegalPageView type="refund-policy" onNavigate={navigate} />}
+        {isThankYou && <ThankYouPage onNavigate={navigate} />}
         {!isCustomPage && subPage}
         {!isCustomPage && !subPage && (
           <>
