@@ -150,7 +150,7 @@ async function run() {
           <section>
             <h2>Frequently Asked Questions</h2>
             <h3>Who is Rahul Mishra?</h3>
-            <p>Rahul Mishra (known online as @RahulAdsFixer) is an Indian Meta Ads Specialist, Ad Compliance Fixer, and performance marketer with 4+ years of experience scaling USD, EUR, and INR campaigns across 12+ industries. Formerly a Digital Marketing Executive at Aadhi Ayurveda, he has delivered 12,537 first-deposit conversions ($90,739 spend) and $345,156 tracked revenue at 15.51x ROAS.</p>
+            <p>Rahul Mishra (known online as @RahulAdsFixer) is an Indian Meta Ads Specialist, Ad Compliance Fixer, and performance marketer with 6+ of experience scaling USD, EUR, and INR campaigns across 12+ industries. Formerly a Digital Marketing Executive at Aadhi Ayurveda, he has delivered 12,537 first-deposit conversions ($90,739 spend) and $345,156 tracked revenue at 15.51x ROAS.</p>
             <h3>How do I recover a disabled Meta ad account?</h3>
             <p>Recovering a disabled Meta ad account requires Business Manager forensics before submitting any appeal: audit Account Quality, verify domains, fix billing/admin hygiene, remove violating ad sets and flagged destination URLs, submit a concise policy-focused appeal, and build backup asset architecture.</p>
           </section>

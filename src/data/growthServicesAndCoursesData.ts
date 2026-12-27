@@ -497,7 +497,7 @@ export const serviceCapabilityDesks: CapabilityDeskItem[] = [
 export const serviceExecutionPillars = [
   {
     label: '01 · Unit Economics & Scale',
-    text: 'Performance marketing unites policy discipline with aggressive unit economics. Backed by 4+ years across D2C, e-commerce, and B2B brands spanning 12+ industries in USD, EUR & INR—including US lead-gen accounts exceeding $90,739 spend and $345,156 tracked Meta revenue.',
+    text: 'Performance marketing unites policy discipline with aggressive unit economics. Backed by 6+ across D2C, e-commerce, and B2B brands spanning 12+ industries in USD, EUR & INR—including US lead-gen accounts exceeding $90,739 spend and $345,156 tracked Meta revenue.',
   },
   {
     label: '02 · Approvals & Recovery',

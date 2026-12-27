@@ -197,7 +197,7 @@ export const servicePlaybooks: ServicePlaybookPage[] = [
     eyebrow: 'India · US · UK · Europe · Global',
     heroSub:
       'I help Indian D2C brands, B2B companies, and international advertisers across the US, UK, and Europe launch compliant Meta Ads, fix rejected creatives, recover disabled Business Managers, deploy Server-Side CAPI, and scale budgets profitably across INR, USD, and EUR accounts.',
-    proofBadge: '4+ Yrs · 12,537 FTDs · 15.51x Peak ROAS',
+    proofBadge: '6+ · 12,537 FTDs · 15.51x Peak ROAS',
     problemTitle: 'Why Most Meta Ads Freelancers Stall at Scale',
     problemPoints: [
       'Relying on basic Ads Manager clicks without Server-Side Meta CAPI drops 30–50% of UPI and iOS Purchase conversions.',
@@ -359,7 +359,7 @@ export const servicePlaybooks: ServicePlaybookPage[] = [
     eyebrow: 'Service 02 · Account Restoration',
     heroSub:
       'Recovering a disabled ad account takes more than clicking "Request Review." I clean violating assets, fix BM verification gaps, and structure resilient ad-account setups so campaigns resume safely.',
-    proofBadge: '4+ Years High-Compliance Execution',
+    proofBadge: '6+ High-Compliance Execution',
     problemTitle: 'What Triggers Permanent Restriction Loops',
     problemPoints: [
       'Submitting appeals while old rejected ads or flagged domains remain active inside the same ad account.',
@@ -1070,7 +1070,7 @@ export const comparisonVsPage = {
     {
       dimension: 'High-Compliance Niches',
       generic: 'Avoids Nutra, Ayurvedic, Gambling, Crypto, CBD, Medical & Adult Wellness',
-      fixer: '4+ years scaling 12+ strict categories safely across USD, EUR & INR',
+      fixer: '6+ scaling 12+ strict categories safely across USD, EUR & INR',
     },
     {
       dimension: 'Account Safety & Cloaking',

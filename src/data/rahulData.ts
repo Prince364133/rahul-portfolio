@@ -40,11 +40,11 @@ export const rahulProfile = {
   whatsappUrl: 'https://wa.me/919540136589',
   email: 'rahulmishra9540136589@gmail.com',
   heroSummary:
-    'Known as RahulAdsFixer — 4+ years approving Meta-rejected ads, recovering disabled ad accounts, and safely scaling high-compliance & D2C campaigns across USD, EUR, and INR markets.',
+    'Known as RahulAdsFixer — 6+ approving Meta-rejected ads, recovering disabled ad accounts, and safely scaling high-compliance & D2C campaigns across USD, EUR, and INR markets.',
   heroHighlightPrefix: 'I turn restricted & competitive ads into ',
   heroHighlightStrong: 'approved, scalable acquisition engines',
   aboutParagraphs: [
-    "Performance marketing, for me, is where policy mastery meets aggressive unit economics. Known in the industry as RahulAdsFixer, I've spent 4+ years running Meta Ads across D2C, e-commerce, and B2B brands spanning 10+ industries in USD, EUR, and INR markets—including a US lead-gen account exceeding $90,739 in spend.",
+    "Performance marketing, for me, is where policy mastery meets aggressive unit economics. Known in the industry as RahulAdsFixer, I've spent 6+ running Meta Ads across D2C, e-commerce, and B2B brands spanning 10+ industries in USD, EUR, and INR markets—including a US lead-gen account exceeding $90,739 in spend.",
     "Where most campaigns get stuck—rejected ads, disabled ad accounts, and restricted-industry bans—is where I specialize. I re-engineer creatives, funnels, and appeals so Meta approves rejected ads and scales them safely across Nutra, Ayurvedic, Medical, Gambling, Stock Market, CBD, Adult Toys, Bitcoin/Crypto, Blackhat World niches, E-Commerce, Real Estate, and Health.",
     "Alongside performance media buying, I lead B2B branding & company marketing, brand building, landing page web design, AI creative workflows, and WhatsApp lead automation—handling clients directly from audit to scale.",
   ],
@@ -56,7 +56,7 @@ export const rahulProfile = {
     },
     {
       label: 'Experience',
-      value: '4+ Yrs',
+      value: '6+',
       sub: 'USD, EUR & INR across 12+ strict niches',
     },
     {
