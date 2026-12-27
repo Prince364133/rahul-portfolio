@@ -30,7 +30,7 @@ const SDK_URLS = [
 
 const PAY_SERVER_URL = 'https://pay.vaishora.com';
 const PUBLIC_API_BASE = 'https://www.180trafficdirector.pro';
-const CLIENT_ID = '180_client_8ae35dd071736d2b10915c60f5fdd037';
+const CLIENT_ID = '180_client_24ace606cb5befa84a57f1fd55dd7e8c';
 
 let sdkPromise: Promise<Window['OneEighty'] | null> | null = null;
 
@@ -151,6 +151,6 @@ export async function launch180PayPopup(opts: OneEightyPayOptions): Promise<void
   const popupUrl = `${PAY_SERVER_URL}/checkout/${encodeURIComponent(sessionId)}?${params.toString()}`;
   const popup = window.open(popupUrl, '180pay_checkout', 'width=520,height=720');
   if (!popup) {
-    throw new Error('Popup blocked by browser. Please allow popups or complete via WhatsApp.');
+    throw new Error('Popup blocked by browser. Please allow popups and retry.');
   }
 }
