@@ -32,6 +32,7 @@ const personEntity = {
   alternateName: ['RahulAdsFixer', 'Rahul Ads Fixer', '@RahulAdsFixer'],
   jobTitle: 'Meta Ads Specialist & Ad Compliance Fixer',
   url: SITE_URL,
+  sameAs: ['https://www.instagram.com/rahuladsfixer/'],
   image: {
     '@type': 'ImageObject',
     '@id': `${SITE_URL}/#person-image`,
@@ -115,6 +116,7 @@ const professionalServiceEntity = {
   name: 'RahulAdsFixer — Meta Ads Compliance, Recovery & SEO Consultancy',
   alternateName: ['Rahul Ads Fixer', 'RahulAdsFixer Agency'],
   url: SITE_URL,
+  sameAs: ['https://www.instagram.com/rahuladsfixer/'],
   image: DEFAULT_OG_IMAGE,
   priceRange: '₹999 - ₹21,000 / $12 - $249',
   telephone: rahulProfile.phone,
