@@ -32,6 +32,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ selection, onClose }
   const [busy, setBusy] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [successWaUrl, setSuccessWaUrl] = useState<string | null>(null);
 
   useEffect(() => {
     if (!selection) return;
@@ -49,12 +50,13 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ selection, onClose }
   const baseAmount = currency === 'INR' ? selection.amountInr : selection.amountUsd;
   const displayAmount = hasSplit && payMode === 'deposit' ? Math.round(baseAmount / 2) : baseAmount;
   const symbol = currency === 'INR' ? '₹' : '$';
-  const waMessage = `Hi RahulAdsFixer, I want to pay & start "${selection.title}" (${symbol}${displayAmount} ${currency}${hasSplit && payMode === 'deposit' ? ' — 50% start deposit' : ''}).\nName: ${name || '-'}\nEmail: ${email || '-'}\nPhone: ${phone || '-'}\nNote: ${notes || '-'}`;
+  const waSuccessMessage = `Hi RahulAdsFixer, I have successfully completed payment for "${selection.title}" (${symbol}${displayAmount} ${currency}${hasSplit && payMode === 'deposit' ? ' — 50% start deposit' : ''}).\nName: ${name.trim() || '-'}\nEmail: ${email.trim() || '-'}\nPhone: ${phone.trim() || '-'}\nNote: ${notes.trim() || '-'}`;
 
   const handle180Pay = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
     setStatusMsg(null);
+    setSuccessWaUrl(null);
     if (!name.trim() || !phone.trim() || !email.trim()) {
       setErrorMsg('Please enter your Name, WhatsApp/Phone, and Email (required for receipt & access).');
       return;
@@ -91,23 +93,32 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ selection, onClose }
         customerEmail: email.trim(),
         customerPhone: phone.trim(),
         onSuccess: () => {
-          setStatusMsg('Payment received via 180pay! Our team will confirm on WhatsApp shortly.');
-          trackEvent('180pay_checkout_success', { plan: selection.slug });
+          const waHref = buildWhatsAppHref(rahulProfile.whatsappUrl, waSuccessMessage);
+          setSuccessWaUrl(waHref);
+          setStatusMsg('Payment successful via 180pay! Redirecting you to WhatsApp...');
+          trackEvent('180pay_checkout_success', {
+            plan: selection.slug,
+            amount: displayAmount,
+            currency,
+          });
+          window.setTimeout(() => {
+            window.location.href = waHref;
+          }, 900);
         },
         onError: (err) => {
           setErrorMsg(
-            err.message || '180pay popup could not complete. You can confirm directly on WhatsApp below.'
+            err.message || '180pay checkout could not complete. Please try again.'
           );
         },
         onCancel: () => {
-          setStatusMsg('Checkout closed before completion. You can retry or message on WhatsApp.');
+          setStatusMsg('Checkout closed before completion. You can retry anytime.');
         },
       });
     } catch (err) {
       setErrorMsg(
         err instanceof Error
           ? err.message
-          : 'Unable to open 180pay checkout. Please complete via WhatsApp below.'
+          : 'Unable to open 180pay checkout. Please try again.'
       );
     } finally {
       setBusy(false);
@@ -272,7 +283,18 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ selection, onClose }
           {statusMsg && (
             <div className="flex items-start gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-200">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-              <span>{statusMsg}</span>
+              <span>
+                {statusMsg}{' '}
+                {successWaUrl && (
+                  <a
+                    className="font-bold underline hover:text-white"
+                    href={successWaUrl}
+                    rel="noreferrer noopener"
+                  >
+                    Open WhatsApp now →
+                  </a>
+                )}
+              </span>
             </div>
           )}
 
@@ -291,21 +313,6 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ selection, onClose }
               <CreditCard className="h-4 w-4" />
               {busy ? 'Opening 180pay...' : `Pay ${symbol}${displayAmount} via 180pay ↗`}
             </button>
-
-            <a
-              className="flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-2.5 label-ui text-xs uppercase tracking-[0.08em] text-white transition hover:border-[#38BDF8]"
-              href={buildWhatsAppHref(rahulProfile.whatsappUrl, waMessage)}
-              rel="noreferrer noopener"
-              target="_blank"
-              onClick={() =>
-                trackEvent('whatsapp_cta_clicked', {
-                  location: 'payment_modal_fallback',
-                  plan: selection.slug,
-                })
-              }
-            >
-              Or Confirm on WhatsApp ↗
-            </a>
           </div>
         </form>
       </div>
