@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { SiteHeader } from './components/SiteHeader';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
@@ -10,16 +10,37 @@ import { CoursesSection } from './components/CoursesSection';
 import { ProofGallerySection } from './components/ProofGallerySection';
 import { SeoDirectoryBand } from './components/SeoDirectoryBand';
 import { ConnectFooter } from './components/ConnectFooter';
-import { SubPageView } from './components/SubPageView';
-import { ToolsView } from './components/ToolsView';
-import { ServicesPage, ServicePackageDetailView } from './components/ServicesPage';
-import { CoursesPage, CourseDetailView } from './components/CoursesPage';
-import { ArticlesView } from './components/ArticlesView';
-import { LegalPageView } from './components/LegalPages';
-import { ThankYouPage } from './components/ThankYouPage';
 import { servicePackages } from './data/growthServicesAndCoursesData';
 import { applyDocumentSeo } from './utils/seoHead';
 import { captureUtmParams, trackEvent } from './utils/analytics';
+
+const SubPageView = lazy(() =>
+  import('./components/SubPageView').then((m) => ({ default: m.SubPageView }))
+);
+const ToolsView = lazy(() =>
+  import('./components/ToolsView').then((m) => ({ default: m.ToolsView }))
+);
+const ServicesPage = lazy(() =>
+  import('./components/ServicesPage').then((m) => ({ default: m.ServicesPage }))
+);
+const ServicePackageDetailView = lazy(() =>
+  import('./components/ServicesPage').then((m) => ({ default: m.ServicePackageDetailView }))
+);
+const CoursesPage = lazy(() =>
+  import('./components/CoursesPage').then((m) => ({ default: m.CoursesPage }))
+);
+const CourseDetailView = lazy(() =>
+  import('./components/CoursesPage').then((m) => ({ default: m.CourseDetailView }))
+);
+const ArticlesView = lazy(() =>
+  import('./components/ArticlesView').then((m) => ({ default: m.ArticlesView }))
+);
+const LegalPageView = lazy(() =>
+  import('./components/LegalPages').then((m) => ({ default: m.LegalPageView }))
+);
+const ThankYouPage = lazy(() =>
+  import('./components/ThankYouPage').then((m) => ({ default: m.ThankYouPage }))
+);
 
 function normalizePath(p: string): string {
   if (!p || p === '/') return '/';
@@ -140,6 +161,7 @@ export const App: React.FC = () => {
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)]">
       <SiteHeader pathname={pathname} onNavigate={navigate} />
       <main>
+        <Suspense fallback={<div className="min-h-screen bg-[#050810]" />}>
         {isPolicyTool && (
           <ToolsView toolSlug="meta-ad-policy-checker" onNavigate={navigate} />
         )}
@@ -171,6 +193,7 @@ export const App: React.FC = () => {
             <ProofGallerySection />
           </>
         )}
+        </Suspense>
         <SeoDirectoryBand onNavigate={navigate} />
         <ConnectFooter />
       </main>
