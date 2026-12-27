@@ -2,16 +2,21 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Bitcoin,
   BookOpen,
+  Building2,
   CandlestickChart,
   ChevronLeft,
   ChevronRight,
+  Droplets,
   Gamepad2,
   HeartHandshake,
   Leaf,
   Lock,
   ShieldAlert,
+  ShoppingBag,
+  Sparkles,
   Sprout,
   Stethoscope,
+  UserRoundCheck,
 } from 'lucide-react';
 import { rahulProfile } from '../data/rahulData';
 import {
@@ -135,6 +140,56 @@ const BADGE_THEMES: Record<string, BadgeTheme> = {
     tiltDeg: 1.7,
     phase: 6.9,
     Icon: BookOpen,
+  },
+  'ecommerce-d2c': {
+    gradient: 'linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%)',
+    strapColor: '#0284c7',
+    accentHex: '#0369a1',
+    softBg: 'rgba(14, 165, 233, 0.1)',
+    dropPx: 6,
+    tiltDeg: -1.6,
+    phase: 7.5,
+    Icon: ShoppingBag,
+  },
+  'real-estate': {
+    gradient: 'linear-gradient(135deg, #475569 0%, #1e293b 100%)',
+    strapColor: '#334155',
+    accentHex: '#1e293b',
+    softBg: 'rgba(71, 85, 105, 0.1)',
+    dropPx: 18,
+    tiltDeg: 1.4,
+    phase: 8.2,
+    Icon: Building2,
+  },
+  skincare: {
+    gradient: 'linear-gradient(135deg, #14b8a6 0%, #06b6d4 100%)',
+    strapColor: '#0d9488',
+    accentHex: '#0f766e',
+    softBg: 'rgba(20, 184, 166, 0.1)',
+    dropPx: 4,
+    tiltDeg: -1.5,
+    phase: 8.9,
+    Icon: Droplets,
+  },
+  'doctors-clinics': {
+    gradient: 'linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%)',
+    strapColor: '#0369a1',
+    accentHex: '#0369a1',
+    softBg: 'rgba(2, 132, 199, 0.1)',
+    dropPx: 15,
+    tiltDeg: 1.8,
+    phase: 9.6,
+    Icon: UserRoundCheck,
+  },
+  'beauty-products': {
+    gradient: 'linear-gradient(135deg, #f472b6 0%, #e879f9 100%)',
+    strapColor: '#db2777',
+    accentHex: '#c026d3',
+    softBg: 'rgba(232, 121, 249, 0.12)',
+    dropPx: 9,
+    tiltDeg: -1.7,
+    phase: 10.2,
+    Icon: Sparkles,
   },
 };
 
@@ -846,7 +901,7 @@ export const IndustryLanyardRack: React.FC<IndustryLanyardRackProps> = ({
       <div className="mt-8">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <h3 className="label-ui text-xs font-black uppercase tracking-[0.14em] text-[#0F172A]">
-            All 10 Specialized Industries We Work With
+            All {specializedIndustries.length} Specialized Industries We Work With
           </h3>
           <span className="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 label-ui text-[10px] font-bold text-emerald-700">
             2 Service Packs · 50% Upfront · 50% After 15 Days

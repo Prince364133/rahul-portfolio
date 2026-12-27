@@ -166,7 +166,7 @@ async function run() {
           <p>Two all-inclusive growth services with Server-Side Meta CAPI, CRO landing pages, Hinglish creative scripts, and policy compliance audits. 50% upfront · 50% after 15 days.</p>
           ${servicePackages.map((p) => `<section><h2>${escapeHtml(p.name)} — ${escapeHtml(p.priceInr)} (${escapeHtml(p.priceUsd)})</h2><p><strong>${escapeHtml(p.splitNote)}</strong></p><p>${escapeHtml(p.summary)}</p><ul>${p.cardBullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul><p><a href="/services/${p.slug}" style="${linkStyle}">View ${escapeHtml(p.name)} full deliverables →</a></p></section>`).join('')}
           <section>
-            <h2>All 10 Specialized Industries We Work With</h2>
+            <h2>All ${specializedIndustries.length} Specialized Industries We Work With</h2>
             <ul>${specializedIndustries.map((i) => `<li><strong>${escapeHtml(i.name)} (${escapeHtml(i.subtitle)}):</strong> ${escapeHtml(i.description)}</li>`).join('')}</ul>
           </section>
         </main>${sharedFooter}`,

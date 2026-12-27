@@ -197,6 +197,61 @@ export const specializedIndustries: SpecializedIndustryItem[] = [
     recommendedLabel: 'Sales Gen (₹21,000)',
     recommendedSlug: 'sales-generation-services',
   },
+  {
+    id: 'ecommerce-d2c',
+    name: 'E-Commerce & D2C',
+    subtitle: 'Online Stores & Brands',
+    eyebrow: 'CATALOGS · SHOPPING · ROAS',
+    description:
+      'Full-funnel Advantage+ & catalog retargeting, Shopify/Razorpay Server CAPI Purchase webhooks & high-AOV CRO scaling.',
+    chips: ['Advantage+', 'Shopify CAPI', 'High ROAS'],
+    recommendedLabel: 'Sales Gen (₹21,000)',
+    recommendedSlug: 'sales-generation-services',
+  },
+  {
+    id: 'real-estate',
+    name: 'Real Estate',
+    subtitle: 'Projects & Property Leads',
+    eyebrow: 'SITE VISITS · BUYERS · CRM',
+    description:
+      'Qualified buyer & investor lead pipelines, 180 Forms budget filtering, location radius targeting & instant WhatsApp routing.',
+    chips: ['Site Visits', '180 Forms', 'CRM Sync'],
+    recommendedLabel: 'Lead Gen (₹16,000)',
+    recommendedSlug: 'sales-leads',
+  },
+  {
+    id: 'skincare',
+    name: 'Skincare & Derma',
+    subtitle: 'Routine & Treatment D2C',
+    eyebrow: 'SKINCARE · UGC · SAFE CLAIMS',
+    description:
+      'Policy-safe before/after alternatives, ingredient-education UGC hooks & repeat-purchase funnels for skincare brands.',
+    chips: ['UGC Hooks', 'Safe Claims', 'Repeat D2C'],
+    recommendedLabel: 'Sales Gen (₹21,000)',
+    recommendedSlug: 'sales-generation-services',
+  },
+  {
+    id: 'doctors-clinics',
+    name: 'Doctors & Clinics',
+    subtitle: 'Appointments & Local Care',
+    eyebrow: 'PATIENTS · BOOKINGS · LOCAL',
+    description:
+      'Doctor-led trust reels, personal-attribute safe copy, hyper-local radius ads & direct WhatsApp appointment booking desks.',
+    chips: ['Bookings', 'Local Radius', 'Patient Trust'],
+    recommendedLabel: 'Lead Gen (₹16,000)',
+    recommendedSlug: 'sales-leads',
+  },
+  {
+    id: 'beauty-products',
+    name: 'Beauty Products',
+    subtitle: 'Cosmetics & Personal Care',
+    eyebrow: 'BEAUTY · REELS · CATALOGS',
+    description:
+      'Scroll-stopping Reels & creator hooks, bundle AOV offers, dynamic product ads & Purchase CAPI scaling for beauty stores.',
+    chips: ['Reels Ads', 'Bundle AOV', 'S2S CAPI'],
+    recommendedLabel: 'Sales Gen (₹21,000)',
+    recommendedSlug: 'sales-generation-services',
+  },
 ];
 
 export const servicePackages: ServicePackageItem[] = [

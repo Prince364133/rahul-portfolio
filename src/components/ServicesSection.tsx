@@ -228,7 +228,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
         <div className="rm-reveal mt-12">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <h3 className="label-ui text-xs uppercase tracking-[0.16em] text-[#38BDF8]">
-              10 Specialized Industries We Work With
+              {specializedIndustries.length} Specialized Industries We Work With
             </h3>
             <span className="text-xs text-[#94A3B8]">
               2 Service Packs · 50% Upfront · 50% After 15 Days
