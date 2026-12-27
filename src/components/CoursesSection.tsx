@@ -163,6 +163,9 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onNavigate }) =>
               <p className="mt-1.5 text-xs font-medium text-[#BAE6FF]">
                 {masterclassCourse.moduleSummary}
               </p>
+              <p className="mt-1 text-[11px] font-semibold text-emerald-400">
+                ✓ 7-Day Money-Back Guarantee (&lt;20% watched)
+              </p>
 
               <ul className="mt-5 space-y-2.5">
                 {masterclassCourse.passHighlights.map((h) => (

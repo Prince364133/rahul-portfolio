@@ -20,7 +20,7 @@ import {
 } from '../data/growthServicesAndCoursesData';
 import { rahulProfile } from '../data/rahulData';
 import { PaymentModal, PaymentSelection } from './PaymentModal';
-import { trackEvent } from '../utils/analytics';
+import { buildWhatsAppHref, trackEvent } from '../utils/analytics';
 
 interface CoursesPageProps {
   onNavigate: (path: string) => void;
@@ -97,7 +97,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
   const allFaqs = [...masterclassCourse.faqs, ...EXTRA_COURSE_FAQS];
 
   return (
-    <div className="min-h-screen bg-[#050810] pb-28 text-white">
+    <div className="min-h-screen bg-[#050810] pb-32 text-white">
       {/* 1. HIGH-CONVERTING DARK HERO (Rahul's Exact Brand Theme) */}
       <header className="px-5 pb-14 pt-24 sm:px-8 sm:pt-28 md:pb-16 md:pt-32">
         <div className="mx-auto max-w-[1160px]">
@@ -226,6 +226,33 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
                     >
                       Full Syllabus &amp; Terms <ArrowRight className="h-3.5 w-3.5" />
                     </a>
+                    <a
+                      className="text-center text-xs font-medium text-[#94A3B8] hover:text-[#38BDF8]"
+                      href={buildWhatsAppHref(
+                        rahulProfile.whatsappUrl,
+                        'Hi RahulAdsFixer, I have a quick question about the ₹799 ($9) Meta Ads Masterclass.'
+                      )}
+                      rel="noreferrer noopener"
+                      target="_blank"
+                    >
+                      Have a question? Ask on WhatsApp ↗
+                    </a>
+                  </div>
+
+                  {/* What happens right after you pay */}
+                  <div className="mt-5 grid grid-cols-3 gap-2 border-t border-white/10 pt-4 text-center">
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#38BDF8]">Step 1</p>
+                      <p className="mt-0.5 text-[10px] text-[#CBD5E1]">Pay ₹799 ($9) once</p>
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#38BDF8]">Step 2</p>
+                      <p className="mt-0.5 text-[10px] text-[#CBD5E1]">Instant email access</p>
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#38BDF8]">Step 3</p>
+                      <p className="mt-0.5 text-[10px] text-[#CBD5E1]">Watch lifetime</p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -239,20 +266,20 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
                 <AlertTriangle className="h-3.5 w-3.5" /> Sound Familiar?
               </span>
               <h2 className="mt-2 text-2xl font-black leading-tight text-white sm:text-3xl">
-                Subah Ads Manager khola — aur account disabled?
+                Opened Ads Manager — and Your Account Was Disabled?
               </h2>
             </div>
             <div className="space-y-2.5 text-sm leading-relaxed text-[#CBD5E1] lg:col-span-7">
               <p>
-                Campaigns ruk gaye. Leads aur sales zero. Appeal daali — aur generic reply aa gaya:{' '}
+                Campaigns paused. Leads and sales dropped to zero. You appealed — and got the same generic reply:{' '}
                 <strong className="text-white">&ldquo;Doesn&apos;t comply with our Advertising Standards.&rdquo;</strong>
               </p>
               <p>
-                Problem aapki mehnat nahi hai. Problem ye hai ki aaj Meta ka automated system sab scan karta hai —{' '}
+                The issue isn&apos;t your effort — it&apos;s that automated Meta reviews scan everything:{' '}
                 <span className="text-[#7DD3FC]">
-                  copy triggers, image OCR text, landing page disclosures, billing hygiene, scaling speed, aur Server CAPI signals.
+                  copy triggers, image OCR text, landing page disclosures, billing hygiene, scaling speed, and Server CAPI signals.
                 </span>{' '}
-                Is masterclass me wahi complete system step-by-step sikhaya gaya hai.
+                This masterclass teaches the exact checklist in clear English &amp; Hindi.
               </p>
             </div>
           </div>
@@ -649,22 +676,25 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* Sticky Floating Bottom Enroll Bar */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-4 z-40 px-4">
-        <div className="pointer-events-auto mx-auto flex max-w-[660px] flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#38BDF8]/35 bg-[#090E1A]/95 px-5 py-3 shadow-[0_18px_50px_rgba(0,0,0,0.65)] backdrop-blur-md">
-          <div>
-            <p className="text-sm font-black text-white">
-              ₹799 ($9) · Lifetime Masterclass
+      <div
+        className="pointer-events-none fixed inset-x-0 z-40 px-3"
+        style={{ bottom: 'calc(0.85rem + env(safe-area-inset-bottom))' }}
+      >
+        <div className="pointer-events-auto mx-auto flex max-w-[660px] flex-nowrap items-center justify-between gap-2.5 rounded-2xl border border-[#38BDF8]/35 bg-[#090E1A]/95 px-4 py-2.5 shadow-[0_18px_50px_rgba(0,0,0,0.65)] backdrop-blur-md">
+          <div className="min-w-0">
+            <p className="truncate text-sm font-black text-white">
+              ₹799 ($9) · Lifetime
             </p>
-            <p className="text-[11px] font-medium text-[#94A3B8]">
-              6 Hours · 10 Modules · 7-Day Guarantee
+            <p className="truncate text-[11px] font-medium text-[#94A3B8]">
+              10 Modules · 7-Day Guarantee
             </p>
           </div>
           <button
-            className="cursor-pointer rounded-xl bg-[#2563eb] px-5 py-2.5 label-ui text-xs font-bold text-white shadow-md transition hover:bg-[#1d4ed8]"
+            className="min-h-[44px] shrink-0 cursor-pointer whitespace-nowrap rounded-xl bg-[#2563eb] px-4 py-2 label-ui text-xs font-bold text-white shadow-md transition hover:bg-[#1d4ed8]"
             type="button"
             onClick={() => setPaySelection(COURSE_PAY_SELECTION)}
           >
-            Enroll Now (₹799) →
+            Enroll ₹799 →
           </button>
         </div>
       </div>

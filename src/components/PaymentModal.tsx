@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CheckCircle2, CreditCard, ShieldCheck, X } from 'lucide-react';
 import { rahulProfile } from '../data/rahulData';
 import { buildWhatsAppHref, trackEvent } from '../utils/analytics';
@@ -27,23 +27,36 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ selection, onClose }
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [currency, setCurrency] = useState<'INR' | 'USD'>('INR');
+  const [payMode, setPayMode] = useState<'deposit' | 'full'>('deposit');
   const [notes, setNotes] = useState('');
   const [busy, setBusy] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (!selection) return;
+    const onKey = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selection, onClose]);
+
   if (!selection) return null;
 
-  const displayAmount = currency === 'INR' ? selection.amountInr : selection.amountUsd;
+  const hasSplit = Boolean(selection.splitLabel && /50%/.test(selection.splitLabel));
+  const isCourse = selection.slug === 'meta-ads-mastery-bootcamp';
+  const baseAmount = currency === 'INR' ? selection.amountInr : selection.amountUsd;
+  const displayAmount = hasSplit && payMode === 'deposit' ? Math.round(baseAmount / 2) : baseAmount;
   const symbol = currency === 'INR' ? '₹' : '$';
-  const waMessage = `Hi RahulAdsFixer, I want to pay & start "${selection.title}" (${symbol}${displayAmount} ${currency}).\nName: ${name || '-'}\nEmail: ${email || '-'}\nPhone: ${phone || '-'}\nNote: ${notes || '-'}`;
+  const waMessage = `Hi RahulAdsFixer, I want to pay & start "${selection.title}" (${symbol}${displayAmount} ${currency}${hasSplit && payMode === 'deposit' ? ' — 50% start deposit' : ''}).\nName: ${name || '-'}\nEmail: ${email || '-'}\nPhone: ${phone || '-'}\nNote: ${notes || '-'}`;
 
   const handle180Pay = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
     setStatusMsg(null);
-    if (!name.trim() || !phone.trim()) {
-      setErrorMsg('Please enter your Name and WhatsApp/Phone number.');
+    if (!name.trim() || !phone.trim() || !email.trim()) {
+      setErrorMsg('Please enter your Name, WhatsApp/Phone, and Email (required for receipt & access).');
       return;
     }
 
@@ -52,6 +65,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ selection, onClose }
       plan: selection.slug,
       amount: displayAmount,
       currency,
+      mode: hasSplit ? payMode : 'one_time',
     });
 
     try {
@@ -61,7 +75,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ selection, onClose }
         amount: displayAmount,
         currency,
         name: name.trim(),
-        email: email.trim() || rahulProfile.email,
+        email: email.trim(),
         phone: phone.trim(),
         notes: notes.trim(),
       });
@@ -160,6 +174,39 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ selection, onClose }
             </div>
           </div>
 
+          {hasSplit && (
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                className={`cursor-pointer rounded-xl border px-3 py-2 text-left text-xs font-bold transition ${
+                  payMode === 'deposit'
+                    ? 'border-[#38BDF8] bg-[#38BDF8]/15 text-white'
+                    : 'border-white/15 bg-[#050810] text-[#94A3B8]'
+                }`}
+                type="button"
+                onClick={() => setPayMode('deposit')}
+              >
+                50% Start Deposit
+                <span className="mt-0.5 block text-[10px] font-medium text-[#7DD3FC]">
+                  {symbol}{Math.round(baseAmount / 2).toLocaleString()} now · rest Day 15
+                </span>
+              </button>
+              <button
+                className={`cursor-pointer rounded-xl border px-3 py-2 text-left text-xs font-bold transition ${
+                  payMode === 'full'
+                    ? 'border-[#38BDF8] bg-[#38BDF8]/15 text-white'
+                    : 'border-white/15 bg-[#050810] text-[#94A3B8]'
+                }`}
+                type="button"
+                onClick={() => setPayMode('full')}
+              >
+                Pay Full Amount
+                <span className="mt-0.5 block text-[10px] font-medium text-[#94A3B8]">
+                  {symbol}{baseAmount.toLocaleString()} one-time
+                </span>
+              </button>
+            </div>
+          )}
+
           <div>
             <label className="block label-ui text-[10px] uppercase tracking-[0.1em] text-[#CBD5E1]">
               Full Name *
@@ -190,11 +237,12 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ selection, onClose }
             </div>
             <div>
               <label className="block label-ui text-[10px] uppercase tracking-[0.1em] text-[#CBD5E1]">
-                Email
+                Email (for receipt &amp; access) *
               </label>
               <input
                 className="mt-1 w-full rounded-xl border border-white/15 bg-[#050810] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#38BDF8]"
                 placeholder="you@brand.com"
+                required
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -228,7 +276,13 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ selection, onClose }
             </div>
           )}
 
-          <div className="flex flex-col gap-2.5 pt-2">
+          <p className="rounded-xl border border-emerald-400/25 bg-emerald-500/10 px-3 py-2 text-center text-[11px] font-medium text-emerald-200">
+            {isCourse
+              ? '✓ 7-Day Money-Back Guarantee (<20% watched) · Instant Access · UPI / Card / NetBanking'
+              : '✓ 100% your ad account & pixel · Ad spend paid directly to Meta · Remaining 50% after Day 15'}
+          </p>
+
+          <div className="flex flex-col gap-2.5 pt-1">
             <button
               className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#38BDF8] px-6 py-3 label-ui text-xs uppercase tracking-[0.08em] text-[#050810] transition hover:bg-[#7DD3FC] disabled:opacity-60"
               disabled={busy}

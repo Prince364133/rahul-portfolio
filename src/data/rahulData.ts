@@ -40,12 +40,12 @@ export const rahulProfile = {
   whatsappUrl: 'https://wa.me/919540136589',
   email: 'rahulmishra9540136589@gmail.com',
   heroSummary:
-    'Known as RahulAdsFixer — 6+ approving Meta-rejected ads, recovering disabled ad accounts, and safely scaling high-compliance & D2C campaigns across USD, EUR, and INR markets.',
+    'Ads getting rejected, accounts restricted, or leads drying up? RahulAdsFixer brings 6+ years approving Meta-rejected ads, setting up Server CAPI, and scaling campaigns across USD, EUR, and INR markets.',
   heroHighlightPrefix: 'I turn restricted & competitive ads into ',
   heroHighlightStrong: 'approved, scalable acquisition engines',
   aboutParagraphs: [
-    "Performance marketing, for me, is where policy mastery meets aggressive unit economics. Known in the industry as RahulAdsFixer, I've spent 6+ running Meta Ads across D2C, e-commerce, and B2B brands spanning 10+ industries in USD, EUR, and INR markets—including a US lead-gen account exceeding $90,739 in spend.",
-    "Where most campaigns get stuck—rejected ads, disabled ad accounts, and restricted-industry bans—is where I specialize. I re-engineer creatives, funnels, and appeals so Meta approves rejected ads and scales them safely across Nutra, Ayurvedic, Medical, Gambling, Stock Market, CBD, Adult Toys, Bitcoin/Crypto, Blackhat World niches, E-Commerce, Real Estate, and Health.",
+    "Performance marketing, for me, is where policy mastery meets aggressive unit economics. Known in the industry as RahulAdsFixer, I've spent 6+ years running Meta Ads across D2C, e-commerce, and B2B brands spanning 15+ industries in USD, EUR, and INR markets—including a US lead-gen account exceeding $90,739 in spend.",
+    "Where most campaigns get stuck—rejected ads, disabled ad accounts, and restricted-industry bans—is where I specialize. I re-engineer creatives, funnels, and appeals so Meta approves rejected ads and scales them safely across Nutra, Ayurvedic, Medical, Skincare, Beauty, Doctors, Stock Market, CBD, E-Commerce, Real Estate, and Health.",
     "Alongside performance media buying, I lead B2B branding & company marketing, brand building, landing page web design, AI creative workflows, and WhatsApp lead automation—handling clients directly from audit to scale.",
   ],
   aboutStats: [
@@ -56,8 +56,8 @@ export const rahulProfile = {
     },
     {
       label: 'Experience',
-      value: '6+',
-      sub: 'USD, EUR & INR across 12+ strict niches',
+      value: '6+ Yrs',
+      sub: 'USD, EUR & INR across 15+ niches',
     },
     {
       label: 'Peak ROAS',
@@ -80,7 +80,7 @@ export const rahulProfile = {
     { name: 'CBD & Hemp Wellness', tag: 'Restricted Niche Approvals' },
     { name: 'Adult & Wellness Toys', tag: 'Compliant Creative Angles' },
     { name: 'Bitcoin & Crypto', tag: 'Financial Ad Approvals' },
-    { name: 'Blackhat World Niches', tag: 'Cloaking-Free Safe Scaling' },
+    { name: 'High-Scrutiny & Restricted Niches', tag: 'Compliance-First Scaling' },
     { name: 'E-Commerce Products', tag: '15.51x ROAS Catalogs' },
     { name: 'Real Estate', tag: 'High-Ticket Buyer Leads' },
     { name: 'Health & Fitness', tag: 'D2C & Clinic Acquisition' },

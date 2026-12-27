@@ -186,7 +186,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
                   )}
                 </div>
 
-                <div className="relative z-10 mt-7 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
+                <div className="relative z-10 mt-6 space-y-3 border-t border-white/10 pt-4">
+                  <p className="text-[11px] font-medium text-emerald-300/95">
+                    ✓ 100% your ad account &amp; pixel · Ad spend paid directly to Meta · Remaining 50% after Day 15
+                  </p>
+                  <div className="flex flex-wrap items-center gap-3">
                   <a
                     className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 label-ui text-xs uppercase tracking-[0.08em] text-[#050810] transition-transform hover:scale-[1.03]"
                     href={buildWhatsAppHref(
@@ -218,6 +222,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
                   <span className="ml-auto hidden text-[11px] font-medium text-[#94A3B8] sm:inline">
                     Pack 0{idx + 1}
                   </span>
+                  </div>
                 </div>
               </article>
             );

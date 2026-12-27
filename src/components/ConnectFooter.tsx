@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { rahulProfile } from '../data/rahulData';
+import { buildWhatsAppHref } from '../utils/analytics';
 
 export const ConnectFooter: React.FC = () => {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -120,7 +121,10 @@ export const ConnectFooter: React.FC = () => {
             <div className="mt-9">
               <a
                 className="relative inline-flex items-center overflow-hidden rounded-full label-ui uppercase tracking-[0.05em] text-[#050810] px-8 py-3.5 text-xs sm:px-10 sm:text-sm md:px-12 md:py-4 md:text-base transition-transform duration-300 hover:scale-[1.03]"
-                href={rahulProfile.whatsappUrl}
+                href={buildWhatsAppHref(
+                  rahulProfile.whatsappUrl,
+                  'Hi RahulAdsFixer, I visited your website and want to discuss Meta Ads, compliance, or SEO.'
+                )}
                 rel="noreferrer noopener"
                 style={{
                   background:
@@ -139,7 +143,10 @@ export const ConnectFooter: React.FC = () => {
             <div className="mt-9 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 md:justify-start">
               <a
                 className="group flex items-center gap-2.5 label-ui text-[0.7rem] uppercase tracking-[0.08em] text-[#E2E8F0] transition-colors duration-200 hover:text-[#38BDF8]"
-                href={rahulProfile.whatsappUrl}
+                href={buildWhatsAppHref(
+                  rahulProfile.whatsappUrl,
+                  'Hi RahulAdsFixer, I visited your website and want to discuss Meta Ads, compliance, or SEO.'
+                )}
                 rel="noreferrer noopener"
                 target="_blank"
               >
@@ -186,13 +193,15 @@ export const ConnectFooter: React.FC = () => {
           aria-label="Legal and resource links"
           className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-medium text-[#94A3B8]"
         >
-          <a className="hover:text-[#38BDF8]" href="/blog">Blog &amp; Guides</a>
-          <a className="hover:text-[#38BDF8]" href="/services/meta-ads-specialist-india">Meta Ads India</a>
-          <a className="hover:text-[#38BDF8]" href="/services/meta-ads-consultant-usa">Meta Ads USA</a>
-          <a className="hover:text-[#38BDF8]" href="/services/meta-ads-consultant-uk">Meta Ads UK &amp; EU</a>
-          <a className="hover:text-[#38BDF8]" href="/privacy">Privacy Policy</a>
-          <a className="hover:text-[#38BDF8]" href="/terms">Terms &amp; Conditions</a>
-          <a className="hover:text-[#38BDF8]" href="/refund-policy">Refund Policy</a>
+          <a className="inline-block py-1.5 hover:text-[#38BDF8]" href="/services">Services</a>
+          <a className="inline-block py-1.5 hover:text-[#38BDF8]" href="/courses">Courses (₹799)</a>
+          <a className="inline-block py-1.5 hover:text-[#38BDF8]" href="/blog">Blog &amp; Guides</a>
+          <a className="inline-block py-1.5 hover:text-[#38BDF8]" href="/services/meta-ads-specialist-india">Meta Ads India</a>
+          <a className="inline-block py-1.5 hover:text-[#38BDF8]" href="/services/meta-ads-consultant-usa">Meta Ads USA</a>
+          <a className="inline-block py-1.5 hover:text-[#38BDF8]" href="/services/meta-ads-consultant-uk">Meta Ads UK &amp; EU</a>
+          <a className="inline-block py-1.5 hover:text-[#38BDF8]" href="/privacy">Privacy Policy</a>
+          <a className="inline-block py-1.5 hover:text-[#38BDF8]" href="/terms">Terms &amp; Conditions</a>
+          <a className="inline-block py-1.5 hover:text-[#38BDF8]" href="/refund-policy">Refund Policy</a>
         </nav>
       </div>
     </section>
