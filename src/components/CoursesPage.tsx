@@ -193,11 +193,35 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
                     <span className="text-4xl font-black text-[#38BDF8]">
                       {masterclassCourse.priceInr}
                     </span>
+                    <span className="text-sm font-semibold text-[#94A3B8] line-through">
+                      ₹1,499
+                    </span>
                     <span className="text-base font-semibold text-[#CBD5E1]">
                       ({masterclassCourse.priceUsd}) One-Time
                     </span>
                   </div>
-                  <p className="mt-1 text-[11px] font-medium text-emerald-400">
+
+                  {/* Launch Batch Pricing Strip (Rahul Dark-Navy + Cyan Theme) */}
+                  <div className="mt-3 rounded-xl border border-[#38BDF8]/30 bg-[#050810]/70 p-3">
+                    <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
+                      <span className="text-[#7DD3FC]">Current Launch Pricing</span>
+                      <span className="text-emerald-400">Save ₹700 (47% Off)</span>
+                    </div>
+                    <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/10">
+                      <div
+                        className="h-full rounded-full"
+                        style={{
+                          width: '68%',
+                          background: 'linear-gradient(90deg, #38BDF8 0%, #10B981 100%)',
+                        }}
+                      />
+                    </div>
+                    <p className="mt-1.5 text-[10px] text-[#94A3B8]">
+                      One-time lifetime fee · Optional 1-on-1 Audit Call (+₹499) inside checkout
+                    </p>
+                  </div>
+
+                  <p className="mt-2.5 text-[11px] font-medium text-emerald-400">
                     ✓ 7-Day Money-Back Guarantee (&lt;20% consumed)
                   </p>
 
