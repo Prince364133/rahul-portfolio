@@ -50,9 +50,14 @@ export const rahulProfile = {
   ],
   aboutStats: [
     {
-      label: 'Conversions',
-      value: '12,537',
-      sub: 'First-deposit conversions on $90,739 spend',
+      label: 'Meta Ad Spend',
+      value: '$90,739+',
+      sub: 'Verified Facebook & Meta Ads spend managed',
+    },
+    {
+      label: 'Tracked Revenue',
+      value: '$345,156',
+      sub: 'Verified Meta Ads revenue generated',
     },
     {
       label: 'Experience',
@@ -62,7 +67,7 @@ export const rahulProfile = {
     {
       label: 'Peak ROAS',
       value: '15.51x',
-      sub: '$345,156 tracked revenue at $0.31 CPC',
+      sub: '$0.31 CPC · $6.69 CPA · $7 CPM',
     },
   ],
   toolBadges: [

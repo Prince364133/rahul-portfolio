@@ -120,7 +120,7 @@ export const ExpertiseSection: React.FC = () => {
                     <span className="text-[10px] font-semibold text-slate-500">ROAS</span>
                   </div>
                   <div className="mt-2 text-[9px] font-bold text-slate-500">
-                    12,537 FTDs · $7.24 CPA
+                    $90,739+ Spend · $345,156 Rev
                   </div>
                 </div>
                 <span aria-hidden="true" className="xp-card__veil" />

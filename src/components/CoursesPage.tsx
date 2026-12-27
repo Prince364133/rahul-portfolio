@@ -133,7 +133,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
               </p>
 
               {/* Proof Stats Strip (Real Verified Numbers) */}
-              <div className="mt-6 grid grid-cols-3 gap-2.5 sm:gap-3">
+              <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
                 {rahulProfile.aboutStats.map((st) => (
                   <div
                     className="rounded-xl border border-[#38BDF8]/25 bg-[#090E1A] px-3 py-3 text-center sm:px-4"

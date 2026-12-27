@@ -463,9 +463,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
               ))}
             </div>
 
-            <div className="mx-auto grid max-w-[900px] grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="mx-auto grid max-w-[1060px] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {rahulProfile.aboutStats.map((st, idx) => {
-                const c = ['text-blue-600', 'text-emerald-700', 'text-indigo-700'][idx % 3];
+                const c = ['text-blue-600', 'text-emerald-700', 'text-slate-900', 'text-indigo-700'][idx % 4];
                 return (
                   <div
                     className="rounded-[24px] border border-slate-200 bg-white px-6 py-7 text-center shadow-[0_14px_34px_rgba(15,23,42,0.07)]"

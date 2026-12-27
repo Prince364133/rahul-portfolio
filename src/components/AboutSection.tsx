@@ -129,10 +129,10 @@ export const AboutSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 3 White Key Metric Cards */}
-        <div className="rm-reveal grid w-full grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
+        {/* 4 White Key Metric Cards: Ad Spend, Tracked Revenue, Experience, Peak ROAS */}
+        <div className="rm-reveal grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:gap-5">
           {rahulProfile.aboutStats.map((stat, idx) => {
-            const valColor = ['text-blue-700', 'text-emerald-700', 'text-indigo-700'][idx % 3];
+            const valColor = ['text-blue-700', 'text-emerald-700', 'text-slate-900', 'text-indigo-700'][idx % 4];
             return (
               <div
                 className="rounded-[24px] border border-slate-200/90 bg-white px-6 py-7 text-center transition-transform duration-300 hover:-translate-y-1 sm:px-5 sm:py-8"
