@@ -10,15 +10,23 @@ interface ThankYouPageProps {
 export const ThankYouPage: React.FC<ThankYouPageProps> = ({ onNavigate }) => {
   const params =
     typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : new URLSearchParams();
+  let savedOrder: Record<string, string> = {};
+  if (typeof window !== 'undefined') {
+    try {
+      savedOrder = JSON.parse(window.sessionStorage.getItem('raf_last_order') || '{}');
+    } catch {
+      savedOrder = {};
+    }
+  }
 
-  const plan = params.get('plan') || 'RahulAdsFixer Order';
-  const amount = params.get('amount') || '';
-  const currency = params.get('currency') || 'INR';
+  const plan = params.get('plan') || savedOrder.plan || 'RahulAdsFixer Order';
+  const amount = params.get('amount') || savedOrder.amount || '';
+  const currency = params.get('currency') || savedOrder.currency || 'INR';
   const symbol = currency === 'USD' ? '$' : '₹';
-  const buyerName = params.get('name') || '';
-  const buyerEmail = params.get('email') || '';
-  const buyerPhone = params.get('phone') || '';
-  const notes = params.get('notes') || '';
+  const buyerName = params.get('name') || savedOrder.name || '';
+  const buyerEmail = params.get('email') || savedOrder.email || '';
+  const buyerPhone = params.get('phone') || savedOrder.phone || '';
+  const notes = params.get('notes') || savedOrder.notes || '';
   const sessionId = params.get('session') || params.get('session_id') || params.get('sessionId') || '';
 
   const waLines = [

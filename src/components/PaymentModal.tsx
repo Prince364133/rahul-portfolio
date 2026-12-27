@@ -80,6 +80,22 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ selection, onClose }
     });
 
     try {
+      try {
+        window.sessionStorage.setItem(
+          'raf_last_order',
+          JSON.stringify({
+            plan: selection.title,
+            amount: String(displayAmount),
+            currency,
+            name: name.trim(),
+            email: email.trim(),
+            phone: phone.trim(),
+            notes: notes.trim(),
+          })
+        );
+      } catch {
+        // ignore storage errors
+      }
       await launch180PayPopup({
         amount: displayAmount,
         currency,
@@ -100,15 +116,13 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ selection, onClose }
               : undefined;
           const nextUrl = buildThankYouPath(sid);
           setSuccessWaUrl(nextUrl);
-          setStatusMsg('Payment successful via 180pay! Taking you to your confirmation page...');
+          setStatusMsg('Payment successful via 180pay! Redirecting to Thank You page...');
           trackEvent('180pay_checkout_success', {
             plan: selection.slug,
             amount: displayAmount,
             currency,
           });
-          window.setTimeout(() => {
-            window.location.href = nextUrl;
-          }, 600);
+          window.location.href = nextUrl;
         },
         onError: (err) => {
           setErrorMsg(
