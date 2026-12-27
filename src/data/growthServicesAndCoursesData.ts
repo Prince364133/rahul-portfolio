@@ -450,7 +450,7 @@ export const serviceCapabilityDesks: CapabilityDeskItem[] = [
     tag: 'Edge Shield',
     title: 'Traffic Shield & Ad Protection Suite',
     description: 'Edge filtering, clean review paths & compliant campaign delivery setup.',
-    image: '/media/promo/.webp',
+    image: '/media/promo/service2_banner1.webp',
   },
   {
     id: 'account-protection',
@@ -458,7 +458,7 @@ export const serviceCapabilityDesks: CapabilityDeskItem[] = [
     tag: 'Account Protection',
     title: 'Confident Campaign Approval Desk',
     description: 'Protect ad account standing while delivering conversion funnels cleanly.',
-    image: '/media/promo/.webp',
+    image: '/media/promo/service1_banner1.webp',
   },
   {
     id: 'edge-architecture',
@@ -466,7 +466,7 @@ export const serviceCapabilityDesks: CapabilityDeskItem[] = [
     tag: 'Edge Architecture',
     title: 'Dedicated Edge & Routing Architecture',
     description: 'Custom traffic rules engineered for strict verticals and multi-geo buyers.',
-    image: '/media/promo/.webp',
+    image: '/media/promo/service2_banner2.webp',
   },
   {
     id: 'rejection-fix',
@@ -474,7 +474,7 @@ export const serviceCapabilityDesks: CapabilityDeskItem[] = [
     tag: 'Rejection Fix',
     title: 'Rejected Ads Recovery & Funnel Fix',
     description: 'Resolve policy flags, align landing disclosures & restore lead/sales flow.',
-    image: '/media/promo/.webp',
+    image: '/media/promo/service1_banner2.webp',
   },
   {
     id: 'bm-recovery',
@@ -482,7 +482,7 @@ export const serviceCapabilityDesks: CapabilityDeskItem[] = [
     tag: 'BM Recovery',
     title: 'Disabled Ad Account & BM Support',
     description: 'Structured audit checklists for restricted Business Managers and campaigns.',
-    image: '/media/promo/.webp',
+    image: '/media/promo/service1_banner3.webp',
   },
   {
     id: 'high-scrutiny',
@@ -490,7 +490,7 @@ export const serviceCapabilityDesks: CapabilityDeskItem[] = [
     tag: 'High-Scrutiny',
     title: 'Restricted Industry Growth Desk',
     description: 'Managed execution built around Ayurvedic, Wellness, Skill Gaming & Fintech rules.',
-    image: '/media/promo/.webp',
+    image: '/media/promo/service2_banner3.webp',
   },
 ];
 
@@ -737,21 +737,21 @@ export const masterclassCourse = {
       title: 'Complete Meta Ads & Edge Training Program',
       description:
         'Learn edge setup, approval strategy, creative hooks & scaling systems step by step.',
-      image: '/media/promo/.webp',
+      image: '/media/promo/service3_banner1.webp',
     },
     {
       badge: 'Operator Skills',
       title: 'Operator Blueprint + Support Community',
       description:
         'Master account safety, ad setup, creative compliance & conversion diagnostics.',
-      image: '/media/promo/.webp',
+      image: '/media/promo/service3_banner2.webp',
     },
     {
       badge: '₹799 Lifetime',
       title: 'Basics to Advanced Mastery (₹799)',
       description:
         'Policy-safe frameworks, Server CAPI attribution & sales scaling walkthroughs.',
-      image: '/media/promo/.webp',
+      image: '/media/promo/service3_banner3.webp',
     },
   ] as CourseTrackCard[],
   modules: [

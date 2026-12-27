@@ -239,7 +239,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
               2 Service Packs · 50% Upfront · 50% After 15 Days
             </span>
           </div>
-          <div className="rm-marquee-wrap -mx-5 px-5 sm:-mx-8 sm:px-8 md:mx-0 md:px-0">
+          <div className="rm-marquee-wrap rm-marquee-wrap--always-slide -mx-5 px-5 sm:-mx-8 sm:px-8 md:mx-0 md:px-0">
             {[0, 1].map((dup) => (
               <div
                 aria-hidden={dup === 1 ? 'true' : undefined}
@@ -270,7 +270,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
           <h3 className="mb-5 text-center label-ui text-xs uppercase tracking-[0.18em] text-[#BAE6FF]">
             Core Service Capabilities &amp; Account Desks
           </h3>
-          <div className="rm-marquee-wrap -mx-5 px-5 sm:-mx-8 sm:px-8 md:mx-0 md:px-0">
+          <div className="rm-marquee-wrap rm-marquee-wrap--always-slide -mx-5 px-5 sm:-mx-8 sm:px-8 md:mx-0 md:px-0">
             {[0, 1].map((dup) => (
               <div
                 aria-hidden={dup === 1 ? 'true' : undefined}

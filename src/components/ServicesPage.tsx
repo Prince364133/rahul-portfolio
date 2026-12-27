@@ -497,7 +497,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
                 </h2>
               </div>
               <div className="-mx-5 space-y-3 overflow-hidden px-5 sm:-mx-8 sm:px-8 md:-mx-10 md:px-10">
-                <div className="rm-marquee-wrap">
+                <div className="rm-marquee-wrap rm-marquee-wrap--always-slide">
                   {[0, 1].map((dup) => (
                     <div
                       aria-hidden={dup === 1 ? 'true' : undefined}
@@ -523,7 +523,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
                     </div>
                   ))}
                 </div>
-                <div className="rm-marquee-wrap">
+                <div className="rm-marquee-wrap rm-marquee-wrap--always-slide">
                   {[0, 1].map((dup) => (
                     <div
                       aria-hidden={dup === 1 ? 'true' : undefined}
