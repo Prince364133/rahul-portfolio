@@ -1,8 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, ChevronDown, Clock, GraduationCap, Languages } from 'lucide-react';
-import { rahulProfile } from '../data/rahulData';
 import { masterclassCourse } from '../data/growthServicesAndCoursesData';
-import { buildWhatsAppHref, trackEvent } from '../utils/analytics';
+import { PaymentModal, PaymentSelection } from './PaymentModal';
+import { trackEvent } from '../utils/analytics';
+
+const HOME_COURSE_PAY: PaymentSelection = {
+  slug: 'meta-ads-mastery-bootcamp',
+  title: masterclassCourse.fullTitle,
+  amountInr: 799,
+  amountUsd: 9,
+  badge: '₹799 Lifetime Pass',
+  description: '6 Hours · English & Hindi · 10 Modules · 65 Lessons · Lifetime Access',
+  splitLabel: 'One-Time Payment · 7-Day Refund Eligibility (<20% consumed)',
+};
 
 interface CoursesSectionProps {
   onNavigate: (path: string) => void;
@@ -11,6 +21,7 @@ interface CoursesSectionProps {
 export const CoursesSection: React.FC<CoursesSectionProps> = ({ onNavigate }) => {
   const secRef = useRef<HTMLElement>(null);
   const [openModules, setOpenModules] = useState<string[]>(['01', '04', '05']);
+  const [paySelection, setPaySelection] = useState<PaymentSelection | null>(null);
 
   useEffect(() => {
     const el = secRef.current;
@@ -115,23 +126,16 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onNavigate }) =>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <a
-                className="inline-flex items-center gap-2 rounded-full bg-[#0B1220] px-6 py-3 label-ui text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-blue-700"
-                href={buildWhatsAppHref(
-                  rahulProfile.whatsappUrl,
-                  `Hi RahulAdsFixer, I want to enroll in the ₹799 (${masterclassCourse.priceUsd}) English & Hindi Masterclass (${masterclassCourse.title}).`
-                )}
-                rel="noreferrer noopener"
-                target="_blank"
-                onClick={() =>
-                  trackEvent('whatsapp_cta_clicked', {
-                    location: 'home_courses_section',
-                    course: 'meta-ads-mastery-bootcamp',
-                  })
-                }
+              <button
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#0B1220] px-6 py-3 label-ui text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-blue-700"
+                type="button"
+                onClick={() => {
+                  trackEvent('courses_enroll_modal_open', { location: 'home_courses_section' });
+                  setPaySelection(HOME_COURSE_PAY);
+                }}
               >
-                Enroll Now ({masterclassCourse.priceInr}) ↗
-              </a>
+                Get Lifetime Access — {masterclassCourse.priceInr} ↗
+              </button>
               <a
                 className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-5 py-3 label-ui text-xs uppercase tracking-[0.08em] text-[#0F172A] transition-colors hover:border-[#0B1220]"
                 href="/courses"
@@ -292,6 +296,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onNavigate }) =>
           </div>
         </div>
       </div>
+      <PaymentModal selection={paySelection} onClose={() => setPaySelection(null)} />
     </section>
   );
 };

@@ -28,7 +28,7 @@ import {
 } from '../data/growthServicesAndCoursesData';
 import { IndustryLanyardRack } from './IndustryLanyardRack';
 import { PaymentModal, PaymentSelection } from './PaymentModal';
-import { trackEvent } from '../utils/analytics';
+import { buildWhatsAppHref, trackEvent } from '../utils/analytics';
 
 interface ServicesPageProps {
   onNavigate: (path: string) => void;
@@ -42,7 +42,7 @@ const provenNicheRow1 = [
   { name: 'Ayurvedic & Herbal', tag: 'AYUSH SAFE CLAIMS', color: 'text-green-700 bg-green-50 border-green-200' },
   { name: 'Stock Market & Trading', tag: 'LEAD GEN & WEBINARS', color: 'text-blue-700 bg-blue-50 border-blue-200' },
   { name: 'Gambling & Skill Gaming', tag: 'FIRST-DEPOSIT SCALE', color: 'text-indigo-700 bg-indigo-50 border-indigo-200' },
-  { name: 'Black Hat World Ads', tag: 'HIGH-RISK & EDGE SHIELD', color: 'text-amber-800 bg-amber-50 border-amber-200' },
+  { name: 'High-Scrutiny Niches', tag: 'COMPLIANCE-FIRST SCALING', color: 'text-amber-800 bg-amber-50 border-amber-200' },
 ];
 
 const provenNicheRow2 = [
@@ -130,7 +130,10 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
             Lead &amp; Sales Generation Meta Ads Services
           </h1>
           <p className="mt-4 max-w-[780px] text-base leading-relaxed text-[#CBD5E1] sm:text-lg">
-            Two all-inclusive growth services: Lead Generation (₹16,000) and Sales Generation (₹21,000). Includes full Meta &amp; Google Ads management, Server-Side CAPI, CRO landing pages, Hinglish creative scripts, policy compliance audits &amp; instant 180pay checkout.
+            Tired of rejected ads, sudden restrictions, or agencies that vanish when campaigns stall? Choose one transparent package — Lead Generation (₹16,000) or Sales Generation (₹21,000) — with Server-Side CAPI, CRO landing pages, Hinglish scripts &amp; 50/50 milestone billing.
+          </p>
+          <p className="mt-3 text-xs font-semibold text-emerald-300/95">
+            ✓ 100% your ad account &amp; pixel · Ad spend paid directly to Meta · Remaining 50% after Day 15
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -145,14 +148,25 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
               type="button"
               onClick={() => openDefaultServicePay('Sales Generation Service', true)}
             >
-              Pay via 180pay ↗
+              Start With 50% Deposit ↗
             </button>
             <a
               className="rounded-full border border-white/20 bg-white/5 px-6 py-3 label-ui text-xs uppercase tracking-[0.08em] text-white transition hover:border-[#38BDF8]"
+              href={buildWhatsAppHref(
+                rahulProfile.whatsappUrl,
+                'Hi RahulAdsFixer, I have a quick question about Lead Generation (₹16,000) / Sales Generation (₹21,000) services.'
+              )}
+              rel="noreferrer noopener"
+              target="_blank"
+            >
+              Ask on WhatsApp ↗
+            </a>
+            <a
+              className="text-xs font-semibold text-[#94A3B8] underline underline-offset-4 hover:text-white"
               href="/courses"
               onClick={(e) => handleNav(e, '/courses')}
             >
-              Explore ₹799 Masterclass →
+              Or learn DIY (₹799) →
             </a>
           </div>
         </div>
@@ -694,13 +708,12 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
                             <span className="text-[11px] font-semibold text-slate-400">
                               {t.label}
                             </span>
-                            <button
-                              className="cursor-pointer text-xs font-extrabold text-blue-700 hover:underline"
-                              type="button"
-                              onClick={() => openDefaultServicePay(`${t.name} — Similar Scale`, true)}
+                            <a
+                              className="text-xs font-extrabold text-blue-700 hover:underline"
+                              href="#packages"
                             >
-                              Get Now →
-                            </button>
+                              See Package Scope →
+                            </a>
                           </div>
                         </article>
                       ))}
