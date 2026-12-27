@@ -20,7 +20,7 @@
 - **B2B Branding & Brand Building** (`/services/b2b-brand-marketing`) — Corporate positioning, custom landing pages, AI creatives, and WhatsApp lead automation.
 
 ## Masterclass Course (English & Hindi)
-- **Website Cloaking & Lead/Sales Generation Masterclass — ₹999 / $12 Lifetime** (`/courses` & `/courses/meta-ads-mastery-bootcamp`)
+- **Website Cloaking & Lead/Sales Generation Masterclass — ₹799 / $9 Lifetime** (`/courses` & `/courses/meta-ads-mastery-bootcamp`)
   - 6 Hours · 10 Modules · 65 Lessons covering ad approvals, creatives, technical HTTP 200 edge bot/spy-tool filtering, Nutra/Wellness/Health compliance, Lead Gen, Sales Gen, and Server-Side Meta CAPI.
 
 *Policy clarity:* Both services and training focus on technical edge bot/spy-tool filtering, HTTP 200 Cloudflare CNAME routing, and policy-safe pre-landers—never deceptive bait-and-switch.

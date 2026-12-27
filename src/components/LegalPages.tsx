@@ -116,7 +116,7 @@ export const LegalPageView: React.FC<LegalPageProps> = ({ type, onNavigate }) =>
               <div>
                 <h2 className="text-lg font-black text-[#0F172A]">5. Educational Course License</h2>
                 <p className="mt-2">
-                  The ₹999 ($12) Masterclass grants one personal, non-transferable lifetime educational license. Technical edge filtering and routing modules cover bot/spy-tool defense, HTTP 200 architecture, and policy-safe compliance frameworks; learners remain solely responsible for lawful, policy-compliant implementation.
+                  The ₹799 ($9) Masterclass grants one personal, non-transferable lifetime educational license. Technical edge filtering and routing modules cover bot/spy-tool defense, HTTP 200 architecture, and policy-safe compliance frameworks; learners remain solely responsible for lawful, policy-compliant implementation.
                 </p>
               </div>
             </>
@@ -125,7 +125,7 @@ export const LegalPageView: React.FC<LegalPageProps> = ({ type, onNavigate }) =>
           {type === 'refund-policy' && (
             <>
               <div>
-                <h2 className="text-lg font-black text-[#0F172A]">1. Masterclass Course (₹999 / $12)</h2>
+                <h2 className="text-lg font-black text-[#0F172A]">1. Masterclass Course (₹799 / $9)</h2>
                 <p className="mt-2">
                   We offer a <strong>7-day transparent refund window</strong> from the date of enrollment provided less than 20% of the course modules have been accessed or consumed. To request a refund, email{' '}
                   <a className="font-bold text-blue-700 hover:underline" href={`mailto:${rahulProfile.email}`}>

@@ -26,7 +26,7 @@ const sharedHeader = `
     <div style="display:flex;flex-wrap:wrap;gap:14px">
       <a href="/" style="${linkStyle}">Home</a>
       <a href="/services" style="${linkStyle}">Services</a>
-      <a href="/courses" style="${linkStyle}">Courses (₹999)</a>
+      <a href="/courses" style="${linkStyle}">Courses (₹799)</a>
       <a href="/tools/meta-ad-policy-checker" style="${linkStyle}">Ad Policy Checker</a>
       <a href="/tools/roas-scaling-calculator" style="${linkStyle}">ROAS Calculator</a>
     </div>
@@ -108,7 +108,7 @@ async function run() {
             <p><a href="/services" style="${linkStyle}">View All Growth Services &amp; 10 Specialized Industries →</a></p>
           </section>
           <section>
-            <h2>Meta Ads Course in Hindi &amp; English — ₹999 Lifetime Access</h2>
+            <h2>Meta Ads Course in Hindi &amp; English — ₹799 Lifetime Access</h2>
             <p><a href="/courses" style="${linkStyle}"><strong>${escapeHtml(masterclassCourse.title)}</strong></a> — ${escapeHtml(masterclassCourse.fullDescription)}</p>
             <p><a href="/courses/meta-ads-mastery-bootcamp" style="${linkStyle}">Read Full 10-Module Syllabus (6 Hours · 65 Lessons) →</a></p>
           </section>
@@ -194,7 +194,7 @@ async function run() {
       bodyHtml: `${sharedHeader}
         <main style="${wrapStyle}">
           <nav aria-label="Breadcrumb"><a href="/" style="${linkStyle}">Home</a> / <span>Courses</span></nav>
-          <h1>Meta Ads Course in Hindi &amp; English (₹999) — ${escapeHtml(masterclassCourse.title)}</h1>
+          <h1>Meta Ads Course in Hindi &amp; English (₹799) — ${escapeHtml(masterclassCourse.title)}</h1>
           <p><strong>Fee: ${escapeHtml(masterclassCourse.priceInr)} / ${escapeHtml(masterclassCourse.priceUsd)} Lifetime Access</strong> · 6 Hours · 10 Modules · 65 Lessons · English &amp; Hindi.</p>
           <p>${escapeHtml(masterclassCourse.fullDescription)}</p>
           <h2>10-Module Curriculum</h2>
@@ -319,7 +319,7 @@ async function run() {
     },
     {
       path: '/refund-policy',
-      bodyHtml: `${sharedHeader}<main style="${wrapStyle}"><h1>Refund &amp; Cancellation Policy — Rahul Mishra (@RahulAdsFixer)</h1><p>The ₹999 ($12) Masterclass includes a 7-day refund window if under 20% of modules are consumed. Service onboarding milestones cover active Week 1 engineering labor once work begins.</p></main>${sharedFooter}`,
+      bodyHtml: `${sharedHeader}<main style="${wrapStyle}"><h1>Refund &amp; Cancellation Policy — Rahul Mishra (@RahulAdsFixer)</h1><p>The ₹799 ($9) Masterclass includes a 7-day refund window if under 20% of modules are consumed. Service onboarding milestones cover active Week 1 engineering labor once work begins.</p></main>${sharedFooter}`,
     },
     {
       path: '/tools/meta-ad-policy-checker',
@@ -428,7 +428,7 @@ async function run() {
     <main style="max-width:560px;margin:0 auto;">
       <h1 style="font-size:48px;margin:0;color:#38bdf8;">404</h1>
       <p style="margin:12px 0 24px;color:#cbd5e1;">That page does not exist on RahulAdsFixer.</p>
-      <p><a href="/" style="color:#38bdf8;font-weight:700;">← Back to Home</a> · <a href="/services" style="color:#38bdf8;">Services</a> · <a href="/courses" style="color:#38bdf8;">Courses (₹999)</a></p>
+      <p><a href="/" style="color:#38bdf8;font-weight:700;">← Back to Home</a> · <a href="/services" style="color:#38bdf8;">Services</a> · <a href="/courses" style="color:#38bdf8;">Courses (₹799)</a></p>
     </main>
   </body>
 </html>

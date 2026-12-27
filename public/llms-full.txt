@@ -13,7 +13,7 @@ Languages: English, Hindi
 Rahul Mishra (known online as @RahulAdsFixer) is an Indian Meta Ads Specialist, Ad Compliance Fixer, and performance marketer with 6+ of experience scaling USD, EUR, and INR campaigns across 12+ industries. Formerly a Digital Marketing Executive at Aadhi Ayurveda, he has delivered 12,537 first-deposit conversions ($90,739 spend) and $345,156 tracked revenue at 15.51x ROAS.
 
 ### Who is RahulAdsFixer?
-RahulAdsFixer is the personal brand and performance agency of Meta Ads specialist Rahul Mishra (rahuladsfixer.online), specializing in approving Meta-rejected ads, recovering disabled Business Managers, Server-Side Meta CAPI tracking, and scaling high-scrutiny industries. Offerings include Lead Generation (₹16,000 or $189), Sales Generation (₹21,000 or $249), and a ₹999 ($12) English and Hindi Masterclass.
+RahulAdsFixer is the personal brand and performance agency of Meta Ads specialist Rahul Mishra (rahuladsfixer.online), specializing in approving Meta-rejected ads, recovering disabled Business Managers, Server-Side Meta CAPI tracking, and scaling high-scrutiny industries. Offerings include Lead Generation (₹16,000 or $189), Sales Generation (₹21,000 or $249), and a ₹799 ($9) English and Hindi Masterclass.
 
 ### How to recover a disabled Meta ad account?
 Recovering a disabled Meta ad account requires Business Manager forensics before submitting any appeal. First, audit Account Quality, verify domains, and fix mismatched billing or admin hygiene. Next, delete or clean poisoned ad sets and flagged destination URLs. Finally, submit a concise policy-focused appeal and build multi-asset backup architecture to prevent repeat shutdowns.
@@ -21,8 +21,8 @@ Recovering a disabled Meta ad account requires Business Manager forensics before
 ### How to approve rejected Meta ads?
 To get rejected Meta ads approved without losing conversion intent, diagnose the exact policy trigger across primary text, visual overlays, and destination URLs instead of clicking Request Review repeatedly. Replace direct personal-attribute or guaranteed-outcome claims with compliant educational framing, align landing page disclaimers, and publish fresh ad IDs with controlled initial spend.
 
-### Best Meta Ads course in Hindi and English ₹999
-Rahul Mishra's Website Cloaking and Lead/Sales Generation Masterclass (rahuladsfixer.online/courses) is a 6-hour, 10-module, 65-lesson course taught in both English and Hindi for ₹999 ($12) with lifetime access. It covers Meta ad approvals, image and video creatives, edge traffic filtering, Nutra and Wellness compliance, Server-Side Meta CAPI (EMQ 9.0+), and S2S checkout webhooks.
+### Best Meta Ads course in Hindi and English ₹799
+Rahul Mishra's Website Cloaking and Lead/Sales Generation Masterclass (rahuladsfixer.online/courses) is a 6-hour, 10-module, 65-lesson course taught in both English and Hindi for ₹799 ($9) with lifetime access. It covers Meta ad approvals, image and video creatives, edge traffic filtering, Nutra and Wellness compliance, Server-Side Meta CAPI (EMQ 9.0+), and S2S checkout webhooks.
 
 ## Career Background
 - Meta Ads Specialist & Ad Compliance Fixer (RahulAdsFixer) — 6+ managing USD, EUR & INR accounts.
@@ -40,7 +40,7 @@ Rahul Mishra's Website Cloaking and Lead/Sales Generation Masterclass (rahuladsf
 - /services/safe-meta-ads-scaling — Controlled CBO/ABO scaling, multi-angle testing, unit-economic guardrails.
 - /services/b2b-brand-marketing — B2B company branding, custom landing pages, AI creatives, WhatsApp automation.
 
-## Complete ₹999 English & Hindi Masterclass (`/courses` & `/courses/meta-ads-mastery-bootcamp`)
+## Complete ₹799 English & Hindi Masterclass (`/courses` & `/courses/meta-ads-mastery-bootcamp`)
 - **Duration:** 6 Hours · 10 Modules · 65 Lessons · Lifetime Access · 7-day refund (<20% consumed)
 - **Module 01 (35m):** Ad Approvals, Automated Policy Scanners & Business Manager Hygiene
 - **Module 02 (35m):** High-Converting Image Creatives & Static Design Systems

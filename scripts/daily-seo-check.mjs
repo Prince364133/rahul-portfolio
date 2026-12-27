@@ -48,7 +48,7 @@ const FOCUS_QUEUE = [
   },
   {
     cluster: 'Masterclass Course',
-    keyword: 'Meta Ads course in Hindi and English ₹999',
+    keyword: 'Meta Ads course in Hindi and English ₹799',
     targetUrl: '/courses',
     action: 'Audit 10-module curriculum & publish a short Hindi/English YouTube teardown.',
   },

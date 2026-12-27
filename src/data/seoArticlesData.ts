@@ -199,7 +199,7 @@ export const seoArticles: SeoArticle[] = [
     relatedLinks: [
       { label: 'Server-Side Meta CAPI Setup Service India', href: '/services/server-capi-setup' },
       { label: 'ROAS & Safe Budget Scaling Calculator', href: '/tools/roas-scaling-calculator' },
-      { label: 'Meta Ads Course in Hindi & English (₹999)', href: '/courses' },
+      { label: 'Meta Ads Course in Hindi & English (₹799)', href: '/courses' },
     ],
     ctaText: 'Calculate Break-Even ROAS →',
     ctaHref: '/tools/roas-scaling-calculator',
@@ -374,7 +374,7 @@ export const seoArticles: SeoArticle[] = [
     primaryKeyword: 'Meta Ads course in Hindi',
     titleTag: 'Meta Ads Course in Hindi & English (2026) | RahulAdsFixer',
     metaDescription:
-      'Complete 2026 roadmap for learning Meta Ads in Hindi & English: ad approvals, creatives, Lead & Sales funnels, Server CAPI & scaling math for ₹999.',
+      'Complete 2026 roadmap for learning Meta Ads in Hindi & English: ad approvals, creatives, Lead & Sales funnels, Server CAPI & scaling math for ₹799.',
     h1: 'Meta Ads Course in Hindi & English: What to Learn in 2026 (Complete Roadmap)',
     publishedDate: '2026-12-24',
     updatedDate: '2026-12-24',
@@ -396,18 +396,18 @@ export const seoArticles: SeoArticle[] = [
         ],
       },
       {
-        heading: 'Inside the ₹999 English & Hindi Masterclass',
+        heading: 'Inside the ₹799 English & Hindi Masterclass',
         paragraphs: [
-          'Rahul Mishra’s 6-hour Masterclass packages all 10 modules (65 lessons) in both English and Hindi for a one-time ₹999 ($12) fee with lifetime access and a 7-day refund window if under 20% of modules are consumed.',
+          'Rahul Mishra’s 6-hour Masterclass packages all 10 modules (65 lessons) in both English and Hindi for a one-time ₹799 ($9) fee with lifetime access and a 7-day refund window if under 20% of modules are consumed.',
         ],
       },
     ],
     relatedLinks: [
-      { label: 'Explore the ₹999 English & Hindi Masterclass', href: '/courses' },
+      { label: 'Explore the ₹799 English & Hindi Masterclass', href: '/courses' },
       { label: 'View Full 10-Module Syllabus', href: '/courses/meta-ads-mastery-bootcamp' },
       { label: 'Free Meta Ad Policy Risk Checker', href: '/tools/meta-ad-policy-checker' },
     ],
-    ctaText: 'View ₹999 Masterclass →',
+    ctaText: 'View ₹799 Masterclass →',
     ctaHref: '/courses',
   },
 ];

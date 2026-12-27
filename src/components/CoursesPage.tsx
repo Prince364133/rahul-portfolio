@@ -1,19 +1,24 @@
 import React, { useState } from 'react';
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
   ChevronDown,
   Clock,
+  Gift,
   GraduationCap,
   Languages,
   Maximize2,
+  ShieldCheck,
   X,
 } from 'lucide-react';
 import {
   CourseTrackCard,
   masterclassCourse,
+  specializedIndustries,
 } from '../data/growthServicesAndCoursesData';
+import { rahulProfile } from '../data/rahulData';
 import { PaymentModal, PaymentSelection } from './PaymentModal';
 import { trackEvent } from '../utils/analytics';
 
@@ -24,15 +29,47 @@ interface CoursesPageProps {
 const COURSE_PAY_SELECTION: PaymentSelection = {
   slug: 'meta-ads-mastery-bootcamp',
   title: masterclassCourse.fullTitle,
-  amountInr: 999,
-  amountUsd: 12,
-  badge: '₹999 Lifetime Pass',
+  amountInr: 799,
+  amountUsd: 9,
+  badge: '₹799 Lifetime Pass',
   description: '6 Hours · English & Hindi · 10 Modules · 65 Lessons · Lifetime Access',
   splitLabel: 'One-Time Payment · 7-Day Refund Eligibility (<20% consumed)',
 };
 
+const BONUS_VAULT_ITEMS = [
+  'Meta Ad Policy Pre-Launch Checklist (PDF & copy-paste rules)',
+  'Disabled Ad Account & Business Manager Appeal Templates',
+  'Server-Side Meta CAPI + event_id Deduplication Setup Guide',
+  'English & Hinglish High-CTR Ad Copy Hook Frameworks',
+  'Lifetime Course Updates whenever Meta updates ad policies',
+];
+
+const EXTRA_COURSE_FAQS = [
+  {
+    q: 'My ad account is already banned. Will this course help?',
+    a: 'It walks you through the exact forensic audit steps, billing/domain checks, and official Account Quality appeal structure. No honest consultant can guarantee Meta reinstates an account — you learn why it happened and how to build a compliant setup going forward.',
+  },
+  {
+    q: 'I run a clean business. Should I still join?',
+    a: 'Yes. Automated Meta review systems do not judge intent — they scan wording, OCR image text, landing page disclosures, and tracking patterns. Clean E-Commerce, Real Estate, Doctors, Skincare & Ayurvedic brands get flagged every day by avoidable mistakes.',
+  },
+  {
+    q: 'Is this course recorded or live?',
+    a: 'It is a structured recorded video masterclass in English & Hindi (6 hours, 10 modules, 65 lessons) with lifetime access so you can learn and re-watch at your own pace.',
+  },
+  {
+    q: 'There is so much free content on YouTube. Why pay ₹799?',
+    a: 'YouTube gives scattered tips that often contradict each other. This ₹799 masterclass organizes 6+ years of real USD, EUR, and INR campaign execution into one step-by-step system covering approvals, creatives, Server CAPI, and safe scaling.',
+  },
+  {
+    q: 'Is this beginner-friendly?',
+    a: 'Yes — Modules 1–3 build clean campaign and account foundations first, then later modules progress into advanced compliance audits, Server CAPI deduplication, and safe scaling.',
+  },
+];
+
 export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
   const [openModules, setOpenModules] = useState<string[]>(['01', '04', '05']);
+  const [openFaq, setOpenFaq] = useState<string>(EXTRA_COURSE_FAQS[0].q);
   const [zoomedTrack, setZoomedTrack] = useState<CourseTrackCard | null>(null);
   const [paySelection, setPaySelection] = useState<PaymentSelection | null>(null);
 
@@ -57,18 +94,19 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
 
   const stuRow1 = masterclassCourse.studentTestimonials.slice(0, 3);
   const stuRow2 = masterclassCourse.studentTestimonials.slice(3, 6);
+  const allFaqs = [...masterclassCourse.faqs, ...EXTRA_COURSE_FAQS];
 
   return (
-    <div className="min-h-screen bg-[#050810] pb-24 text-white">
-      {/* Dark Hero with Crisp ₹999 Lifetime Masterclass Pass Card */}
-      <header className="px-5 pb-16 pt-24 sm:px-8 sm:pt-28 md:pb-20 md:pt-32">
+    <div className="min-h-screen bg-[#050810] pb-28 text-white">
+      {/* 1. HIGH-CONVERTING DARK HERO (Rahul's Exact Brand Theme) */}
+      <header className="px-5 pb-14 pt-24 sm:px-8 sm:pt-28 md:pb-16 md:pt-32">
         <div className="mx-auto max-w-[1160px]">
           <a
             className="inline-flex items-center gap-1.5 label-ui text-[11px] uppercase tracking-[0.12em] text-[#BAE6FF] hover:text-white"
             href="/"
             onClick={(e) => handleNav(e, '/')}
           >
-            <ArrowLeft className="h-3.5 w-3.5" /> Back to Portfolio
+            <ArrowLeft className="h-3.5 w-3.5" /> Back to Home
           </a>
 
           <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
@@ -84,15 +122,32 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
 
               <h1
                 className="hero-heading mt-4 font-black uppercase leading-[0.98] tracking-tight"
-                style={{ fontSize: 'clamp(1.95rem, 4.4vw, 3.35rem)' }}
+                style={{ fontSize: 'clamp(1.95rem, 4.3vw, 3.3rem)' }}
               >
-                {masterclassCourse.title}
+                Anyone Can Run Meta Ads.{' '}
+                <span className="text-[#38BDF8]">Keeping Accounts Active &amp; Scaling</span>{' '}
+                Is Taught Here.
               </h1>
               <p className="mt-4 text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
                 {masterclassCourse.fullDescription}
               </p>
 
-              <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              {/* Proof Stats Strip (Real Verified Numbers) */}
+              <div className="mt-6 grid grid-cols-3 gap-2.5 sm:gap-3">
+                {rahulProfile.aboutStats.map((st) => (
+                  <div
+                    className="rounded-xl border border-[#38BDF8]/25 bg-[#090E1A] px-3 py-3 text-center sm:px-4"
+                    key={st.label}
+                  >
+                    <p className="text-lg font-black text-[#38BDF8] sm:text-2xl">{st.value}</p>
+                    <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-[#CBD5E1]">
+                      {st.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                 {masterclassCourse.topicPills.map((tp) => (
                   <div
                     className="rounded-xl border border-white/[0.12] bg-[#090E1A] px-3 py-2.5"
@@ -105,7 +160,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
               </div>
             </div>
 
-            {/* Clean ₹999 Lifetime Masterclass Pass Card (No Video) */}
+            {/* Clean ₹799 Lifetime Masterclass Pass Card */}
             <div className="lg:col-span-5">
               <div
                 className="relative overflow-hidden rounded-[26px] border border-[#38BDF8]/40 p-6 sm:p-7"
@@ -132,14 +187,17 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
                   <p className="mt-1 text-xs text-[#BAE6FF]">
                     {masterclassCourse.moduleSummary}
                   </p>
-                  <div className="mt-4 flex items-baseline gap-2">
+                  <div className="mt-4 flex items-baseline gap-2.5">
                     <span className="text-4xl font-black text-[#38BDF8]">
                       {masterclassCourse.priceInr}
                     </span>
                     <span className="text-base font-semibold text-[#CBD5E1]">
-                      ( {masterclassCourse.priceUsd} ) One-Time
+                      ({masterclassCourse.priceUsd}) One-Time
                     </span>
                   </div>
+                  <p className="mt-1 text-[11px] font-medium text-emerald-400">
+                    ✓ 7-Day Money-Back Guarantee (&lt;20% consumed)
+                  </p>
 
                   <ul className="mt-5 space-y-2.5">
                     {masterclassCourse.passHighlights.map((h) => (
@@ -155,11 +213,11 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
 
                   <div className="mt-6 flex flex-col gap-2.5">
                     <button
-                      className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#38BDF8] px-6 py-3 label-ui text-xs uppercase tracking-[0.08em] text-[#050810] transition hover:bg-[#7DD3FC]"
+                      className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#38BDF8] px-6 py-3.5 label-ui text-xs font-extrabold uppercase tracking-[0.08em] text-[#050810] transition hover:bg-[#7DD3FC]"
                       type="button"
                       onClick={() => setPaySelection(COURSE_PAY_SELECTION)}
                     >
-                      Enroll Now (₹999 · 180pay) ↗
+                      Enroll Now (₹799 · 180pay) ↗
                     </button>
                     <a
                       className="flex items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-5 py-2.5 label-ui text-[11px] uppercase tracking-[0.08em] text-white transition hover:border-[#38BDF8]"
@@ -173,26 +231,82 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
               </div>
             </div>
           </div>
+
+          {/* 2. PAIN-POINT STORY STRIP (Adapted Cleanly into Rahul's Theme) */}
+          <div className="mt-12 grid grid-cols-1 gap-4 rounded-[24px] border border-amber-400/25 bg-[#090E1A] p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-5">
+              <span className="inline-flex items-center gap-1.5 label-ui text-[10px] font-bold uppercase tracking-[0.14em] text-amber-400">
+                <AlertTriangle className="h-3.5 w-3.5" /> Sound Familiar?
+              </span>
+              <h2 className="mt-2 text-2xl font-black leading-tight text-white sm:text-3xl">
+                Subah Ads Manager khola — aur account disabled?
+              </h2>
+            </div>
+            <div className="space-y-2.5 text-sm leading-relaxed text-[#CBD5E1] lg:col-span-7">
+              <p>
+                Campaigns ruk gaye. Leads aur sales zero. Appeal daali — aur generic reply aa gaya:{' '}
+                <strong className="text-white">&ldquo;Doesn&apos;t comply with our Advertising Standards.&rdquo;</strong>
+              </p>
+              <p>
+                Problem aapki mehnat nahi hai. Problem ye hai ki aaj Meta ka automated system sab scan karta hai —{' '}
+                <span className="text-[#7DD3FC]">
+                  copy triggers, image OCR text, landing page disclosures, billing hygiene, scaling speed, aur Server CAPI signals.
+                </span>{' '}
+                Is masterclass me wahi complete system step-by-step sikhaya gaya hai.
+              </p>
+            </div>
+          </div>
         </div>
       </header>
 
-      {/* Light Surface Band: Core Track SLIDER (with REAL Promo Banners!) + 10-Module Curriculum + Student Testimonials DUAL-ROW SLIDER */}
+      {/* Light Surface Band: 15 Niches + Core Track Slider + 10-Module Curriculum + Bonus Vault + Testimonials + Guarantee */}
       <section
         className="rounded-t-[40px] px-5 py-16 text-[#0F172A] sm:rounded-t-[50px] sm:px-8 sm:py-20 md:rounded-t-[60px] md:px-10"
         style={{ background: 'var(--surface)' }}
       >
         <div className="mx-auto max-w-[1280px] space-y-16">
-          {/* Core Track, Operator Blueprint & Mastery Pass SLIDER (Screenshot 5!) */}
+          {/* 3. "DO YOU RUN ADS IN THESE NICHES?" CHECKLIST GRID */}
+          <div>
+            <div className="mb-6 text-center">
+              <p className="label-ui text-[11px] font-bold uppercase tracking-[0.14em] text-blue-700">
+                Built For High-Scrutiny &amp; Competitive Markets
+              </p>
+              <h2 className="hero-heading--on-surface mt-1 text-2xl font-black uppercase tracking-tight sm:text-4xl">
+                Do You Run Ads in These {specializedIndustries.length} Niches?
+              </h2>
+              <p className="mx-auto mt-2 max-w-[680px] text-sm text-slate-600">
+                Whether you run D2C, clinics, real estate, wellness, or regulated industries — understand the exact policy, tracking &amp; funnel systems that keep accounts stable.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+              {specializedIndustries.map((ind) => (
+                <div
+                  className="flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-3.5 py-3 shadow-sm"
+                  key={ind.id}
+                >
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-extrabold text-[#0F172A] sm:text-[13px]">
+                      {ind.name}
+                    </p>
+                    <p className="truncate text-[10px] text-slate-500">{ind.subtitle}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 4. Core Track, Operator Blueprint & Mastery Pass SLIDER */}
           <div>
             <div className="mb-6">
               <p className="label-ui text-[11px] font-bold uppercase tracking-[0.14em] text-blue-700">
-                Included Inside The ₹999 English &amp; Hindi Masterclass
+                Included Inside The ₹799 English &amp; Hindi Masterclass
               </p>
               <h2 className="hero-heading--on-surface mt-1 text-2xl font-black uppercase tracking-tight sm:text-4xl">
                 Core Track, Operator Blueprint &amp; Mastery Pass
               </h2>
               <p className="mt-1.5 text-sm text-slate-600">
-                Step-by-step video walkthroughs, policy compliance checklists, edge cloaking &amp; bot-shielding playbooks, and Server CAPI scaling systems.
+                Step-by-step video walkthroughs, policy compliance checklists, account protection playbooks, and Server CAPI scaling systems.
               </p>
             </div>
 
@@ -252,7 +366,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
                               type="button"
                               onClick={() => setPaySelection(COURSE_PAY_SELECTION)}
                             >
-                              Enroll ₹999 →
+                              Enroll ₹799 →
                             </button>
                           </div>
                         </div>
@@ -264,7 +378,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Interactive 10-Module Curriculum */}
+          {/* 5. Interactive 10-Module Curriculum */}
           <div>
             <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
               <div>
@@ -331,7 +445,50 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Student Testimonials — DUAL-ROW AUTO-SCROLLING SLIDER (Screenshot 6!) */}
+          {/* 6. BONUS — LIFETIME RESOURCE VAULT */}
+          <div className="rounded-[28px] border border-blue-200 bg-gradient-to-br from-[#0B1220] to-[#0F233F] p-6 text-white shadow-xl sm:p-9">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/40 bg-[#38BDF8]/15 px-3 py-1 label-ui text-[10px] font-bold uppercase tracking-[0.12em] text-[#7DD3FC]">
+                  <Gift className="h-3.5 w-3.5" /> Bonus Included At ₹799
+                </span>
+                <h2 className="mt-3 text-2xl font-black uppercase tracking-tight sm:text-3xl">
+                  Lifetime Resource Vault &amp; Policy Updates
+                </h2>
+                <p className="mt-2 text-sm text-[#CBD5E1]">
+                  Practical checklists, copy-paste frameworks, and tracking templates you can apply directly inside your ad accounts.
+                </p>
+                <ul className="mt-5 space-y-2.5">
+                  {BONUS_VAULT_ITEMS.map((item) => (
+                    <li className="flex items-start gap-2.5 text-sm font-medium text-[#E2E8F0]" key={item}>
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#38BDF8]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-[22px] border border-white/15 bg-white/5 p-6 text-center lg:col-span-5">
+                <p className="label-ui text-[10px] uppercase tracking-[0.14em] text-[#7DD3FC]">
+                  One-Time Payment · No Subscriptions
+                </p>
+                <p className="mt-2 text-5xl font-black text-[#38BDF8]">₹799</p>
+                <p className="mt-1 text-xs text-[#CBD5E1]">($9 USD) · Lifetime Access · EN &amp; HI</p>
+                <button
+                  className="mt-5 w-full cursor-pointer rounded-full bg-[#38BDF8] px-6 py-3.5 label-ui text-xs font-extrabold uppercase tracking-[0.08em] text-[#050810] transition hover:bg-[#7DD3FC]"
+                  type="button"
+                  onClick={() => setPaySelection(COURSE_PAY_SELECTION)}
+                >
+                  Enroll Now (₹799) →
+                </button>
+                <div className="mt-4 flex items-center justify-center gap-1.5 text-[11px] font-medium text-emerald-300">
+                  <ShieldCheck className="h-4 w-4" />
+                  <span>7-Day Money-Back Guarantee (&lt;20% watched)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* 7. Student Testimonials — DUAL-ROW AUTO-SCROLLING SLIDER */}
           <div>
             <div className="mb-7 text-center">
               <p className="handwriting text-xl text-[rgba(5,8,16,0.62)]">
@@ -341,7 +498,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
                 “From Students Who Scaled With the Masterclass”
               </h2>
               <p className="mx-auto mt-2 max-w-[680px] text-sm text-slate-600">
-                Founders, media buyers, and engineers applying our ₹999 English &amp; Hindi playbooks across ad approvals, creatives, edge protection &amp; Server CAPI.
+                Founders, media buyers, and engineers applying our ₹799 English &amp; Hindi playbooks across ad approvals, creatives, compliance &amp; Server CAPI.
               </p>
             </div>
 
@@ -409,27 +566,66 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* Dark Band: FAQs + Cross-Link to Services */}
+      {/* Dark Band: Interactive FAQs + Strong Closing CTA + Services Link */}
       <section className="bg-[#050810] px-5 py-16 text-white sm:px-8">
         <div className="mx-auto max-w-[1000px] space-y-10">
           <div>
             <h2 className="hero-heading text-center text-2xl font-black uppercase sm:text-3xl">
-              Common Questions About the ₹999 English &amp; Hindi Masterclass
+              Frequently Asked Questions (₹799 Masterclass)
             </h2>
-            <div className="mt-7 space-y-4">
-              {masterclassCourse.faqs.map((f) => (
-                <div
-                  className="rounded-[20px] border border-white/[0.12] bg-[#090E1A] p-5 sm:p-6"
-                  key={f.q}
-                >
-                  <h3 className="text-base font-extrabold text-white">{f.q}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#CBD5E1]">{f.a}</p>
-                </div>
-              ))}
+            <div className="mt-7 space-y-3">
+              {allFaqs.map((f) => {
+                const isOpen = openFaq === f.q;
+                return (
+                  <div
+                    className="overflow-hidden rounded-[18px] border border-white/[0.12] bg-[#090E1A]"
+                    key={f.q}
+                  >
+                    <button
+                      aria-expanded={isOpen}
+                      className="flex w-full cursor-pointer items-center justify-between gap-4 p-5 text-left"
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? '' : f.q)}
+                    >
+                      <span className="text-sm font-extrabold text-white sm:text-base">{f.q}</span>
+                      <ChevronDown
+                        className={`h-5 w-5 shrink-0 text-[#38BDF8] transition-transform ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <p className="border-t border-white/10 px-5 py-4 text-sm leading-relaxed text-[#CBD5E1]">
+                        {f.a}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[#38BDF8]/35 bg-[#090E1A] p-6 sm:p-8">
+          {/* Closing Conversion Band */}
+          <div className="rounded-[26px] border border-[#38BDF8]/40 bg-gradient-to-br from-[#0E223A] to-[#090E1A] p-7 text-center sm:p-10">
+            <p className="label-ui text-[10px] uppercase tracking-[0.16em] text-[#38BDF8]">
+              One Single Ad Ban Costs Way More Than ₹799
+            </p>
+            <h2 className="mt-2 text-2xl font-black uppercase text-white sm:text-4xl">
+              Stop Fighting Automated Rejections — Learn The System
+            </h2>
+            <p className="mx-auto mt-2.5 max-w-[560px] text-sm text-[#CBD5E1]">
+              10 Modules · 6 Hours · English &amp; Hindi · Bonus Vault · 7-Day Refund Guarantee (&lt;20% consumed)
+            </p>
+            <button
+              className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#38BDF8] px-8 py-3.5 label-ui text-xs font-extrabold uppercase tracking-[0.08em] text-[#050810] transition hover:bg-[#7DD3FC]"
+              type="button"
+              onClick={() => setPaySelection(COURSE_PAY_SELECTION)}
+            >
+              Enroll Now (₹799 · 180pay) ↗
+            </button>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-white/15 bg-[#090E1A] p-6 sm:p-8">
             <div>
               <span className="label-ui text-[10px] uppercase tracking-[0.14em] text-[#38BDF8]">
                 Prefer Done-For-You Execution?
@@ -442,7 +638,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
               </p>
             </div>
             <a
-              className="inline-flex items-center gap-2 rounded-full bg-[#38BDF8] px-6 py-3 label-ui text-xs uppercase tracking-[0.08em] text-[#050810]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/50 bg-[#38BDF8]/10 px-6 py-3 label-ui text-xs uppercase tracking-[0.08em] text-[#38BDF8] hover:bg-[#38BDF8] hover:text-[#050810]"
               href="/services"
               onClick={(e) => handleNav(e, '/services')}
             >
@@ -452,15 +648,15 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* Sticky Floating Bottom Enroll Bar (Screenshots 5 & 6!) */}
+      {/* Sticky Floating Bottom Enroll Bar */}
       <div className="pointer-events-none fixed inset-x-0 bottom-4 z-40 px-4">
         <div className="pointer-events-auto mx-auto flex max-w-[660px] flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#38BDF8]/35 bg-[#090E1A]/95 px-5 py-3 shadow-[0_18px_50px_rgba(0,0,0,0.65)] backdrop-blur-md">
           <div>
             <p className="text-sm font-black text-white">
-              ₹999 ($12) · Lifetime Masterclass
+              ₹799 ($9) · Lifetime Masterclass
             </p>
             <p className="text-[11px] font-medium text-[#94A3B8]">
-              6 Hours · 10 Modules · Instant Syllabus Access
+              6 Hours · 10 Modules · 7-Day Guarantee
             </p>
           </div>
           <button
@@ -468,7 +664,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
             type="button"
             onClick={() => setPaySelection(COURSE_PAY_SELECTION)}
           >
-            Enroll Now (₹999) →
+            Enroll Now (₹799) →
           </button>
         </div>
       </div>
@@ -513,7 +709,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
                   setPaySelection(COURSE_PAY_SELECTION);
                 }}
               >
-                Enroll ₹999 (180pay) ↗
+                Enroll ₹799 (180pay) ↗
               </button>
             </div>
           </div>
@@ -584,7 +780,7 @@ export const CourseDetailView: React.FC<CoursesPageProps> = ({ onNavigate }) => 
                 type="button"
                 onClick={() => setPaySelection(COURSE_PAY_SELECTION)}
               >
-                Enroll Now (₹999 · 180pay) ↗
+                Enroll Now (₹799 · 180pay) ↗
               </button>
             </div>
             <ul className="mt-5 grid grid-cols-1 gap-2.5 md:grid-cols-2">

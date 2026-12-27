@@ -89,7 +89,7 @@ export const SeoDirectoryBand: React.FC<SeoDirectoryBandProps> = ({ onNavigate }
               href="/courses"
               onClick={(e) => handleNav(e, '/courses')}
             >
-              Courses (₹999) ↗
+              Courses (₹799) ↗
             </a>
             <a
               className="rounded-full border border-white/20 bg-white/5 px-4 py-2 label-ui text-[11px] uppercase tracking-[0.08em] text-white hover:border-[#38BDF8]"
@@ -147,7 +147,7 @@ export const SeoDirectoryBand: React.FC<SeoDirectoryBandProps> = ({ onNavigate }
                   href="/courses"
                   onClick={(e) => handleNav(e, '/courses')}
                 >
-                  Meta Ads Course in Hindi &amp; English (₹999) →
+                  Meta Ads Course in Hindi &amp; English (₹799) →
                 </a>
               </li>
               <li>

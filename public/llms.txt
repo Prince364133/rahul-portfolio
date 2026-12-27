@@ -5,7 +5,7 @@
 ## Core Pages & Machine-Readable Specs
 - [Home](https://rahuladsfixer.online/): Commercial service hub, verified ad manager proofs, Services, Industries & Masterclass Courses
 - [Services Spec (Markdown)](https://rahuladsfixer.online/services.md): Complete services, Server CAPI & 10+ vertical breakdown
-- [Pricing & Packages (Markdown)](https://rahuladsfixer.online/pricing.md): Lead Gen (₹16,000), Sales Gen (₹21,000), and ₹999 Masterclass pricing
+- [Pricing & Packages (Markdown)](https://rahuladsfixer.online/pricing.md): Lead Gen (₹16,000), Sales Gen (₹21,000), and ₹799 Masterclass pricing
 - [AI Catalog JSON](https://rahuladsfixer.online/.well-known/ai-catalog.json): Full machine-readable index of all site URLs
 - [Full Site Context](https://rahuladsfixer.online/llms-full.txt): Single-file bio, Q&A blocks, 10-module syllabus, case studies & contact info
 
@@ -24,7 +24,7 @@
 - [Safe Meta Ads Scaling](https://rahuladsfixer.online/services/safe-meta-ads-scaling)
 - [B2B Brand Marketing & Funnels](https://rahuladsfixer.online/services/b2b-brand-marketing)
 
-## Masterclass Courses (English & Hindi · ₹999 / $12 Lifetime)
+## Masterclass Courses (English & Hindi · ₹799 / $9 Lifetime)
 - [Website Cloaking & Lead/Sales Generation Masterclass](https://rahuladsfixer.online/courses): 6 Hours · 10 Modules · 65 Lessons · English & Hindi
 - [Full 10-Module Syllabus](https://rahuladsfixer.online/courses/meta-ads-mastery-bootcamp)
 
@@ -67,7 +67,7 @@
 - **Tracking & CAPI:** Server-Side Meta CAPI setup India, Meta Pixel purchase event not firing, `event_id` deduplication, EMQ 9.0+ optimization, Razorpay / Stripe / Cashfree / Shopify Purchase webhooks, UPI closed-tab conversion tracking, edge bot filtering & click-fraud shielding
 - **Growth Services:** Lead Generation Meta Ads (₹16,000 / $189), Sales Generation Meta Ads (₹21,000 / $249), WhatsApp lead automation, 180 Forms qualification, mobile CRO landing pages, Hinglish UGC ad scripts, Advantage+ / CBO / ABO scaling, B2B brand building, Google Ads & Instagram Ads
 - **Industries (15+):** Ayurvedic & Herbal, Nutra & Supplements, Sexual Wellness, Health & Medical Clinics, Doctors & Clinics, Skincare & Derma, Beauty & Cosmetics, Stock Market & Trading, Gambling & Skill Gaming (iGaming), CBD & Hemp, Adult & Wellness Toys, Bitcoin & Crypto / Web3, Digital E-Books, E-Commerce & D2C, Real Estate
-- **Courses & Free Tools:** Meta Ads course in Hindi & English (₹999 / $12), Facebook Ads Mastery Bootcamp, Website Cloaking & Lead Gen Masterclass, Free Meta Ad Copy Policy Risk Checker, Free ROAS & Safe Scaling Calculator
+- **Courses & Free Tools:** Meta Ads course in Hindi & English (₹799 / $9), Facebook Ads Mastery Bootcamp, Website Cloaking & Lead Gen Masterclass, Free Meta Ad Copy Policy Risk Checker, Free ROAS & Safe Scaling Calculator
 - **Markets:** India (`en-IN`), United States (`en-US`), United Kingdom & Europe (`en-GB`), Global English & Hindi
 
 ## Policies & Contact

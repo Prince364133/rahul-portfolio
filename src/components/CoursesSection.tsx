@@ -119,7 +119,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ onNavigate }) =>
                 className="inline-flex items-center gap-2 rounded-full bg-[#0B1220] px-6 py-3 label-ui text-xs uppercase tracking-[0.08em] text-white transition-colors hover:bg-blue-700"
                 href={buildWhatsAppHref(
                   rahulProfile.whatsappUrl,
-                  `Hi RahulAdsFixer, I want to enroll in the ₹999 (${masterclassCourse.priceUsd}) English & Hindi Masterclass (${masterclassCourse.title}).`
+                  `Hi RahulAdsFixer, I want to enroll in the ₹799 (${masterclassCourse.priceUsd}) English & Hindi Masterclass (${masterclassCourse.title}).`
                 )}
                 rel="noreferrer noopener"
                 target="_blank"

@@ -17,7 +17,7 @@
 - **Includes:** End-to-end Meta, Instagram & Google Ads scaling (Advantage+, CBO, ABO), dual Browser Pixel + Server CAPI + Razorpay/Stripe/Cashfree/Shopify S2S Purchase webhooks, mobile CRO storefront/checkout pages, Hinglish UGC scripts & 1:1/4:5/9:16 static creative packs, EMQ 9.0+ QA, up to 4 concurrent funnels, and 48-hour forensic policy audits.
 
 ## 3. Website Cloaking & Lead/Sales Generation Masterclass (`/courses`)
-- **Price:** ₹999 / $12 (one-time payment, lifetime access)
+- **Price:** ₹799 / $9 (one-time payment, lifetime access)
 - **Format:** 6 Hours · 10 Modules · 65 Lessons · English & Hindi
 - **Covers:** Ad approvals & appeals, image & video creatives, HTTP 200 edge traffic filtering & bot/spy-tool shields, Nutra/Sexual Wellness/Health vertical rules, Lead Generation, Sales Generation, Server-Side Meta CAPI (EMQ 9.0+), and S2S checkout webhooks.
 - **Refund Policy:** 7-day transparent refund eligibility if under 20% of modules have been consumed.

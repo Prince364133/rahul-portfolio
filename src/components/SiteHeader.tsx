@@ -84,7 +84,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ pathname, onNavigate }) 
                   : 'bg-[#38BDF8]/15 text-[#38BDF8]'
               }`}
             >
-              ₹999
+              ₹799
             </span>
           </a>
           <a

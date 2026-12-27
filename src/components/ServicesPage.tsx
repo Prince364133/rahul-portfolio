@@ -152,7 +152,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
               href="/courses"
               onClick={(e) => handleNav(e, '/courses')}
             >
-              Explore ₹999 Masterclass →
+              Explore ₹799 Masterclass →
             </a>
           </div>
         </div>
@@ -735,7 +735,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
               href="/courses"
               onClick={(e) => handleNav(e, '/courses')}
             >
-              Or Join ₹999 Masterclass →
+              Or Join ₹799 Masterclass →
             </a>
           </div>
           <div className="mt-10 flex flex-wrap justify-center gap-2">

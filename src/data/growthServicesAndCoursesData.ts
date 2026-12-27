@@ -701,13 +701,13 @@ export const masterclassCourse = {
   heroSubtitle:
     'Focused 6-hour step-by-step English & Hindi training covering everything needed to get ads approved, shield landing funnels at the edge, craft winning creatives, and scale Leads & Sales cleanly.',
   fullDescription:
-    'Every ad buying, creative, technical edge-routing, and campaign scaling skill merged into one accessible ₹999 English & Hindi masterclass. Learn step-by-step how ad approvals work, craft winning image & video creatives, configure website edge cloaking and bot/spy-tool shields, structure high-scrutiny campaigns for Nutraceutical, Sexual Wellness & Health verticals cleanly, and scale Lead Generation and Sales Generation campaigns with Server-Side CAPI.',
-  priceInr: '₹999',
-  priceUsd: '$12',
+    'Every ad buying, creative, technical edge-routing, and campaign scaling skill merged into one accessible ₹799 English & Hindi masterclass. Learn step-by-step how ad approvals work, craft winning image & video creatives, configure website edge cloaking and bot/spy-tool shields, structure high-scrutiny campaigns for Nutraceutical, Sexual Wellness & Health verticals cleanly, and scale Lead Generation and Sales Generation campaigns with Server-Side CAPI.',
+  priceInr: '₹799',
+  priceUsd: '$9',
   duration: '6 Hours',
   moduleSummary: '10 Modules · 65 Lessons · English & Hindi',
   audienceLine: 'Beginners, D2C Founders, Performance Buyers & Agencies',
-  passTitle: 'Basics to Advanced Mastery (₹999)',
+  passTitle: 'Basics to Advanced Mastery (₹799)',
   passHighlights: [
     'Ad Approvals & Safe Appeals',
     'Website Edge Cloaking Setup',
@@ -747,8 +747,8 @@ export const masterclassCourse = {
       image: '/media/promo/service3_banner2.png',
     },
     {
-      badge: '₹999 Lifetime',
-      title: 'Basics to Advanced Mastery (₹999)',
+      badge: '₹799 Lifetime',
+      title: 'Basics to Advanced Mastery (₹799)',
       description:
         'Policy-safe frameworks, Server CAPI attribution & sales scaling walkthroughs.',
       image: '/media/promo/service3_banner3.png',
@@ -855,14 +855,14 @@ export const masterclassCourse = {
     },
   ] as CourseModuleItem[],
   whoShouldJoin: [
-    'Media buyers and founders wanting one complete blueprint for ad approvals, creatives, edge routing & scaling at ₹999',
+    'Media buyers and founders wanting one complete blueprint for ad approvals, creatives, edge routing & scaling at ₹799',
     'Health, Nutraceutical, Ayurvedic, Cosmetic & Sexual Wellness brands navigating strict automated ad policies',
     'Performance teams running both high-intent Lead Generation campaigns and direct Sales Generation (D2C) funnels',
   ],
   prerequisites:
     'Zero prior coding or advanced media-buying experience required — everything is demonstrated step-by-step in English & Hindi.',
   terms: [
-    'One-time ₹999 ($12) enrollment grants lifetime personal educational access to all 10 modules and future updates.',
+    'One-time ₹799 ($9) enrollment grants lifetime personal educational access to all 10 modules and future updates.',
     'Edge traffic filtering and website cloaking modules teach technical bot/spy-tool defense, HTTP 200 edge architecture, and policy-safe compliance frameworks; learners remain solely responsible for adhering to ad platform policies and statutory laws.',
     '7-day transparent refund eligibility if under 20% of course modules have been consumed.',
   ],
@@ -873,7 +873,7 @@ export const masterclassCourse = {
       role: 'D2C Founder · Sales Generation Track',
       metricBadge: 'Server CAPI Fixed',
       quote:
-        '“For ₹999 this covered things agency courses charge ₹25K for—the Server CAPI deduplication module alone fixed our dropped UPI purchases and stabilized our 4.2x ROAS scale.”',
+        '“For ₹799 this covered things agency courses charge ₹25K for—the Server CAPI deduplication module alone fixed our dropped UPI purchases and stabilized our 4.2x ROAS scale.”',
       label: 'Verified Student',
       bg: 'rgba(29, 78, 216, 0.12)',
       color: '#1D4ED8',
@@ -928,7 +928,7 @@ export const masterclassCourse = {
       role: 'E-Commerce Brand Builder',
       metricBadge: '9.0+ EMQ Setup',
       quote:
-        '“Best ₹999 investment I made this year. The step-by-step creative testing matrix and pixel match quality checklist gave me full confidence running ads in-house.”',
+        '“Best ₹799 investment I made this year. The step-by-step creative testing matrix and pixel match quality checklist gave me full confidence running ads in-house.”',
       label: 'Verified Student',
       bg: 'rgba(190, 24, 93, 0.12)',
       color: '#BE185D',
@@ -936,8 +936,8 @@ export const masterclassCourse = {
   ] as BrandTestimonialItem[],
   faqs: [
     {
-      q: 'Is everything really included in one ₹999 English & Hindi course?',
-      a: 'Yes! Every advertising, creative, edge-routing, and campaign-scaling track has been merged into one complete ₹999 ($12) English & Hindi course covering Ad Approvals, Image & Video Creatives, Website Edge Cloaking & Bot Shields, Nutra/Sexual Wellness/Health vertical rules, Lead Generation, Sales Generation, and Server-Side CAPI.',
+      q: 'Is everything really included in one ₹799 English & Hindi course?',
+      a: 'Yes! Every advertising, creative, edge-routing, and campaign-scaling track has been merged into one complete ₹799 ($9) English & Hindi course covering Ad Approvals, Image & Video Creatives, Website Edge Cloaking & Bot Shields, Nutra/Sexual Wellness/Health vertical rules, Lead Generation, Sales Generation, and Server-Side CAPI.',
     },
     {
       q: 'Does this cover sensitive health, nutra, and wellness verticals responsibly?',

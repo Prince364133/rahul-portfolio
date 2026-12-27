@@ -118,7 +118,7 @@ const professionalServiceEntity = {
   url: SITE_URL,
   sameAs: ['https://www.instagram.com/rahuladsfixer/'],
   image: DEFAULT_OG_IMAGE,
-  priceRange: '₹999 - ₹21,000 / $12 - $249',
+  priceRange: '₹799 - ₹21,000 / $9 - $249',
   telephone: rahulProfile.phone,
   email: rahulProfile.email,
   areaServed: areaServedEntities,
@@ -279,11 +279,11 @@ export function resolveRouteMeta(pathname: string): ResolvedSeoMeta {
     const isDetail = clean === '/courses/meta-ads-mastery-bootcamp';
     return {
       title: isDetail
-        ? 'Facebook Ads Mastery Bootcamp India (₹999) | RahulAdsFixer'
-        : 'Meta Ads Course in Hindi & English (₹999) | RahulAdsFixer',
+        ? 'Facebook Ads Mastery Bootcamp India (₹799) | RahulAdsFixer'
+        : 'Meta Ads Course in Hindi & English (₹799) | RahulAdsFixer',
       description: isDetail
-        ? 'Full 10-module syllabus for our ₹999 Meta Ads course in Hindi & English: ad approvals, Server CAPI, lead generation & safe scaling.'
-        : '6-hour Meta Ads course in Hindi & English (₹999): ad approvals, Server CAPI, Lead & Sales Generation across 10 modules. Lifetime access.',
+        ? 'Full 10-module syllabus for our ₹799 Meta Ads course in Hindi & English: ad approvals, Server CAPI, lead generation & safe scaling.'
+        : '6-hour Meta Ads course in Hindi & English (₹799): ad approvals, Server CAPI, Lead & Sales Generation across 10 modules. Lifetime access.',
       canonical: `${SITE_URL}${clean}`,
       ogImage: DEFAULT_OG_IMAGE,
       jsonLd: {
@@ -321,7 +321,7 @@ export function resolveRouteMeta(pathname: string): ResolvedSeoMeta {
                 '@type': 'Offer',
                 category: 'Paid',
                 priceCurrency: 'INR',
-                price: '999',
+                price: '799',
                 availability: 'https://schema.org/InStock',
                 url: `${SITE_URL}${clean}`,
               },
@@ -329,7 +329,7 @@ export function resolveRouteMeta(pathname: string): ResolvedSeoMeta {
                 '@type': 'Offer',
                 category: 'Paid',
                 priceCurrency: 'USD',
-                price: '12',
+                price: '9',
                 availability: 'https://schema.org/InStock',
                 url: `${SITE_URL}${clean}`,
               },
