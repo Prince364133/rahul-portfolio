@@ -18,8 +18,8 @@ function json(data: unknown, status = 200): Response {
 }
 
 async function handleCreateSession(request: Request, env: WorkerEnv): Promise<Response> {
-  const clientId = env.PAY_180_CLIENT_ID;
-  const clientSecret = env.PAY_180_CLIENT_SECRET;
+  const clientId = env.PAY_180_CLIENT_ID?.trim();
+  const clientSecret = env.PAY_180_CLIENT_SECRET?.trim();
 
   if (!clientId || !clientSecret) {
     return json(
@@ -133,12 +133,13 @@ async function handleWebhook(request: Request, env: WorkerEnv): Promise<Response
     request.headers.get('x-signature') ||
     '';
 
-  if (env.PAY_180_WEBHOOK_SECRET && sigHeader) {
+  const webhookSecret = env.PAY_180_WEBHOOK_SECRET?.trim();
+  if (webhookSecret && sigHeader) {
     try {
       const enc = new TextEncoder();
       const key = await crypto.subtle.importKey(
         'raw',
-        enc.encode(env.PAY_180_WEBHOOK_SECRET),
+        enc.encode(webhookSecret),
         { name: 'HMAC', hash: 'SHA-256' },
         false,
         ['sign']
