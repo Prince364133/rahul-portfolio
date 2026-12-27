@@ -2,10 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { CheckCircle2, CreditCard, ShieldCheck, X } from 'lucide-react';
 import { rahulProfile } from '../data/rahulData';
 import { buildWhatsAppHref, trackEvent } from '../utils/analytics';
-import {
-  create180PayInquiryAndCheckout,
-  launch180PayPopup,
-} from '../utils/oneEightyPay';
+import { launch180PayPopup } from '../utils/oneEightyPay';
 
 export interface PaymentSelection {
   slug: string;
@@ -71,19 +68,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ selection, onClose }
     });
 
     try {
-      const apiRes = await create180PayInquiryAndCheckout({
-        offeringSlug: selection.slug,
-        offeringTitle: selection.title,
-        amount: displayAmount,
-        currency,
-        name: name.trim(),
-        email: email.trim(),
-        phone: phone.trim(),
-        notes: notes.trim(),
-      });
-
       await launch180PayPopup({
-        sessionId: apiRes.sessionId,
         amount: displayAmount,
         currency,
         planCode: selection.slug,
@@ -92,6 +77,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({ selection, onClose }
         customerName: name.trim(),
         customerEmail: email.trim(),
         customerPhone: phone.trim(),
+        notes: notes.trim(),
         onSuccess: () => {
           const waHref = buildWhatsAppHref(rahulProfile.whatsappUrl, waSuccessMessage);
           setSuccessWaUrl(waHref);

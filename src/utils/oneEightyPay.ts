@@ -8,6 +8,7 @@ export interface OneEightyPayOptions {
   customerName?: string;
   customerEmail?: string;
   customerPhone?: string;
+  notes?: string;
   onSuccess?: (payload: Record<string, unknown>) => void;
   onError?: (err: Error) => void;
   onCancel?: () => void;
@@ -16,6 +17,7 @@ export interface OneEightyPayOptions {
 declare global {
   interface Window {
     OneEighty?: {
+      init?: (opts: { clientId: string }) => void;
       pay?: {
         checkout?: (opts: Record<string, unknown>) => Promise<unknown>;
       };
@@ -29,7 +31,6 @@ const SDK_URLS = [
 ];
 
 const PAY_SERVER_URL = 'https://pay.vaishora.com';
-const PUBLIC_API_BASE = 'https://www.180trafficdirector.pro';
 const CLIENT_ID = '180_client_24ace606cb5befa84a57f1fd55dd7e8c';
 
 let sdkPromise: Promise<Window['OneEighty'] | null> | null = null;
@@ -58,68 +59,32 @@ export function load180PaySdk(): Promise<Window['OneEighty'] | null> {
   return sdkPromise;
 }
 
-export async function create180PayInquiryAndCheckout(opts: {
-  offeringSlug: string;
-  offeringTitle: string;
-  amount: number;
-  currency: 'INR' | 'USD';
-  name: string;
-  email: string;
-  phone: string;
-  notes?: string;
-}): Promise<{ sessionId?: string; directCheckoutUrl?: string; apiError?: string }> {
-  try {
-    const inqRes = await fetch(`${PUBLIC_API_BASE}/api/public/forms/inquiry`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: opts.name,
-        email: opts.email,
-        phone: opts.phone,
-        offering: opts.offeringTitle,
-        notes: opts.notes || `Submitted via rahuladsfixer.online (${opts.offeringSlug})`,
-      }),
-    });
-    const inqData = await inqRes.json().catch(() => ({}));
-    const submissionId = inqData?.data?.id || inqData?.data?.submissionId || inqData?.submissionId;
-
-    if (opts.offeringSlug === 'meta-ads-mastery-bootcamp' && submissionId) {
-      const ckRes = await fetch(`${PUBLIC_API_BASE}/api/public/offerings/course-checkout`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          submissionId,
-          courseSlug: 'meta-ads-mastery-bootcamp',
-          returnUrl: `${window.location.origin}/courses`,
-          cancelUrl: `${window.location.origin}/courses`,
-        }),
-      });
-      const ckData = await ckRes.json().catch(() => ({}));
-      if (ckRes.ok && ckData?.success && ckData?.data?.sessionId) {
-        return { sessionId: ckData.data.sessionId };
-      }
-    }
-
-    return {
-      apiError:
-        inqData?.error ||
-        'Cross-origin checkout session could not be initialized automatically.',
-    };
-  } catch {
-    return {
-      apiError: 'Could not reach the 180pay session endpoint from this browser.',
-    };
-  }
-}
-
+/**
+ * Note: Do NOT create checkout sessions through 180trafficdirector.pro here —
+ * that routes transactions into 180trafficdirector's project instead of Rahul's
+ * 180pay app (180_client_24ace606cb5befa84a57f1fd55dd7e8c).
+ */
 export async function launch180PayPopup(opts: OneEightyPayOptions): Promise<void> {
   const sdk = await load180PaySdk();
-  const sessionId =
-    opts.sessionId || `raf_${opts.planCode}_${Date.now().toString(36)}`;
+  const metadata = {
+    source: 'rahuladsfixer.online',
+    planCode: opts.planCode,
+    customerName: opts.customerName || '',
+    customerEmail: opts.customerEmail || '',
+    customerPhone: opts.customerPhone || '',
+    notes: opts.notes || '',
+  };
 
   if (sdk?.pay?.checkout) {
+    try {
+      sdk.init?.({ clientId: CLIENT_ID });
+    } catch {
+      // ignore if init is unavailable
+    }
+
     await sdk.pay.checkout({
-      sessionId,
+      environment: 'production',
+      sessionId: opts.sessionId, // omit to let SDK generate a fresh cs_* production session
       amount: opts.amount,
       currency: opts.currency || 'INR',
       title: opts.title,
@@ -130,6 +95,10 @@ export async function launch180PayPopup(opts: OneEightyPayOptions): Promise<void
       cancelUrl: window.location.href,
       clientId: CLIENT_ID,
       appName: 'RahulAdsFixer',
+      customerName: opts.customerName,
+      customerEmail: opts.customerEmail,
+      customerPhone: opts.customerPhone,
+      metadata,
       uxMode: 'popup',
       onSuccess: opts.onSuccess,
       onError: opts.onError,
@@ -139,16 +108,31 @@ export async function launch180PayPopup(opts: OneEightyPayOptions): Promise<void
   }
 
   // Fallback popup URL if SDK CDN is unreachable
+  const fallbackSession =
+    opts.sessionId || `cs_raf_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
   const params = new URLSearchParams({
     amount: String(opts.amount),
-    currency: opts.currency || 'INR',
+    currency: (opts.currency || 'INR').toUpperCase(),
     plan: opts.planCode,
     title: opts.title,
+    client_id: CLIENT_ID,
+    clientId: CLIENT_ID,
     app: 'pay',
     appName: 'RahulAdsFixer',
+    env: 'production',
     ux_mode: 'popup',
+    returnUrl: window.location.href,
+    cancelUrl: window.location.href,
+    metadata: JSON.stringify(metadata),
   });
-  const popupUrl = `${PAY_SERVER_URL}/checkout/${encodeURIComponent(sessionId)}?${params.toString()}`;
+  if (opts.customerEmail) {
+    params.set('customerEmail', opts.customerEmail);
+    params.set('customer_email', opts.customerEmail);
+  }
+  if (opts.customerPhone) {
+    params.set('customerPhone', opts.customerPhone);
+  }
+  const popupUrl = `${PAY_SERVER_URL}/checkout/${encodeURIComponent(fallbackSession)}?${params.toString()}`;
   const popup = window.open(popupUrl, '180pay_checkout', 'width=520,height=720');
   if (!popup) {
     throw new Error('Popup blocked by browser. Please allow popups and retry.');
