@@ -15,6 +15,7 @@ const serviceBadgeStyles = [
 export const ExpertiseSection: React.FC = () => {
   const secRef = useRef<HTMLElement>(null);
   const servicesRowRef = useRef<HTMLDivElement>(null);
+  const pausedUntilRef = useRef<number>(0);
 
   useEffect(() => {
     const el = secRef.current;
@@ -31,10 +32,42 @@ export const ExpertiseSection: React.FC = () => {
     return () => io.disconnect();
   }, []);
 
+  // Auto-slide Services row 1 card at a time (pauses on hover/touch/manual click)
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      const el = servicesRowRef.current;
+      if (!el || Date.now() < pausedUntilRef.current) return;
+      const card = el.querySelector<HTMLElement>('article');
+      const step = card ? card.offsetWidth + 16 : 340;
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      if (maxScroll <= 8) return;
+      if (el.scrollLeft + step >= maxScroll + 4) {
+        el.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        el.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    }, 2800);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const pauseAuto = (ms = 4500) => {
+    pausedUntilRef.current = Date.now() + ms;
+  };
+
   const scrollServices = (dir: -1 | 1) => {
     const el = servicesRowRef.current;
     if (!el) return;
-    el.scrollBy({ left: dir * 340, behavior: 'smooth' });
+    pauseAuto(5000);
+    const card = el.querySelector<HTMLElement>('article');
+    const step = card ? card.offsetWidth + 16 : 340;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (dir === 1 && el.scrollLeft >= maxScroll - 8) {
+      el.scrollTo({ left: 0, behavior: 'smooth' });
+    } else if (dir === -1 && el.scrollLeft <= 8) {
+      el.scrollTo({ left: maxScroll, behavior: 'smooth' });
+    } else {
+      el.scrollBy({ left: dir * step, behavior: 'smooth' });
+    }
   };
 
   return (
@@ -283,8 +316,13 @@ export const ExpertiseSection: React.FC = () => {
           </div>
 
           <div
-            className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 md:mx-0 md:px-0"
+            className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 pb-4 sm:-mx-8 sm:px-8 md:mx-0 md:px-0"
             ref={servicesRowRef}
+            onMouseEnter={() => pauseAuto(8000)}
+            onMouseLeave={() => {
+              pausedUntilRef.current = 0;
+            }}
+            onTouchStart={() => pauseAuto(5000)}
           >
             {rahulProfile.servicesProvided.map((srv, idx) => {
               const Icon = serviceIcons[idx] || ShieldCheck;
