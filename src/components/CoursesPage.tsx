@@ -536,17 +536,17 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({ onNavigate }) => {
                 { row: stuRow1, rev: false, id: 'st1' },
                 { row: stuRow2, rev: true, id: 'st2' },
               ].map(({ row, rev, id }) => (
-                <div className="rm-marquee-wrap" key={id}>
+                <div className="rm-marquee-wrap rm-marquee-wrap--always-slide" key={id}>
                   {[0, 1].map((dup) => (
                     <div
                       aria-hidden={dup === 1 ? 'true' : undefined}
                       className={`rm-marquee-track${rev ? ' is-reverse' : ''}`}
                       key={`${id}-${dup}`}
                     >
-                      {row.map((t) => (
+                      {[...row, ...row].map((t, ti) => (
                         <article
-                          className="flex w-[330px] shrink-0 flex-col justify-between rounded-[22px] border border-slate-200 bg-white p-5 shadow-sm sm:w-[360px]"
-                          key={`${id}-${dup}-${t.name}`}
+                          className="flex w-[320px] shrink-0 flex-col justify-between rounded-[22px] border border-slate-200 bg-white p-5 shadow-sm sm:w-[360px]"
+                          key={`${id}-${dup}-${ti}-${t.name}`}
                         >
                           <div>
                             <div className="flex items-start justify-between gap-2">

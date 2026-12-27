@@ -673,7 +673,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
                 { row: testRow1, rev: false, id: 'tr1' },
                 { row: testRow2, rev: true, id: 'tr2' },
               ].map(({ row, rev, id }) => (
-                <div className="rm-marquee-wrap" key={id}>
+                <div className="rm-marquee-wrap rm-marquee-wrap--always-slide" key={id}>
                   {[0, 1].map((dup) => (
                     <div
                       aria-hidden={dup === 1 ? 'true' : undefined}

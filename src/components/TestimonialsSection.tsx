@@ -57,7 +57,7 @@ export const TestimonialsSection: React.FC = () => {
 
       <div className="mx-auto max-w-6xl">
         <div className="relative flex w-full flex-col items-center justify-center gap-4 overflow-hidden">
-          <div className="rm-marquee-wrap w-full p-2">
+          <div className="rm-marquee-wrap rm-marquee-wrap--always-slide w-full p-2">
             <div className="rm-marquee-track">
               {row1.map((t, i) => renderCard(t, `r1a-${i}`))}
             </div>
@@ -66,7 +66,7 @@ export const TestimonialsSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="rm-marquee-wrap w-full p-2">
+          <div className="rm-marquee-wrap rm-marquee-wrap--always-slide w-full p-2">
             <div className="rm-marquee-track is-reverse">
               {row2.map((t, i) => renderCard(t, `r2a-${i}`))}
             </div>

@@ -49,7 +49,9 @@ export const App: React.FC = () => {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const isMobile = () => window.innerWidth < 768;
-    const wraps = Array.from(document.querySelectorAll<HTMLElement>('.rm-marquee-wrap')).filter(
+    const wraps = Array.from(
+      document.querySelectorAll<HTMLElement>('.rm-marquee-wrap:not(.rm-marquee-wrap--always-slide)')
+    ).filter(
       (w) => w.querySelectorAll('.rm-marquee-track:not([aria-hidden="true"]) > article').length > 1
     );
     if (!wraps.length) return;

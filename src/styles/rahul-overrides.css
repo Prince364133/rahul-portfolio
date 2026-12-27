@@ -101,9 +101,9 @@ html {
   animation-play-state: paused;
 }
 
-/* Mobile (<768px): 1 full card at a time, discrete snap-slide (no slow continuous drift) */
+/* Mobile (<768px): 1 full card at a time snap-slide ONLY for image/banner sliders */
 @media (max-width: 767px) {
-  .rm-marquee-wrap {
+  .rm-marquee-wrap:not(.rm-marquee-wrap--always-slide) {
     overflow-x: auto;
     overflow-y: hidden;
     scroll-snap-type: x mandatory;
@@ -117,22 +117,22 @@ html {
     scroll-padding-right: 1rem;
   }
 
-  .rm-marquee-wrap::-webkit-scrollbar {
+  .rm-marquee-wrap:not(.rm-marquee-wrap--always-slide)::-webkit-scrollbar {
     display: none;
   }
 
-  .rm-marquee-track {
+  .rm-marquee-wrap:not(.rm-marquee-wrap--always-slide) .rm-marquee-track {
     animation: none !important;
     transform: none !important;
     min-width: max-content;
     gap: 1rem;
   }
 
-  .rm-marquee-track[aria-hidden='true'] {
+  .rm-marquee-wrap:not(.rm-marquee-wrap--always-slide) .rm-marquee-track[aria-hidden='true'] {
     display: none !important;
   }
 
-  .rm-marquee-track > article {
+  .rm-marquee-wrap:not(.rm-marquee-wrap--always-slide) .rm-marquee-track > article {
     width: calc(100vw - 2.5rem) !important;
     max-width: calc(100vw - 2.5rem) !important;
     scroll-snap-align: center;
@@ -140,10 +140,30 @@ html {
     flex-shrink: 0;
   }
 
-  .rm-marquee-track > article img {
+  .rm-marquee-wrap:not(.rm-marquee-wrap--always-slide) .rm-marquee-track > article img {
     width: 100%;
     object-fit: contain;
   }
+}
+
+/* Always-slide mode (Reviews, Testimonials & Non-Image Carousels): auto-slide on BOTH phone & laptop + manual touch/swipe */
+.rm-marquee-wrap--always-slide {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rm-marquee-wrap--always-slide::-webkit-scrollbar {
+  display: none;
+}
+
+.rm-marquee-wrap--always-slide .rm-marquee-track {
+  animation: rmMarquee 26s linear infinite !important;
+}
+
+.rm-marquee-wrap--always-slide .rm-marquee-track.is-reverse {
+  animation: rmMarquee 30s linear infinite reverse !important;
 }
 
 @keyframes rmMarquee {
