@@ -98,9 +98,11 @@ export const HeroSection: React.FC = () => {
     let offset = 0;
     let last = performance.now();
     let raf = 0;
+    let startTimer = 0;
+    let cancelled = false;
 
-    const frame = (now: number) => {
-      if (!rm) {
+    const renderFrame = (now: number, advance: boolean) => {
+      if (advance && !rm) {
         offset += ((now - last) / 1000) * (SPEED_PX / BASE_SCALE);
         const loopW = track.scrollWidth / 3;
         if (loopW > 0 && offset >= loopW) offset -= loopW;
@@ -135,16 +137,29 @@ export const HeroSection: React.FC = () => {
           3
         )}deg) translateZ(${(p.depth * DEPTH_Z).toFixed(1)}px) scale(${BASE_SCALE})`;
       }
+    };
 
+    const frame = (now: number) => {
+      if (cancelled) return;
+      renderFrame(now, true);
       raf = window.requestAnimationFrame(frame);
     };
 
     buildMap();
+    renderFrame(performance.now(), false);
     const onResize = () => buildMap();
     window.addEventListener('resize', onResize);
-    raf = window.requestAnimationFrame(frame);
+    // Defer continuous 60fps loop briefly so LCP paints cleanly without main-thread contention
+    startTimer = window.setTimeout(() => {
+      if (!cancelled) {
+        last = performance.now();
+        raf = window.requestAnimationFrame(frame);
+      }
+    }, 350);
 
     return () => {
+      cancelled = true;
+      window.clearTimeout(startTimer);
       window.cancelAnimationFrame(raf);
       window.removeEventListener('resize', onResize);
     };
@@ -209,7 +224,13 @@ export const HeroSection: React.FC = () => {
               key={i}
               style={{ transformStyle: 'preserve-3d', visibility: 'hidden' }}
             >
-              <img alt="" className="h-full w-full object-cover opacity-80" src={card.img} />
+              <img
+                alt=""
+                className="h-full w-full object-cover opacity-80"
+                decoding="async"
+                loading={i < 8 ? 'eager' : 'lazy'}
+                src={card.img}
+              />
               <div
                 className="absolute inset-0 flex flex-col justify-end p-7 md:p-9"
                 style={{
@@ -234,8 +255,10 @@ export const HeroSection: React.FC = () => {
         <img
           alt={`${rahulProfile.fullName} — ${rahulProfile.brandHandle}`}
           className="rm-hero-portrait"
+          decoding="sync"
           draggable={false}
           src="/media/rahul-portrait.webp"
+          {...({ fetchpriority: 'high' } as React.ImgHTMLAttributes<HTMLImageElement>)}
         />
       </div>
 
