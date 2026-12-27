@@ -101,6 +101,51 @@ html {
   animation-play-state: paused;
 }
 
+/* Mobile (<768px): 1 full card at a time, discrete snap-slide (no slow continuous drift) */
+@media (max-width: 767px) {
+  .rm-marquee-wrap {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    scroll-padding-left: 1rem;
+    scroll-padding-right: 1rem;
+  }
+
+  .rm-marquee-wrap::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rm-marquee-track {
+    animation: none !important;
+    transform: none !important;
+    min-width: max-content;
+    gap: 1rem;
+  }
+
+  .rm-marquee-track[aria-hidden='true'] {
+    display: none !important;
+  }
+
+  .rm-marquee-track > article {
+    width: calc(100vw - 2.5rem) !important;
+    max-width: calc(100vw - 2.5rem) !important;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    flex-shrink: 0;
+  }
+
+  .rm-marquee-track > article img {
+    width: 100%;
+    object-fit: contain;
+  }
+}
+
 @keyframes rmMarquee {
   from {
     transform: translateX(0);

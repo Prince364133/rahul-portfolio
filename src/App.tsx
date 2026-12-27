@@ -45,6 +45,56 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
+  // Mobile (<768px): auto-advance card sliders 1 full card at a time (pause while touching)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const isMobile = () => window.innerWidth < 768;
+    const wraps = Array.from(document.querySelectorAll<HTMLElement>('.rm-marquee-wrap')).filter(
+      (w) => w.querySelectorAll('.rm-marquee-track:not([aria-hidden="true"]) > article').length > 1
+    );
+    if (!wraps.length) return;
+
+    const states = wraps.map((el) => ({
+      el,
+      index: 0,
+      pausedUntil: 0,
+    }));
+    const cleanups: (() => void)[] = [];
+    for (const st of states) {
+      const onTouchStart = () => {
+        st.pausedUntil = Date.now() + 5000;
+      };
+      st.el.addEventListener('touchstart', onTouchStart, { passive: true });
+      st.el.addEventListener('pointerdown', onTouchStart, { passive: true });
+      cleanups.push(() => {
+        st.el.removeEventListener('touchstart', onTouchStart);
+        st.el.removeEventListener('pointerdown', onTouchStart);
+      });
+    }
+
+    const timer = window.setInterval(() => {
+      if (!isMobile()) return;
+      const now = Date.now();
+      for (const st of states) {
+        if (now < st.pausedUntil) continue;
+        const cards = st.el.querySelectorAll<HTMLElement>(
+          '.rm-marquee-track:not([aria-hidden="true"]) > article'
+        );
+        if (cards.length <= 1) continue;
+        st.index = (st.index + 1) % cards.length;
+        const target = cards[st.index];
+        const targetLeft =
+          target.offsetLeft - Math.max(0, (st.el.clientWidth - target.offsetWidth) / 2);
+        st.el.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+      }
+    }, 2800);
+
+    return () => {
+      window.clearInterval(timer);
+      cleanups.forEach((fn) => fn());
+    };
+  }, [pathname]);
+
   const navigate = useCallback((nextPath: string) => {
     const norm = normalizePath(nextPath);
     if (window.location.pathname !== norm) {
